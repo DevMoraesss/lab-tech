@@ -1,5 +1,7 @@
 # Login, cadastro e segurança (Fase 4 e 5)
 
+> **Atenção (08/12/2026):** o backend passou a ser **Node + TypeScript**. Este documento ainda descreve a implementação com ASP.NET Core Identity. As regras de segurança continuam valendo: cookie de sessão, CSRF, provedores, vínculo de contas, endpoints e checklist. Só a parte específica de .NET será reescrita antes da Fase 4, quando o banco e a biblioteca de login forem escolhidos.
+
 ## Decisão
 
 - **Três formas de entrar, nenhuma obrigatória:** e-mail e senha, Google ou GitHub. O usuário escolhe.

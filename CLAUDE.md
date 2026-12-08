@@ -5,7 +5,7 @@ Leia antes de qualquer tarefa: `docs/SPEC.md` (produto, arquitetura, fases), `do
 
 ## Stack
 - `apps/web`: Angular (versão estável mais recente), standalone components, signals, SSR/prerender, deploy na Vercel.
-- `apps/api` (Fase 4+): ASP.NET Core .NET 10, Minimal API, EF Core + Npgsql, ASP.NET Core Identity, Postgres.
+- `apps/api` (Fase 4+): **Node + TypeScript** (decidido em 08/12/2026). Framework, banco, ORM e biblioteca de login ainda serão decididos antes da Fase 4. O `docs/AUTH-SEGURANCA.md` ainda descreve .NET e será reescrito antes dela.
 - `content/`: JSON do conteúdo (fonte da verdade). Schema em `content/schema/lesson.ts`.
 
 ## Regras
@@ -24,4 +24,4 @@ Leia antes de qualquer tarefa: `docs/SPEC.md` (produto, arquitetura, fases), `do
 - `npm run dev`: front local
 - `npm test` / `npm run lint` / `npm run build`
 - `npm run content:check`: valida o conteúdo
-- `dotnet run --project apps/api`: API local (Fase 4+)
+- API local (Fase 4+): comando definido quando a API existir

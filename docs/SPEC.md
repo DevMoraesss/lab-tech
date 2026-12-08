@@ -34,16 +34,16 @@ Nesta fase, só **Aprender** e **Provas** funcionam. As outras abas aparecem com
 ```
 /                       monorepo
 ├─ apps/web             Angular (standalone components, signals, SSR/prerender)  → deploy Vercel
-├─ apps/api             ASP.NET Core (.NET 10) Minimal API + EF Core + Postgres   → deploy em container (Fase 4)
+├─ apps/api             Node + TypeScript (framework e banco a decidir)          → Fase 4
 ├─ content/             JSON do conteúdo + schema (fonte da verdade do conteúdo)
 ├─ docs/                esta especificação
 └─ CLAUDE.md            regras para o Claude Code
 ```
 
 - **Fases 1 a 3 não têm backend.** O site é estático/prerenderizado e o progresso fica no `localStorage`. Assim dá para lançar rápido e o conteúdo vem primeiro.
-- **Fase 4** adiciona a API em .NET com Postgres e login. A Vercel roda .NET via **runtime de Container** (Dockerfile). Também serve qualquer host de containers (Render, Fly.io, Azure Container Apps).
+- **Fase 4** adiciona a API em **Node + TypeScript** (decisão de 08/12/2026), com banco e login. Onde hospedar a API (a Railway, que já é usada nos outros projetos, ou outra) se decide junto com o banco.
 - **Mesmo domínio para o front e a API:** o front chama `/api/*` e a Vercel faz *rewrite* para a API. Assim os cookies de sessão são da mesma origem (mais seguro e sem CORS). Detalhes em `AUTH-SEGURANCA.md`.
-- **Banco:** Postgres gerenciado (ex.: Neon, Supabase ou o Postgres da Vercel Marketplace), com migrations do EF Core.
+- **Banco:** a decidir antes da Fase 4, com migrations versionadas no repositório.
 
 ### Frontend: componentes principais
 
@@ -107,12 +107,12 @@ Nesta fase, só **Aprender** e **Provas** funcionam. As outras abas aparecem com
 - **Pronto quando:** recarregar a página mantém o progresso; a tela `/provas` mostra as revisões do dia.
 
 ### Fase 4: backend + login (ver `AUTH-SEGURANCA.md`)
-- API .NET 10 + EF Core + Postgres, Identity com e-mail e senha, Google e GitHub.
+- API em Node + TypeScript (banco, ORM e biblioteca de login a decidir), com login por e-mail e senha, Google e GitHub.
 - Sincronização do progresso: ao entrar, o progresso do `localStorage` é **mesclado** com o da conta (fica o mais avançado de cada lição).
 - **Pronto quando:** os fluxos de cadastro, confirmação de e-mail, login, logout, esqueci a senha, Google e GitHub têm testes de integração passando, e o checklist de segurança está todo marcado.
 
 ### Fase 5: segurança extra e LGPD
-- Passkeys (Identity do .NET 10), 2FA por app autenticador, exportar dados (JSON), excluir conta, página de privacidade.
+- Passkeys, 2FA por app autenticador, exportar dados (JSON), excluir conta, página de privacidade.
 
 ### Fase 6: qualidade
 - SEO (prerender de todas as lições, `title`/`description` por lição, sitemap), tema escuro, auditoria de acessibilidade, botão "reportar erro neste passo" (abre uma issue no GitHub com o id da lição e do passo).
