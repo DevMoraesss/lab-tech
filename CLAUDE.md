@@ -20,8 +20,13 @@ Leia antes de qualquer tarefa: `docs/SPEC.md` (produto, arquitetura, fases), `do
 - Antes de qualquer ação destrutiva (apagar arquivos, reescrever histórico, rodar migração em produção), pergunte.
 - Commits pequenos, no padrão Conventional Commits (`feat:`, `fix:`, `docs:`...).
 
-## Comandos (atualize esta seção quando a Fase 0 criar os scripts)
-- `npm run dev`: front local
-- `npm test` / `npm run lint` / `npm run build`
-- `npm run content:check`: valida o conteúdo
+## Comandos (rodar na raiz; Node 22, ver `.nvmrc`)
+- `npm install`: instala tudo uma vez, na raiz (workspaces do npm; um `package-lock.json` só)
+- `npm run dev`: site local em `http://localhost:4300`
+- `npm test` / `npm run lint` / `npm run build`: testes (Vitest), lint (ESLint) e build estático (`apps/web/dist/web/browser`)
+- `npm run content:check`: valida o conteúdo (Fase 0: JSON, índice e trilhas; a Fase 2 completa com schema, cena e linhas de código)
 - API local (Fase 4+): comando definido quando a API existir
+
+## Máquina local
+- O site sobe na porta **4300**. A 4200 é usada por outro projeto: não usar.
+- Não rodar Docker nesta máquina. Ao encerrar servidores, parar só os processos deste projeto.
