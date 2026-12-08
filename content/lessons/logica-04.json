@@ -1,0 +1,812 @@
+{
+  "id": "logica-04",
+  "trackCode": "LOG",
+  "trackName": "Lógica de programação",
+  "order": 4,
+  "title": "Operadores: em que ordem o computador faz a conta?",
+  "subtitle": "Siga o total de um carrinho de compras sendo calculado, um operador por vez.",
+  "legend": {
+    "request": "valor (dado)",
+    "response": "resultado"
+  },
+  "scene": {
+    "width": 680,
+    "height": 430,
+    "nodes": [
+      {
+        "id": "preco",
+        "name": "Gaveta: preco",
+        "x": 120,
+        "y": 100,
+        "height": 30,
+        "colors": {
+          "top": "#CFE0F3",
+          "left": "#9DBFE4",
+          "right": "#7AA3D2"
+        }
+      },
+      {
+        "id": "frete",
+        "name": "Gaveta: frete",
+        "x": 310,
+        "y": 70,
+        "height": 30,
+        "colors": {
+          "top": "#CFE0F3",
+          "left": "#9DBFE4",
+          "right": "#7AA3D2"
+        }
+      },
+      {
+        "id": "qtd",
+        "name": "Gaveta: qtd",
+        "x": 120,
+        "y": 310,
+        "height": 30,
+        "colors": {
+          "top": "#CFE0F3",
+          "left": "#9DBFE4",
+          "right": "#7AA3D2"
+        }
+      },
+      {
+        "id": "cpu",
+        "name": "CPU (calcula)",
+        "x": 330,
+        "y": 250,
+        "height": 40,
+        "colors": {
+          "top": "#F8D2BC",
+          "left": "#EFAE88",
+          "right": "#DA8E62"
+        }
+      },
+      {
+        "id": "total",
+        "name": "Gaveta: resultado",
+        "x": 570,
+        "y": 230,
+        "height": 30,
+        "colors": {
+          "top": "#D6EBC9",
+          "left": "#9FCB98",
+          "right": "#6FA872"
+        }
+      }
+    ],
+    "links": [
+      [
+        "preco",
+        "cpu"
+      ],
+      [
+        "qtd",
+        "cpu"
+      ],
+      [
+        "frete",
+        "cpu"
+      ],
+      [
+        "cpu",
+        "total"
+      ]
+    ]
+  },
+  "code": {
+    "pseudo": [
+      "preco ← 20",
+      "qtd ← 3",
+      "frete ← 10",
+      "total ← preco * qtd + frete          // 70",
+      "media ← (preco + frete) / 2          // 15",
+      "par ← qtd % 2 = 0                    // falso",
+      "freteGratis ← total >= 100 ou qtd >= 5   // falso"
+    ],
+    "cs": [
+      "int preco = 20;",
+      "int qtd = 3;",
+      "int frete = 10;",
+      "int total = preco * qtd + frete;          // 70",
+      "int media = (preco + frete) / 2;          // 15",
+      "bool par = qtd % 2 == 0;                  // false",
+      "bool freteGratis = total >= 100 || qtd >= 5;  // false"
+    ],
+    "py": [
+      "preco = 20",
+      "qtd = 3",
+      "frete = 10",
+      "total = preco * qtd + frete            # 70",
+      "media = (preco + frete) // 2           # 15  (// = divisão inteira)",
+      "par = qtd % 2 == 0                     # False",
+      "frete_gratis = total >= 100 or qtd >= 5   # False"
+    ],
+    "cpp": [
+      "int main() {",
+      "    int preco = 20;",
+      "    int qtd = 3;",
+      "    int frete = 10;",
+      "    int total = preco * qtd + frete;              // 70",
+      "    int media = (preco + frete) / 2;              // 15",
+      "    bool par = qtd % 2 == 0;                      // false",
+      "    bool freteGratis = total >= 100 || qtd >= 5;  // false",
+      "    return 0;",
+      "}"
+    ],
+    "ts": [
+      "const preco = 20;",
+      "const qtd = 3;",
+      "const frete = 10;",
+      "const total = preco * qtd + frete;             // 70",
+      "const media = (preco + frete) / 2;             // 15",
+      "const par = qtd % 2 === 0;                     // false  (=== compara)",
+      "const freteGratis = total >= 100 || qtd >= 5;  // false"
+    ],
+    "java": [
+      "public class Main {",
+      "    public static void main(String[] args) {",
+      "        int preco = 20;",
+      "        int qtd = 3;",
+      "        int frete = 10;",
+      "        int total = preco * qtd + frete;                 // 70",
+      "        int media = (preco + frete) / 2;                 // 15",
+      "        boolean par = qtd % 2 == 0;                      // false",
+      "        boolean freteGratis = total >= 100 || qtd >= 5;  // false",
+      "    }",
+      "}"
+    ]
+  },
+  "steps": [
+    {
+      "short": "Expressão",
+      "title": "Expressão: uma conta que vira um valor",
+      "tag": "COMEÇO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "preco",
+        "frete",
+        "qtd",
+        "cpu",
+        "total"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "expressão",
+          "value": "—"
+        },
+        {
+          "label": "resolvendo agora",
+          "value": "—"
+        },
+        {
+          "label": "resultado",
+          "value": "—"
+        },
+        {
+          "label": "tipo",
+          "value": "—"
+        }
+      ],
+      "text": "Expressão é qualquer combinação de valores, variáveis e operadores que o computador resolve até sobrar um único valor. preco * qtd + frete é uma expressão: no fim, vira um número só. Vamos calcular o total de um carrinho de compras.",
+      "analogy": "Uma conta na calculadora: você digita vários números e sinais, e ela devolve um resultado.",
+      "keyIdea": "Toda expressão é resolvida até virar um único valor, e esse valor tem um tipo.",
+      "terms": [
+        {
+          "en": "expression",
+          "pt": "expressão"
+        },
+        {
+          "en": "operator",
+          "pt": "operador"
+        }
+      ],
+      "quiz": {
+        "question": "Qual é o valor final da expressão 2 + 2? E qual é o tipo dele?",
+        "answer": "4, do tipo inteiro (int)."
+      },
+      "debug": {
+        "symptom": "Você não sabe que valor uma expressão grande está gerando.",
+        "howToInvestigate": "Quebre em pedaços: guarde cada parte numa variável e mostre na tela. Assim você vê onde o número começa a sair errado."
+      },
+      "highlight": {
+        "pseudo": [
+          1,
+          2,
+          3
+        ],
+        "cs": [
+          1,
+          2,
+          3
+        ],
+        "py": [
+          1,
+          2,
+          3
+        ],
+        "cpp": [
+          2,
+          3,
+          4
+        ],
+        "ts": [
+          1,
+          2,
+          3
+        ],
+        "java": [
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "short": "Multiplicar",
+      "title": "A multiplicação vem primeiro",
+      "tag": "PRECEDÊNCIA",
+      "kind": "req",
+      "path": [
+        "qtd",
+        "cpu"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "preco * qtd → 20 * 3 = 60",
+        "x": 400,
+        "y": 70,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "expressão",
+          "value": "preco * qtd + frete"
+        },
+        {
+          "label": "resolvendo agora",
+          "value": "20 * 3 = 60"
+        },
+        {
+          "label": "resultado",
+          "value": "—"
+        },
+        {
+          "label": "tipo",
+          "value": "int"
+        }
+      ],
+      "text": "Em preco * qtd + frete, o computador não lê da esquerda para a direita como um texto. Ele segue a regra da matemática da escola: multiplicação e divisão antes de soma e subtração. Então, primeiro, preco * qtd: 20 * 3 = 60.",
+      "analogy": "Como na escola: primeiro vezes e dividir, depois mais e menos.",
+      "keyIdea": "* e / são resolvidos antes de + e -. Isso se chama precedência.",
+      "terms": [
+        {
+          "en": "precedence",
+          "pt": "precedência (quem vem primeiro)"
+        },
+        {
+          "en": "multiply",
+          "pt": "multiplicar"
+        }
+      ],
+      "quiz": {
+        "question": "Quanto dá 2 + 3 * 4?",
+        "answer": "14. Primeiro 3 * 4 = 12, depois 2 + 12."
+      },
+      "debug": {
+        "symptom": "A conta dá um valor bem maior ou menor que o esperado.",
+        "howToInvestigate": "Faça a conta à mão seguindo a precedência e compare. Na dúvida, coloque parênteses para deixar a ordem explícita."
+      },
+      "highlight": {
+        "pseudo": [
+          4
+        ],
+        "cs": [
+          4
+        ],
+        "py": [
+          4
+        ],
+        "cpp": [
+          5
+        ],
+        "ts": [
+          4
+        ],
+        "java": [
+          6
+        ]
+      }
+    },
+    {
+      "short": "Somar",
+      "title": "Depois, a soma",
+      "tag": "PRECEDÊNCIA",
+      "kind": "req",
+      "path": [
+        "frete",
+        "cpu"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "60 + frete → 60 + 10 = 70",
+        "x": 400,
+        "y": 70,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "expressão",
+          "value": "60 + frete"
+        },
+        {
+          "label": "resolvendo agora",
+          "value": "60 + 10 = 70"
+        },
+        {
+          "label": "resultado",
+          "value": "—"
+        },
+        {
+          "label": "tipo",
+          "value": "int"
+        }
+      ],
+      "text": "Com a multiplicação resolvida, a expressão ficou 60 + frete. A CPU lê frete na memória (10) e soma: 70. A cada passo a expressão fica menor, até sobrar um valor só.",
+      "analogy": "Resolver uma expressão é como descascar uma cebola: uma camada de cada vez.",
+      "keyIdea": "O computador resolve uma operação por vez, trocando cada pedaço pelo seu resultado.",
+      "terms": [
+        {
+          "en": "evaluate",
+          "pt": "avaliar (resolver)"
+        },
+        {
+          "en": "add",
+          "pt": "somar"
+        }
+      ],
+      "quiz": {
+        "question": "Escreva como a expressão preco * qtd + frete fica depois de cada passo.",
+        "answer": "preco * qtd + frete → 20 * 3 + 10 → 60 + 10 → 70."
+      },
+      "debug": {
+        "symptom": "O resultado não bate e você não sabe em que parte.",
+        "howToInvestigate": "Pare o programa na linha com um breakpoint (F9 no VS Code) e observe cada variável. Ou escreva no papel a expressão diminuindo, como na resposta acima."
+      },
+      "highlight": {
+        "pseudo": [
+          4
+        ],
+        "cs": [
+          4
+        ],
+        "py": [
+          4
+        ],
+        "cpp": [
+          5
+        ],
+        "ts": [
+          4
+        ],
+        "java": [
+          6
+        ]
+      }
+    },
+    {
+      "short": "Guardar",
+      "title": "Guardar o resultado: total ← 70",
+      "tag": "ATRIBUIÇÃO",
+      "kind": "res",
+      "path": [
+        "cpu",
+        "total"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "total ← 70",
+        "x": 400,
+        "y": 70,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "expressão",
+          "value": "70"
+        },
+        {
+          "label": "resolvendo agora",
+          "value": "total ← 70"
+        },
+        {
+          "label": "resultado",
+          "value": "70"
+        },
+        {
+          "label": "tipo",
+          "value": "int"
+        }
+      ],
+      "text": "Só depois de resolver toda a expressão do lado direito é que o resultado vai para a gaveta total. Lembra da lição 2? O ← sempre espera o lado direito terminar.",
+      "analogy": "Fechar a conta e anotar o total na comanda.",
+      "keyIdea": "Primeiro resolve a expressão inteira; depois guarda.",
+      "terms": [
+        {
+          "en": "result",
+          "pt": "resultado"
+        },
+        {
+          "en": "assignment",
+          "pt": "atribuição"
+        }
+      ],
+      "quiz": {
+        "question": "Na linha total ← preco * qtd + frete, quantas operações acontecem antes de guardar?",
+        "answer": "Duas: a multiplicação e a soma. Só então o 70 é guardado."
+      },
+      "debug": {
+        "symptom": "Erro em C# ao escrever if (total = 70).",
+        "howToInvestigate": "= guarda e == compara. Dentro de um se você quer perguntar, então use ==."
+      },
+      "highlight": {
+        "pseudo": [
+          4
+        ],
+        "cs": [
+          4
+        ],
+        "py": [
+          4
+        ],
+        "cpp": [
+          5
+        ],
+        "ts": [
+          4
+        ],
+        "java": [
+          6
+        ]
+      }
+    },
+    {
+      "short": "Parênteses",
+      "title": "Parênteses mudam a ordem",
+      "tag": "PRECEDÊNCIA",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "cpu"
+      ],
+      "bubble": {
+        "text": "(20 + 10) / 2 = 30 / 2 = 15",
+        "x": 400,
+        "y": 70,
+        "bg": "#ECE6F8"
+      },
+      "metrics": [
+        {
+          "label": "expressão",
+          "value": "(preco + frete) / 2"
+        },
+        {
+          "label": "resolvendo agora",
+          "value": "(20 + 10) → 30 / 2"
+        },
+        {
+          "label": "resultado",
+          "value": "15"
+        },
+        {
+          "label": "tipo",
+          "value": "int"
+        }
+      ],
+      "text": "E se você quiser somar antes de dividir? Use parênteses: o que está dentro deles é resolvido primeiro. (preco + frete) / 2 dá (20 + 10) / 2 = 15. Sem os parênteses, daria 20 + 10 / 2 = 25.",
+      "analogy": "Parênteses são um “fura-fila”: passam na frente de todo mundo.",
+      "keyIdea": "Parênteses primeiro, depois * e /, depois + e -.",
+      "terms": [
+        {
+          "en": "parentheses",
+          "pt": "parênteses"
+        },
+        {
+          "en": "order of operations",
+          "pt": "ordem das operações"
+        }
+      ],
+      "quiz": {
+        "question": "Quanto dá (2 + 3) * 4?",
+        "answer": "20. Os parênteses fazem a soma acontecer primeiro."
+      },
+      "debug": {
+        "symptom": "A média de 8 e 6 deu 11.",
+        "howToInvestigate": "Faltaram parênteses: 8 + 6 / 2 = 11. Escreva (8 + 6) / 2."
+      },
+      "highlight": {
+        "pseudo": [
+          5
+        ],
+        "cs": [
+          5
+        ],
+        "py": [
+          5
+        ],
+        "cpp": [
+          6
+        ],
+        "ts": [
+          5
+        ],
+        "java": [
+          7
+        ]
+      }
+    },
+    {
+      "short": "Resto (%)",
+      "title": "O operador %: o resto da divisão",
+      "tag": "OPERADOR",
+      "kind": "req",
+      "path": [
+        "qtd",
+        "cpu"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "3 % 2 = 1  →  1 == 0? falso",
+        "x": 400,
+        "y": 70,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "expressão",
+          "value": "qtd % 2 == 0"
+        },
+        {
+          "label": "resolvendo agora",
+          "value": "3 % 2 = 1 → 1 == 0"
+        },
+        {
+          "label": "resultado",
+          "value": "falso"
+        },
+        {
+          "label": "tipo",
+          "value": "bool"
+        }
+      ],
+      "text": "% dá o resto de uma divisão: 3 % 2 = 1, porque 3 dividido por 2 dá 1 e sobra 1. Se o resto da divisão por 2 é 0, o número é par. Aqui, 1 == 0 é falso, então qtd não é par. A comparação == transforma o resultado num bool.",
+      "analogy": "Dividir 3 balas entre 2 crianças: cada uma ganha 1 e sobra 1.",
+      "keyIdea": "n % 2 == 0 é o jeito clássico de testar se um número é par.",
+      "terms": [
+        {
+          "en": "modulo (%)",
+          "pt": "resto da divisão"
+        },
+        {
+          "en": "==",
+          "pt": "compara: é igual a?"
+        }
+      ],
+      "quiz": {
+        "question": "Quanto dá 10 % 3?",
+        "answer": "1. 10 dividido por 3 dá 3 e sobra 1."
+      },
+      "debug": {
+        "symptom": "O teste de par diz que todo número é par.",
+        "howToInvestigate": "Confira se está comparando o resto (n % 2 == 0) e não a divisão (n / 2 == 0). Teste com 3, 4 e 0."
+      },
+      "highlight": {
+        "pseudo": [
+          6
+        ],
+        "cs": [
+          6
+        ],
+        "py": [
+          6
+        ],
+        "cpp": [
+          7
+        ],
+        "ts": [
+          6
+        ],
+        "java": [
+          8
+        ]
+      }
+    },
+    {
+      "short": "E / ou",
+      "title": "Combinar condições: e, ou, não",
+      "tag": "LÓGICA",
+      "kind": "res",
+      "path": [
+        "cpu",
+        "total"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "falso || falso → falso",
+        "x": 400,
+        "y": 70,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "expressão",
+          "value": "total >= 100 || qtd >= 5"
+        },
+        {
+          "label": "resolvendo agora",
+          "value": "falso || falso"
+        },
+        {
+          "label": "resultado",
+          "value": "falso"
+        },
+        {
+          "label": "tipo",
+          "value": "bool"
+        }
+      ],
+      "text": "Frete grátis se total >= 100 ou qtd >= 5. Cada comparação vira um bool: 70 >= 100 é falso; 3 >= 5 é falso. O ou (||) só dá falso quando os dois lados são falsos, então não há frete grátis. O e (&&) exige os dois verdadeiros; o não (!) inverte.",
+      "analogy": "“Ou” é uma porta com duas chaves: basta uma para abrir. “E” é um cofre com duas fechaduras: precisa das duas.",
+      "keyIdea": "ou: basta um verdadeiro. e: precisa dos dois. não: inverte.",
+      "terms": [
+        {
+          "en": "OR (||)",
+          "pt": "ou"
+        },
+        {
+          "en": "AND (&&)",
+          "pt": "e"
+        }
+      ],
+      "quiz": {
+        "question": "Se o total fosse 120, teria frete grátis?",
+        "answer": "Sim: 120 >= 100 é verdadeiro, e no ou basta um lado verdadeiro."
+      },
+      "debug": {
+        "symptom": "Uma regra com “e” nunca dá verdadeiro.",
+        "howToInvestigate": "Talvez devesse ser “ou”. Monte uma tabela com o valor de cada lado e o resultado esperado, e compare com o que o programa faz."
+      },
+      "highlight": {
+        "pseudo": [
+          7
+        ],
+        "cs": [
+          7
+        ],
+        "py": [
+          7
+        ],
+        "cpp": [
+          8
+        ],
+        "ts": [
+          7
+        ],
+        "java": [
+          9
+        ]
+      }
+    },
+    {
+      "short": "Resumo",
+      "title": "A ordem em que a CPU resolve",
+      "tag": "RESUMO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "preco",
+        "frete",
+        "qtd",
+        "cpu",
+        "total"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "expressão",
+          "value": "—"
+        },
+        {
+          "label": "resolvendo agora",
+          "value": "—"
+        },
+        {
+          "label": "resultado",
+          "value": "—"
+        },
+        {
+          "label": "tipo",
+          "value": "—"
+        }
+      ],
+      "text": "A CPU resolve nesta ordem: (1) parênteses; (2) * / %; (3) + -; (4) comparações (>, >=, ==); (5) e, depois ou; (6) por último, guarda com ←. Na dúvida, use parênteses: eles deixam o código mais fácil de ler, para você e para quem vier depois.",
+      "analogy": "Uma fila com prioridades: cada operador sabe a sua vez.",
+      "keyIdea": "A precedência decide a ordem; os parênteses deixam a ordem óbvia.",
+      "terms": [
+        {
+          "en": "operator precedence",
+          "pt": "precedência de operadores"
+        },
+        {
+          "en": "readability",
+          "pt": "legibilidade"
+        }
+      ],
+      "quiz": {
+        "question": "Quanto dá 10 - 2 * 3 + 1? Mostre a ordem.",
+        "answer": "5. Primeiro 2 * 3 = 6; depois, da esquerda para a direita: 10 - 6 = 4 e 4 + 1 = 5."
+      },
+      "debug": {
+        "symptom": "Uma expressão longa está errada e você não acha onde.",
+        "howToInvestigate": "Quebre em variáveis intermediárias com bons nomes (subtotal, desconto). Cada uma vira um ponto que você consegue conferir."
+      },
+      "highlight": {
+        "pseudo": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "cs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "cpp": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "ts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "java": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    }
+  ]
+}

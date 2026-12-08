@@ -1,0 +1,552 @@
+{
+  "id": "fundamentos-01",
+  "trackCode": "FUN",
+  "trackName": "Fundamentos do computador",
+  "order": 1,
+  "title": "O que acontece quando você aperta uma tecla?",
+  "subtitle": "Siga a letra A do teclado até o arquivo salvo.",
+  "legend": {
+    "request": "instrução ou dado",
+    "response": "resultado"
+  },
+  "scene": {
+    "width": 680,
+    "height": 430,
+    "nodes": [
+      {
+        "id": "teclado",
+        "name": "Teclado (entrada)",
+        "x": 110,
+        "y": 310,
+        "height": 14,
+        "colors": {
+          "top": "#DCD3F3",
+          "left": "#B9ABE3",
+          "right": "#9A89D0"
+        }
+      },
+      {
+        "id": "cpu",
+        "name": "CPU (processador)",
+        "x": 300,
+        "y": 225,
+        "height": 40,
+        "colors": {
+          "top": "#F8D2BC",
+          "left": "#EFAE88",
+          "right": "#DA8E62"
+        }
+      },
+      {
+        "id": "tela",
+        "name": "Tela (saída)",
+        "x": 190,
+        "y": 90,
+        "height": 30,
+        "colors": {
+          "top": "#C8E6E0",
+          "left": "#93CBC0",
+          "right": "#6AAE9F"
+        }
+      },
+      {
+        "id": "ram",
+        "name": "Memória RAM",
+        "x": 480,
+        "y": 310,
+        "height": 26,
+        "colors": {
+          "top": "#CFE0F3",
+          "left": "#9DBFE4",
+          "right": "#7AA3D2"
+        }
+      },
+      {
+        "id": "ssd",
+        "name": "SSD (armazenamento)",
+        "x": 600,
+        "y": 170,
+        "height": 52,
+        "colors": {
+          "top": "#F8E3A6",
+          "left": "#EBC764",
+          "right": "#D2A93C"
+        }
+      }
+    ],
+    "links": [
+      [
+        "teclado",
+        "cpu"
+      ],
+      [
+        "cpu",
+        "tela"
+      ],
+      [
+        "cpu",
+        "ram"
+      ],
+      [
+        "ram",
+        "ssd"
+      ]
+    ]
+  },
+  "code": null,
+  "steps": [
+    {
+      "short": "Peças",
+      "title": "As cinco peças do computador",
+      "tag": "COMEÇO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "teclado",
+        "cpu",
+        "tela",
+        "ram",
+        "ssd"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "Todas as partes"
+        },
+        {
+          "label": "O QUE VIAJA",
+          "value": "—"
+        },
+        {
+          "label": "ESCRITO COMO",
+          "value": "—"
+        },
+        {
+          "label": "SALTOS",
+          "value": "0"
+        }
+      ],
+      "text": "Todo computador, do celular ao servidor, tem as mesmas peças básicas: algo para entrar informação (teclado), algo que processa (CPU), uma mesa de trabalho rápida (RAM), um armário que guarda (SSD) e algo que mostra o resultado (tela).",
+      "analogy": "Uma cozinha: o pedido chega, o cozinheiro (CPU) trabalha na bancada (RAM), pega ingredientes na despensa (SSD) e entrega o prato (tela).",
+      "keyIdea": "Entrada → processamento → saída. Todo sistema segue esse desenho.",
+      "terms": [
+        {
+          "en": "CPU",
+          "pt": "processador"
+        },
+        {
+          "en": "input / output",
+          "pt": "entrada / saída"
+        }
+      ],
+      "quiz": {
+        "question": "Qual peça processa e qual peça guarda as coisas mesmo com o computador desligado?",
+        "answer": "A CPU processa. O SSD (armazenamento) guarda mesmo sem energia."
+      },
+      "debug": {
+        "symptom": "O computador liga, mas a tela fica preta.",
+        "howToInvestigate": "Divida pelas peças: o monitor está ligado e com o cabo certo? Se ele mostra o logo da marca ao ligar, a saída funciona e o problema está antes dela."
+      },
+      "highlight": {}
+    },
+    {
+      "short": "Abrir",
+      "title": "Abrir um programa",
+      "tag": "DADO",
+      "kind": "req",
+      "path": [
+        "ssd",
+        "ram"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "copiando o editor de texto",
+        "x": 300,
+        "y": 120,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "Memória RAM"
+        },
+        {
+          "label": "O QUE VIAJA",
+          "value": "Programa"
+        },
+        {
+          "label": "ESCRITO COMO",
+          "value": "bits (0 e 1)"
+        },
+        {
+          "label": "SALTOS",
+          "value": "1"
+        }
+      ],
+      "text": "O programa fica guardado no SSD. Quando você clica para abrir, o sistema operacional copia o programa para a RAM, porque a CPU trabalha com o que está na RAM, que é muito mais rápida.",
+      "analogy": "Tirar os ingredientes da despensa e colocar na bancada antes de cozinhar.",
+      "keyIdea": "Programas ficam guardados no SSD, mas rodam a partir da RAM.",
+      "terms": [
+        {
+          "en": "storage",
+          "pt": "armazenamento"
+        },
+        {
+          "en": "RAM",
+          "pt": "memória de trabalho"
+        }
+      ],
+      "quiz": {
+        "question": "Por que o programa é copiado para a RAM em vez de rodar direto do SSD?",
+        "answer": "Porque a RAM é muito mais rápida, e a CPU precisa buscar instruções nela o tempo todo."
+      },
+      "debug": {
+        "symptom": "O programa demora muito para abrir.",
+        "howToInvestigate": "Abra o Gerenciador de Tarefas (Ctrl+Shift+Esc): se o disco está em 100%, o gargalo é ler do armazenamento."
+      },
+      "highlight": {}
+    },
+    {
+      "short": "Instrução",
+      "title": "A CPU busca uma instrução",
+      "tag": "INSTRUÇÃO",
+      "kind": "req",
+      "path": [
+        "ram",
+        "cpu"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "instrução: esperar uma tecla",
+        "x": 400,
+        "y": 62,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "CPU (processador)"
+        },
+        {
+          "label": "O QUE VIAJA",
+          "value": "Instrução"
+        },
+        {
+          "label": "ESCRITO COMO",
+          "value": "bits (0 e 1)"
+        },
+        {
+          "label": "SALTOS",
+          "value": "1"
+        }
+      ],
+      "text": "Um programa é uma lista de instruções bem simples: somar, comparar, guardar, pular para outra linha. A CPU busca a próxima instrução na RAM, uma de cada vez, bilhões de vezes por segundo.",
+      "analogy": "O cozinheiro lendo a receita, uma linha por vez.",
+      "keyIdea": "Programa = lista de instruções. A CPU executa uma de cada vez, muito rápido.",
+      "terms": [
+        {
+          "en": "instruction",
+          "pt": "instrução"
+        },
+        {
+          "en": "clock (GHz)",
+          "pt": "bilhões de ciclos por segundo"
+        }
+      ],
+      "quiz": {
+        "question": "O que é um programa, do ponto de vista da CPU?",
+        "answer": "Uma lista de instruções simples guardada na memória e executada uma de cada vez."
+      },
+      "debug": {
+        "symptom": "Um programa trava e para de responder.",
+        "howToInvestigate": "Veja no Gerenciador de Tarefas se ele usa muita CPU: ele pode estar preso repetindo as mesmas instruções sem parar (um loop infinito)."
+      },
+      "highlight": {}
+    },
+    {
+      "short": "Tecla",
+      "title": "Você aperta a tecla A",
+      "tag": "ENTRADA",
+      "kind": "req",
+      "path": [
+        "teclado",
+        "cpu"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "A → 65 → 01000001",
+        "x": 20,
+        "y": 195,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "CPU (processador)"
+        },
+        {
+          "label": "O QUE VIAJA",
+          "value": "Código da tecla"
+        },
+        {
+          "label": "ESCRITO COMO",
+          "value": "bits (0 e 1)"
+        },
+        {
+          "label": "SALTOS",
+          "value": "1"
+        }
+      ],
+      "text": "O teclado não envia a letra em si. Ele avisa qual tecla foi apertada com um código, e o sistema transforma isso no número da letra: A maiúscula vale 65, que em binário é 01000001. Para o computador, tudo é número: letras, cores, sons.",
+      "analogy": "Como o código Morse: cada letra vira uma sequência combinada de sinais.",
+      "keyIdea": "Dentro do computador tudo vira número, e todo número vira bits (0 e 1).",
+      "terms": [
+        {
+          "en": "bit",
+          "pt": "0 ou 1"
+        },
+        {
+          "en": "byte",
+          "pt": "8 bits"
+        }
+      ],
+      "quiz": {
+        "question": "Quantos bits tem um byte? E como a letra A é guardada?",
+        "answer": "Um byte tem 8 bits. A letra A é o número 65, guardado como 01000001."
+      },
+      "debug": {
+        "symptom": "Você digita um acento e aparece algo estranho, como Ã©.",
+        "howToInvestigate": "Dois programas leram os mesmos números com tabelas diferentes (codificação). Confira se os dois usam UTF-8."
+      },
+      "highlight": {}
+    },
+    {
+      "short": "Ciclo",
+      "title": "Buscar, decodificar, executar",
+      "tag": "PROCESSAMENTO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "cpu"
+      ],
+      "bubble": {
+        "text": "buscar → decodificar → executar",
+        "x": 330,
+        "y": 120,
+        "bg": "#ECE6F8"
+      },
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "CPU (processador)"
+        },
+        {
+          "label": "O QUE VIAJA",
+          "value": "Processando"
+        },
+        {
+          "label": "ESCRITO COMO",
+          "value": "bits (0 e 1)"
+        },
+        {
+          "label": "SALTOS",
+          "value": "0"
+        }
+      ],
+      "text": "Dentro da CPU acontece sempre o mesmo ciclo: buscar a instrução, entender o que ela pede (decodificar) e fazer (executar). Aqui a instrução é “guarde o número 65 e mande desenhar a letra”.",
+      "analogy": "Ler a linha da receita, entender o que ela pede, fazer e partir para a próxima.",
+      "keyIdea": "Buscar → decodificar → executar, repetido sem parar enquanto o computador está ligado.",
+      "terms": [
+        {
+          "en": "fetch",
+          "pt": "buscar"
+        },
+        {
+          "en": "execute",
+          "pt": "executar"
+        }
+      ],
+      "quiz": {
+        "question": "Quais são as três etapas do ciclo da CPU?",
+        "answer": "Buscar a instrução, decodificar (entender) e executar."
+      },
+      "debug": {
+        "symptom": "O computador fica lento com muitos programas abertos.",
+        "howToInvestigate": "A CPU divide o tempo entre todos. Veja quem usa mais CPU e RAM e feche um de cada vez, medindo a diferença."
+      },
+      "highlight": {}
+    },
+    {
+      "short": "Guardar",
+      "title": "Guardar na memória",
+      "tag": "DADO",
+      "kind": "req",
+      "path": [
+        "cpu",
+        "ram"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "guardar 01000001 numa gaveta",
+        "x": 330,
+        "y": 120,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "Memória RAM"
+        },
+        {
+          "label": "O QUE VIAJA",
+          "value": "Dado (65)"
+        },
+        {
+          "label": "ESCRITO COMO",
+          "value": "bits (0 e 1)"
+        },
+        {
+          "label": "SALTOS",
+          "value": "1"
+        }
+      ],
+      "text": "A CPU guarda o resultado na RAM. A RAM é como um corredor de gavetas numeradas: cada gaveta tem um endereço e guarda um número. O texto que você digita fica ali enquanto o programa está aberto.",
+      "analogy": "Um armário de gavetas numeradas: para achar algo, você precisa do número da gaveta.",
+      "keyIdea": "A memória é organizada por endereços. Variáveis, que você vai ver em Lógica, são nomes para essas gavetas.",
+      "terms": [
+        {
+          "en": "memory address",
+          "pt": "endereço de memória"
+        },
+        {
+          "en": "volatile",
+          "pt": "volátil (apaga sem energia)"
+        }
+      ],
+      "quiz": {
+        "question": "O que acontece com o que está na RAM se a energia cair?",
+        "answer": "Some. A RAM é volátil: só guarda enquanto tem energia."
+      },
+      "debug": {
+        "symptom": "A luz caiu e você perdeu o texto que não tinha salvado.",
+        "howToInvestigate": "O texto estava só na RAM. É para isso que salvar existe (passo 8): copiar da RAM para o armazenamento."
+      },
+      "highlight": {}
+    },
+    {
+      "short": "Tela",
+      "title": "Mostrar na tela",
+      "tag": "SAÍDA",
+      "kind": "res",
+      "path": [
+        "cpu",
+        "tela"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "desenhar a letra “A”",
+        "x": 300,
+        "y": 62,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "Tela (saída)"
+        },
+        {
+          "label": "O QUE VIAJA",
+          "value": "Resultado"
+        },
+        {
+          "label": "ESCRITO COMO",
+          "value": "bits (0 e 1)"
+        },
+        {
+          "label": "SALTOS",
+          "value": "1"
+        }
+      ],
+      "text": "A CPU manda o resultado para a saída. A placa de vídeo transforma isso em pontinhos coloridos (pixels) e a letra A aparece na tela. Tudo isso acontece em milésimos de segundo.",
+      "analogy": "O prato pronto saindo da cozinha para a mesa.",
+      "keyIdea": "Saída é como o resultado volta para você: tela, som, impressora, rede.",
+      "terms": [
+        {
+          "en": "output",
+          "pt": "saída"
+        },
+        {
+          "en": "GPU",
+          "pt": "placa de vídeo"
+        }
+      ],
+      "quiz": {
+        "question": "Cite três dispositivos de saída.",
+        "answer": "Tela, caixa de som e impressora. A rede também pode ser uma saída."
+      },
+      "debug": {
+        "symptom": "Você digita e a letra demora para aparecer.",
+        "howToInvestigate": "Siga o caminho: o teclado sem fio está com pilha fraca? A CPU está ocupada? Teste outro teclado para isolar a peça."
+      },
+      "highlight": {}
+    },
+    {
+      "short": "Salvar",
+      "title": "Salvar o arquivo",
+      "tag": "SAÍDA",
+      "kind": "res",
+      "path": [
+        "ram",
+        "ssd"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "arquivo.txt salvo",
+        "x": 300,
+        "y": 120,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "SSD (armazenamento)"
+        },
+        {
+          "label": "O QUE VIAJA",
+          "value": "Arquivo"
+        },
+        {
+          "label": "ESCRITO COMO",
+          "value": "bits (0 e 1)"
+        },
+        {
+          "label": "SALTOS",
+          "value": "1"
+        }
+      ],
+      "text": "Quando você aperta Ctrl+S, o texto que estava na RAM é copiado para o SSD. Agora ele continua existindo mesmo com o computador desligado. Esse vai e volta entre armazenamento e memória acontece o tempo todo.",
+      "analogy": "Guardar a sobra do jantar na geladeira para comer amanhã.",
+      "keyIdea": "RAM é rápida e temporária; SSD é mais lento e permanente. Programas movem dados entre os dois o tempo todo.",
+      "terms": [
+        {
+          "en": "save",
+          "pt": "salvar"
+        },
+        {
+          "en": "file",
+          "pt": "arquivo"
+        }
+      ],
+      "quiz": {
+        "question": "Explique com suas palavras, em três frases, o caminho da letra A, do teclado até o arquivo salvo.",
+        "answer": "Compare com: teclado envia o código → CPU processa → guarda na RAM → mostra na tela → Ctrl+S copia para o SSD."
+      },
+      "debug": {
+        "symptom": "Aparece “disco cheio” ao salvar.",
+        "howToInvestigate": "O destino não tem espaço. Confira o espaço livre do disco antes de culpar o programa."
+      },
+      "highlight": {}
+    }
+  ]
+}

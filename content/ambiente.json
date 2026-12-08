@@ -1,0 +1,824 @@
+{
+  "checkedAt": "2026-12-08",
+  "os": [
+    [
+      "win",
+      "Windows"
+    ],
+    [
+      "mac",
+      "macOS"
+    ],
+    [
+      "linux",
+      "Linux (Ubuntu/Debian)"
+    ]
+  ],
+  "tools": [
+    [
+      "base",
+      "Base: VS Code + Git"
+    ],
+    [
+      "py",
+      "Python"
+    ],
+    [
+      "cs",
+      "C# / .NET"
+    ],
+    [
+      "ts",
+      "Node / TypeScript"
+    ],
+    [
+      "java",
+      "Java"
+    ],
+    [
+      "cpp",
+      "C / C++"
+    ]
+  ],
+  "install": {
+    "base": {
+      "win": [
+        {
+          "t": "Abra o terminal",
+          "cmds": [],
+          "note": "Aperte a tecla Windows, digite “Terminal” e abra o Windows Terminal (PowerShell). O winget, gerenciador de pacotes do Windows, já vem no Windows 10 e 11 atualizados."
+        },
+        {
+          "t": "Instale o VS Code e o Git",
+          "cmds": [
+            "winget install Microsoft.VisualStudioCode",
+            "winget install Git.Git"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Confira se deu certo",
+          "cmds": [
+            "code --version",
+            "git --version"
+          ],
+          "note": "Feche e abra o terminal antes de conferir: ele só enxerga programas novos quando abre de novo."
+        }
+      ],
+      "mac": [
+        {
+          "t": "Abra o Terminal",
+          "cmds": [],
+          "note": "Cmd + Espaço, digite “Terminal” e aperte Enter."
+        },
+        {
+          "t": "Instale o Homebrew, o gerenciador de pacotes do Mac",
+          "cmds": [
+            "/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\""
+          ],
+          "note": "No fim, o instalador mostra duas linhas para colocar o brew no PATH. Copie e rode as duas."
+        },
+        {
+          "t": "Instale o VS Code e o Git",
+          "cmds": [
+            "brew install --cask visual-studio-code",
+            "brew install git"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Confira se deu certo",
+          "cmds": [
+            "code --version",
+            "git --version"
+          ],
+          "note": "Feche e abra o terminal antes de conferir: ele só enxerga programas novos quando abre de novo."
+        }
+      ],
+      "linux": [
+        {
+          "t": "Abra o terminal",
+          "cmds": [],
+          "note": "Ctrl + Alt + T na maioria das distribuições."
+        },
+        {
+          "t": "Atualize a lista de pacotes",
+          "cmds": [
+            "sudo apt update"
+          ],
+          "note": "O sudo pede sua senha: ela não aparece enquanto você digita, e isso é normal."
+        },
+        {
+          "t": "Instale o VS Code e o Git",
+          "cmds": [
+            "sudo snap install code --classic",
+            "sudo apt install -y git"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Confira se deu certo",
+          "cmds": [
+            "code --version",
+            "git --version"
+          ],
+          "note": ""
+        }
+      ]
+    },
+    "py": {
+      "win": [
+        {
+          "t": "Instale o Python install manager (instalador oficial)",
+          "cmds": [
+            "winget install 9NQ7512CXL7T"
+          ],
+          "note": "É o novo jeito oficial de instalar Python no Windows. Ele traz o comando py."
+        },
+        {
+          "t": "Confira a versão",
+          "cmds": [
+            "py --version"
+          ],
+          "note": "Feche e abra o terminal antes de conferir: ele só enxerga programas novos quando abre de novo. Na primeira vez, ele pode abrir um assistente de configuração: aceite o padrão."
+        },
+        {
+          "t": "Instale a extensão do VS Code",
+          "cmds": [
+            "code --install-extension ms-python.python"
+          ],
+          "note": ""
+        }
+      ],
+      "mac": [
+        {
+          "t": "Instale o Python",
+          "cmds": [
+            "brew install python"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Confira a versão",
+          "cmds": [
+            "python3 --version"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Instale a extensão do VS Code",
+          "cmds": [
+            "code --install-extension ms-python.python"
+          ],
+          "note": ""
+        }
+      ],
+      "linux": [
+        {
+          "t": "Instale o Python, o venv e o pip",
+          "cmds": [
+            "sudo apt install -y python3 python3-venv python3-pip"
+          ],
+          "note": "O Ubuntu já vem com Python, mas o venv (ambientes isolados) e o pip (pacotes) costumam faltar."
+        },
+        {
+          "t": "Confira a versão",
+          "cmds": [
+            "python3 --version"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Instale a extensão do VS Code",
+          "cmds": [
+            "code --install-extension ms-python.python"
+          ],
+          "note": ""
+        }
+      ]
+    },
+    "cs": {
+      "win": [
+        {
+          "t": "Instale o .NET SDK",
+          "cmds": [
+            "winget install Microsoft.DotNet.SDK.10"
+          ],
+          "note": "O SDK traz o compilador e o runtime. O .NET 10 é a versão de suporte longo (LTS)."
+        },
+        {
+          "t": "Confira a versão",
+          "cmds": [
+            "dotnet --version"
+          ],
+          "note": "Feche e abra o terminal antes de conferir: ele só enxerga programas novos quando abre de novo. Deve aparecer 10 seguido de mais números."
+        },
+        {
+          "t": "Instale a extensão do VS Code",
+          "cmds": [
+            "code --install-extension ms-dotnettools.csdevkit"
+          ],
+          "note": ""
+        }
+      ],
+      "mac": [
+        {
+          "t": "Instale o .NET SDK",
+          "cmds": [
+            "brew install --cask dotnet-sdk"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Confira a versão",
+          "cmds": [
+            "dotnet --version"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Instale a extensão do VS Code",
+          "cmds": [
+            "code --install-extension ms-dotnettools.csdevkit"
+          ],
+          "note": ""
+        }
+      ],
+      "linux": [
+        {
+          "t": "Instale o .NET SDK",
+          "cmds": [
+            "sudo apt install -y dotnet-sdk-10.0"
+          ],
+          "note": "No Ubuntu 26.04 ele já está no repositório oficial. No Ubuntu 24.04, se aparecer “Unable to locate package”, rode antes: sudo add-apt-repository ppa:dotnet/backports e sudo apt update."
+        },
+        {
+          "t": "Confira a versão",
+          "cmds": [
+            "dotnet --version"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Instale a extensão do VS Code",
+          "cmds": [
+            "code --install-extension ms-dotnettools.csdevkit"
+          ],
+          "note": ""
+        }
+      ]
+    },
+    "ts": {
+      "win": [
+        {
+          "t": "Instale o Node.js (versão LTS)",
+          "cmds": [
+            "winget install OpenJS.NodeJS.LTS"
+          ],
+          "note": "O Node roda JavaScript fora do navegador e traz o npm, o gerenciador de pacotes."
+        },
+        {
+          "t": "Confira as versões",
+          "cmds": [
+            "node --version",
+            "npm --version"
+          ],
+          "note": "Feche e abra o terminal antes de conferir: ele só enxerga programas novos quando abre de novo."
+        },
+        {
+          "t": "O VS Code já entende TypeScript",
+          "cmds": [],
+          "note": "Não precisa de extensão: o suporte a TypeScript vem embutido."
+        }
+      ],
+      "mac": [
+        {
+          "t": "Instale o nvm (gerencia versões do Node)",
+          "cmds": [
+            "curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash"
+          ],
+          "note": "Feche e abra o terminal antes de conferir: ele só enxerga programas novos quando abre de novo."
+        },
+        {
+          "t": "Instale a versão LTS do Node",
+          "cmds": [
+            "nvm install --lts"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Confira as versões",
+          "cmds": [
+            "node --version",
+            "npm --version"
+          ],
+          "note": ""
+        }
+      ],
+      "linux": [
+        {
+          "t": "Instale o nvm (gerencia versões do Node)",
+          "cmds": [
+            "curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.3/install.sh | bash"
+          ],
+          "note": "O Node do apt costuma ser antigo; o nvm instala a versão que você quiser. Feche e abra o terminal antes de conferir: ele só enxerga programas novos quando abre de novo."
+        },
+        {
+          "t": "Instale a versão LTS do Node",
+          "cmds": [
+            "nvm install --lts"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Confira as versões",
+          "cmds": [
+            "node --version",
+            "npm --version"
+          ],
+          "note": ""
+        }
+      ]
+    },
+    "java": {
+      "win": [
+        {
+          "t": "Instale o JDK (Temurin 25, versão LTS)",
+          "cmds": [
+            "winget install EclipseAdoptium.Temurin.25.JDK"
+          ],
+          "note": "JDK = kit de desenvolvimento: compilador (javac) + máquina virtual (java)."
+        },
+        {
+          "t": "Confira a versão",
+          "cmds": [
+            "java --version"
+          ],
+          "note": "Feche e abra o terminal antes de conferir: ele só enxerga programas novos quando abre de novo."
+        },
+        {
+          "t": "Instale as extensões do VS Code",
+          "cmds": [
+            "code --install-extension vscjava.vscode-java-pack"
+          ],
+          "note": ""
+        }
+      ],
+      "mac": [
+        {
+          "t": "Instale o JDK (Temurin 25, versão LTS)",
+          "cmds": [
+            "brew install --cask temurin@25"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Confira a versão",
+          "cmds": [
+            "java --version"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Instale as extensões do VS Code",
+          "cmds": [
+            "code --install-extension vscjava.vscode-java-pack"
+          ],
+          "note": ""
+        }
+      ],
+      "linux": [
+        {
+          "t": "Instale o JDK",
+          "cmds": [
+            "sudo apt install -y default-jdk"
+          ],
+          "note": "Instala o JDK padrão da sua versão do Ubuntu ou Debian."
+        },
+        {
+          "t": "Confira a versão",
+          "cmds": [
+            "java --version"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Instale as extensões do VS Code",
+          "cmds": [
+            "code --install-extension vscjava.vscode-java-pack"
+          ],
+          "note": ""
+        }
+      ]
+    },
+    "cpp": {
+      "win": [
+        {
+          "t": "Instale o MSYS2",
+          "cmds": [
+            "winget install MSYS2.MSYS2"
+          ],
+          "note": "O MSYS2 traz o compilador GCC (g++) para Windows, como recomenda a documentação do VS Code."
+        },
+        {
+          "t": "No menu Iniciar, abra “MSYS2 UCRT64” e rode",
+          "cmds": [
+            "pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain"
+          ],
+          "note": "Aperte Enter para aceitar o padrão e Y para confirmar."
+        },
+        {
+          "t": "Coloque o compilador no PATH",
+          "cmds": [],
+          "note": "Pesquise “variáveis de ambiente” no Windows → Variáveis de Ambiente → Path → Editar → Novo → C:\\msys64\\ucrt64\\bin. Depois feche e abra o terminal."
+        },
+        {
+          "t": "Confira as versões",
+          "cmds": [
+            "g++ --version",
+            "gdb --version"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Instale a extensão do VS Code",
+          "cmds": [
+            "code --install-extension ms-vscode.cpptools"
+          ],
+          "note": ""
+        }
+      ],
+      "mac": [
+        {
+          "t": "Instale as ferramentas de linha de comando da Apple",
+          "cmds": [
+            "xcode-select --install"
+          ],
+          "note": "Traz o compilador clang (no Mac, o comando g++ chama o clang) e o Git."
+        },
+        {
+          "t": "Confira a versão",
+          "cmds": [
+            "g++ --version"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Instale a extensão do VS Code",
+          "cmds": [
+            "code --install-extension ms-vscode.cpptools"
+          ],
+          "note": ""
+        }
+      ],
+      "linux": [
+        {
+          "t": "Instale o compilador e o depurador",
+          "cmds": [
+            "sudo apt install -y build-essential gdb"
+          ],
+          "note": "O build-essential traz gcc, g++ e make."
+        },
+        {
+          "t": "Confira a versão",
+          "cmds": [
+            "g++ --version"
+          ],
+          "note": ""
+        },
+        {
+          "t": "Instale a extensão do VS Code",
+          "cmds": [
+            "code --install-extension ms-vscode.cpptools"
+          ],
+          "note": ""
+        }
+      ]
+    }
+  },
+  "hello": {
+    "base": {
+      "file": "ola.txt",
+      "code": [
+        "Olá, mundo!"
+      ],
+      "run": {
+        "win": [
+          "type ola.txt"
+        ],
+        "mac": [
+          "cat ola.txt"
+        ],
+        "linux": [
+          "cat ola.txt"
+        ]
+      },
+      "note": "Ainda sem linguagem: só para testar o terminal. Escolha uma linguagem acima para o primeiro programa de verdade."
+    },
+    "py": {
+      "file": "main.py",
+      "code": [
+        "print(\"Olá, mundo!\")"
+      ],
+      "run": {
+        "win": [
+          "py main.py"
+        ],
+        "mac": [
+          "python3 main.py"
+        ],
+        "linux": [
+          "python3 main.py"
+        ]
+      },
+      "note": "Python não precisa compilar antes: o interpretador lê e executa o arquivo direto."
+    },
+    "cs": {
+      "file": "app.cs",
+      "code": [
+        "Console.WriteLine(\"Olá, mundo!\");"
+      ],
+      "run": {
+        "win": [
+          "dotnet run app.cs"
+        ],
+        "mac": [
+          "dotnet run app.cs"
+        ],
+        "linux": [
+          "dotnet run app.cs"
+        ]
+      },
+      "note": "O .NET 10 roda um arquivo .cs sozinho. Para projetos maiores: dotnet new console -o MeuApp, depois cd MeuApp e dotnet run."
+    },
+    "ts": {
+      "file": "main.ts",
+      "code": [
+        "const nome: string = \"mundo\";",
+        "console.log(`Olá, ${nome}!`);"
+      ],
+      "run": {
+        "win": [
+          "node main.ts"
+        ],
+        "mac": [
+          "node main.ts"
+        ],
+        "linux": [
+          "node main.ts"
+        ]
+      },
+      "note": "Versões novas do Node rodam TypeScript simples direto, só apagando os tipos (sem conferir se estão certos). Se a sua não rodar, use npx tsx main.ts. Para conferir os tipos: npx tsc --noEmit main.ts."
+    },
+    "java": {
+      "file": "Main.java",
+      "code": [
+        "public class Main {",
+        "    public static void main(String[] args) {",
+        "        System.out.println(\"Olá, mundo!\");",
+        "    }",
+        "}"
+      ],
+      "run": {
+        "win": [
+          "java Main.java"
+        ],
+        "mac": [
+          "java Main.java"
+        ],
+        "linux": [
+          "java Main.java"
+        ]
+      },
+      "note": "Desde o Java 11 dá para rodar um arquivo direto. Em projetos, o caminho clássico é compilar (javac Main.java) e depois rodar (java Main)."
+    },
+    "cpp": {
+      "file": "main.cpp",
+      "code": [
+        "#include <iostream>",
+        "",
+        "int main() {",
+        "    std::cout << \"Olá, mundo!\" << std::endl;",
+        "    return 0;",
+        "}"
+      ],
+      "run": {
+        "win": [
+          "g++ main.cpp -o main",
+          ".\\main.exe"
+        ],
+        "mac": [
+          "g++ main.cpp -o main",
+          "./main"
+        ],
+        "linux": [
+          "g++ main.cpp -o main",
+          "./main"
+        ]
+      },
+      "note": "Dois passos: o g++ compila e gera um executável; depois você roda o executável. É a linguagem mais “perto” da CPU desta lista."
+    }
+  },
+  "pipeline": {
+    "base": {
+      "kind": "FERRAMENTAS",
+      "typing": "não se aplica",
+      "theory": "O editor é onde você escreve texto. O terminal é onde você conversa com o sistema operacional por comandos. Cada linguagem traz um programa (compilador ou interpretador) que você chama pelo terminal.",
+      "steps": [
+        [
+          "VS Code",
+          "editor: você escreve"
+        ],
+        [
+          "Terminal",
+          "você dá o comando"
+        ],
+        [
+          "Compilador / interpretador",
+          "traduz o código"
+        ],
+        [
+          "CPU",
+          "executa"
+        ]
+      ]
+    },
+    "py": {
+      "kind": "INTERPRETADA",
+      "typing": "dinâmica (o tipo é descoberto ao rodar)",
+      "theory": "O CPython lê o arquivo, transforma em bytecode na hora e executa uma instrução de cada vez na sua máquina virtual. Escrever e testar é rápido; em contrapartida, costuma ser mais lento que linguagens compiladas.",
+      "steps": [
+        [
+          "main.py",
+          "seu código"
+        ],
+        [
+          "CPython",
+          "gera bytecode na hora"
+        ],
+        [
+          "Máquina virtual do Python",
+          "executa o bytecode"
+        ],
+        [
+          "CPU",
+          ""
+        ]
+      ]
+    },
+    "cs": {
+      "kind": "BYTECODE + JIT",
+      "typing": "estática (conferida ao compilar)",
+      "theory": "O compilador do C# (Roslyn) transforma o código em IL, um bytecode do .NET. Ao rodar, o runtime compila esse IL para código de máquina na hora (JIT, just in time). O compilador pega erros de tipo antes de rodar.",
+      "steps": [
+        [
+          "app.cs",
+          "seu código"
+        ],
+        [
+          "Compilador Roslyn",
+          "gera IL (bytecode)"
+        ],
+        [
+          "Runtime .NET + JIT",
+          "IL → código de máquina"
+        ],
+        [
+          "CPU",
+          ""
+        ]
+      ]
+    },
+    "ts": {
+      "kind": "TRANSPILADA + JIT",
+      "typing": "estática ao escrever; some ao rodar",
+      "theory": "TypeScript é JavaScript com tipos. Antes de rodar, os tipos são removidos e sobra JavaScript. O motor V8 do Node executa esse JavaScript e compila as partes mais usadas para código de máquina (JIT).",
+      "steps": [
+        [
+          "main.ts",
+          "seu código"
+        ],
+        [
+          "Remove os tipos",
+          "vira JavaScript"
+        ],
+        [
+          "Motor V8 (Node) + JIT",
+          "JS → código de máquina"
+        ],
+        [
+          "CPU",
+          ""
+        ]
+      ]
+    },
+    "java": {
+      "kind": "BYTECODE + JIT",
+      "typing": "estática (conferida ao compilar)",
+      "theory": "O javac compila o código para bytecode (arquivos .class). A JVM, a máquina virtual do Java, executa esse bytecode e compila os trechos mais usados para código de máquina (JIT). É a mesma ideia do .NET: escreva uma vez, rode em qualquer sistema com JVM.",
+      "steps": [
+        [
+          "Main.java",
+          "seu código"
+        ],
+        [
+          "javac",
+          "gera bytecode (.class)"
+        ],
+        [
+          "JVM + JIT",
+          "bytecode → código de máquina"
+        ],
+        [
+          "CPU",
+          ""
+        ]
+      ]
+    },
+    "cpp": {
+      "kind": "COMPILADA (NATIVA)",
+      "typing": "estática; a memória é gerenciada por você",
+      "theory": "O g++ (ou o clang) traduz o código direto para código de máquina do seu processador e gera um executável. Não há máquina virtual no meio: é rápido, mas o executável só roda no tipo de sistema e CPU para o qual foi compilado.",
+      "steps": [
+        [
+          "main.cpp",
+          "seu código"
+        ],
+        [
+          "g++ / clang",
+          "compila"
+        ],
+        [
+          "Executável (main)",
+          "código de máquina"
+        ],
+        [
+          "CPU",
+          "executa direto"
+        ]
+      ]
+    }
+  },
+  "troubleshooting": {
+    "base": [
+      [
+        "“code” ou “git” não é reconhecido como comando",
+        "O terminal ainda não enxerga o programa. Feche e abra de novo. Se continuar, o programa não entrou no PATH (a lista de pastas onde o sistema procura comandos)."
+      ],
+      [
+        "O winget não existe no meu Windows",
+        "Atualize o “Instalador de Aplicativo” pela Microsoft Store; o winget vem junto."
+      ]
+    ],
+    "py": [
+      [
+        "Digitar python abre a Microsoft Store",
+        "No Windows, use py em vez de python. O atalho “python” da Store pode ser desligado em “Aliases de execução de aplicativo”."
+      ],
+      [
+        "ModuleNotFoundError ao importar um pacote",
+        "O pacote não está instalado no Python que você está usando. Crie um ambiente (python3 -m venv .venv), ative e instale com pip dentro dele."
+      ]
+    ],
+    "cs": [
+      [
+        "dotnet: comando não encontrado",
+        "Feche e abra o terminal. No Linux, confira se o pacote instalou mesmo (dotnet --list-sdks)."
+      ],
+      [
+        "“Unable to locate package dotnet-sdk-10.0”",
+        "Sua versão do Ubuntu ainda não tem o .NET 10 no repositório padrão. Adicione o PPA de backports, como explicado no passo 1."
+      ]
+    ],
+    "ts": [
+      [
+        "nvm: command not found logo depois de instalar",
+        "O terminal precisa recarregar: feche e abra de novo."
+      ],
+      [
+        "node main.ts dá erro de sintaxe nos tipos",
+        "Seu Node é antigo demais para rodar TypeScript direto. Atualize (nvm install --lts) ou use npx tsx main.ts."
+      ]
+    ],
+    "java": [
+      [
+        "java --version mostra uma versão antiga",
+        "Há outro Java instalado antes no PATH. Desinstale o antigo ou ajuste a variável JAVA_HOME para a pasta do novo JDK."
+      ],
+      [
+        "“error: class Main is public, should be declared in a file named Main.java”",
+        "Em Java, o nome da classe pública e o nome do arquivo precisam ser iguais, letra por letra."
+      ]
+    ],
+    "cpp": [
+      [
+        "g++ não é reconhecido (Windows)",
+        "A pasta C:\\msys64\\ucrt64\\bin não entrou no PATH, ou o terminal não foi reaberto depois disso."
+      ],
+      [
+        "O programa compila, mas acentos saem estranhos no Windows",
+        "O terminal está usando outra codificação. Rode chcp 65001 antes, para usar UTF-8."
+      ]
+    ]
+  }
+}

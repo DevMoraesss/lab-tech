@@ -1,0 +1,553 @@
+{
+  "id": "redes-01",
+  "trackCode": "NET",
+  "trackName": "Redes",
+  "order": 1,
+  "title": "O que acontece quando você digita um endereço?",
+  "subtitle": "Siga um pacote do seu notebook até o site e de volta.",
+  "legend": {
+    "request": "requisição (pedido)",
+    "response": "resposta"
+  },
+  "scene": {
+    "width": 680,
+    "height": 430,
+    "nodes": [
+      {
+        "id": "laptop",
+        "name": "Seu notebook",
+        "x": 120,
+        "y": 300,
+        "height": 22,
+        "colors": {
+          "top": "#DCD3F3",
+          "left": "#B9ABE3",
+          "right": "#9A89D0"
+        }
+      },
+      {
+        "id": "router",
+        "name": "Roteador (Wi-Fi)",
+        "x": 270,
+        "y": 215,
+        "height": 34,
+        "colors": {
+          "top": "#F8E3A6",
+          "left": "#EBC764",
+          "right": "#D2A93C"
+        }
+      },
+      {
+        "id": "isp",
+        "name": "Provedor",
+        "x": 420,
+        "y": 295,
+        "height": 46,
+        "colors": {
+          "top": "#CFE0F3",
+          "left": "#9DBFE4",
+          "right": "#7AA3D2"
+        }
+      },
+      {
+        "id": "dns",
+        "name": "Servidor DNS",
+        "x": 440,
+        "y": 95,
+        "height": 46,
+        "colors": {
+          "top": "#F8D2BC",
+          "left": "#EFAE88",
+          "right": "#DA8E62"
+        }
+      },
+      {
+        "id": "server",
+        "name": "Servidor do site",
+        "x": 590,
+        "y": 195,
+        "height": 70,
+        "colors": {
+          "top": "#D6EBC9",
+          "left": "#9FCB98",
+          "right": "#6FA872"
+        }
+      }
+    ],
+    "links": [
+      [
+        "laptop",
+        "router"
+      ],
+      [
+        "router",
+        "isp"
+      ],
+      [
+        "isp",
+        "dns"
+      ],
+      [
+        "isp",
+        "server"
+      ]
+    ]
+  },
+  "code": null,
+  "steps": [
+    {
+      "short": "Digitar",
+      "title": "Você digita um endereço",
+      "tag": "COMEÇO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "laptop"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "Seu notebook"
+        },
+        {
+          "label": "MENSAGEM",
+          "value": "—"
+        },
+        {
+          "label": "PROTOCOLO",
+          "value": "—"
+        },
+        {
+          "label": "SALTOS",
+          "value": "0"
+        }
+      ],
+      "text": "Você escreve exemplo.com no navegador e aperta Enter. Para o computador, esse nome não diz onde o site está. Ele precisa de um número: o endereço IP.",
+      "analogy": "É como saber o nome de uma loja, mas não o endereço da rua onde ela fica.",
+      "keyIdea": "Nomes são para pessoas. Computadores se encontram por números (endereços IP).",
+      "terms": [
+        {
+          "en": "URL",
+          "pt": "endereço da página"
+        },
+        {
+          "en": "domain",
+          "pt": "domínio (o nome do site)"
+        }
+      ],
+      "quiz": {
+        "question": "Por que o computador não consegue ir direto para “exemplo.com”?",
+        "answer": "Porque o nome é feito para humanos. A rede precisa do endereço IP (um número) para encontrar a máquina."
+      },
+      "debug": {
+        "symptom": "O navegador diz que não encontrou o site.",
+        "howToInvestigate": "Antes de culpar a rede, confira o mais simples: o endereço foi digitado certo, letra por letra?"
+      },
+      "highlight": {}
+    },
+    {
+      "short": "Wi-Fi",
+      "title": "O pedido sai pelo Wi-Fi",
+      "tag": "REQUISIÇÃO",
+      "kind": "req",
+      "path": [
+        "laptop",
+        "router"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "quero falar com o DNS",
+        "x": 160,
+        "y": 90,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "Roteador (Wi-Fi)"
+        },
+        {
+          "label": "MENSAGEM",
+          "value": "Requisição"
+        },
+        {
+          "label": "PROTOCOLO",
+          "value": "Wi-Fi"
+        },
+        {
+          "label": "SALTOS",
+          "value": "1"
+        }
+      ],
+      "text": "Seu notebook monta uma pequena mensagem, chamada pacote, e envia pelo Wi-Fi até o roteador da sua casa. O roteador é a porta de saída da sua rede para a internet.",
+      "analogy": "O roteador é a portaria do prédio: tudo o que sai ou entra passa por ele.",
+      "keyIdea": "Toda informação na rede viaja em pedaços chamados pacotes.",
+      "terms": [
+        {
+          "en": "packet",
+          "pt": "pacote"
+        },
+        {
+          "en": "router",
+          "pt": "roteador"
+        }
+      ],
+      "quiz": {
+        "question": "Qual aparelho é a “porta de saída” da sua casa para a internet?",
+        "answer": "O roteador."
+      },
+      "debug": {
+        "symptom": "O ícone do Wi-Fi mostra “sem internet”.",
+        "howToInvestigate": "Isole: outros aparelhos conectam? Se nenhum conecta, o problema está no roteador ou no provedor, não no seu notebook."
+      },
+      "highlight": {}
+    },
+    {
+      "short": "Provedor",
+      "title": "Seu provedor leva o pacote adiante",
+      "tag": "REQUISIÇÃO",
+      "kind": "req",
+      "path": [
+        "router",
+        "isp"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "quero falar com o DNS",
+        "x": 310,
+        "y": 170,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "Provedor"
+        },
+        {
+          "label": "MENSAGEM",
+          "value": "Requisição"
+        },
+        {
+          "label": "PROTOCOLO",
+          "value": "Internet"
+        },
+        {
+          "label": "SALTOS",
+          "value": "1"
+        }
+      ],
+      "text": "O roteador entrega o pacote ao seu provedor de internet, a empresa que você paga pela conexão. O provedor está ligado a outras redes e sabe por onde mandar o pacote.",
+      "analogy": "O provedor é a agência dos correios: recebe sua carta e escolhe a rota.",
+      "keyIdea": "A internet é uma rede de redes, todas conectadas entre si.",
+      "terms": [
+        {
+          "en": "ISP",
+          "pt": "provedor de internet"
+        },
+        {
+          "en": "network",
+          "pt": "rede"
+        }
+      ],
+      "quiz": {
+        "question": "O que significa dizer que a internet é uma “rede de redes”?",
+        "answer": "Que ela é feita de muitas redes independentes (provedores, empresas, universidades) ligadas umas às outras."
+      },
+      "debug": {
+        "symptom": "O Wi-Fi conecta, mas nenhum site abre.",
+        "howToInvestigate": "Troque uma peça por vez: teste com os dados do celular. Se lá funciona, o problema está entre o roteador e o provedor."
+      },
+      "highlight": {}
+    },
+    {
+      "short": "DNS",
+      "title": "Perguntando ao DNS",
+      "tag": "REQUISIÇÃO",
+      "kind": "req",
+      "path": [
+        "isp",
+        "dns"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "qual é o IP de exemplo.com?",
+        "x": 330,
+        "y": 52,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "Servidor DNS"
+        },
+        {
+          "label": "MENSAGEM",
+          "value": "Requisição"
+        },
+        {
+          "label": "PROTOCOLO",
+          "value": "DNS"
+        },
+        {
+          "label": "SALTOS",
+          "value": "1"
+        }
+      ],
+      "text": "O pacote chega a um servidor DNS com uma pergunta: “qual é o IP de exemplo.com?”. O DNS funciona como a agenda de contatos da internet: traduz nomes em números.",
+      "analogy": "Você procura “Pizzaria” na agenda do celular e ela te devolve o telefone.",
+      "keyIdea": "O DNS traduz um nome (exemplo.com) em um endereço IP (um número).",
+      "terms": [
+        {
+          "en": "DNS",
+          "pt": "sistema de nomes de domínio"
+        },
+        {
+          "en": "query",
+          "pt": "consulta (pergunta)"
+        }
+      ],
+      "quiz": {
+        "question": "Se o DNS não existisse, o que você teria que digitar no navegador?",
+        "answer": "O endereço IP do site, um número como 203.0.113.10."
+      },
+      "debug": {
+        "symptom": "“Não foi possível encontrar o endereço IP do servidor.”",
+        "howToInvestigate": "Pergunte ao DNS você mesmo: no terminal, nslookup exemplo.com. Se não vier um IP, o problema está na tradução do nome."
+      },
+      "highlight": {}
+    },
+    {
+      "short": "IP volta",
+      "title": "O DNS responde",
+      "tag": "RESPOSTA",
+      "kind": "res",
+      "path": [
+        "dns",
+        "isp",
+        "router",
+        "laptop"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "IP = 203.0.113.10",
+        "x": 10,
+        "y": 175,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "Seu notebook"
+        },
+        {
+          "label": "MENSAGEM",
+          "value": "Resposta"
+        },
+        {
+          "label": "PROTOCOLO",
+          "value": "DNS"
+        },
+        {
+          "label": "SALTOS",
+          "value": "3"
+        }
+      ],
+      "text": "O DNS responde com o IP do site, por exemplo 203.0.113.10, e a resposta volta até o seu notebook. Ele guarda esse número por um tempo para não precisar perguntar de novo.",
+      "analogy": "Você anota o telefone num papel para não procurar na agenda outra vez.",
+      "keyIdea": "Pergunta e resposta: quase tudo na rede segue esse vai e volta.",
+      "terms": [
+        {
+          "en": "IP address",
+          "pt": "endereço IP"
+        },
+        {
+          "en": "cache",
+          "pt": "memória temporária"
+        }
+      ],
+      "quiz": {
+        "question": "Por que guardar a resposta do DNS deixa a próxima visita mais rápida?",
+        "answer": "Porque o computador já sabe o IP e pula a pergunta ao DNS."
+      },
+      "debug": {
+        "symptom": "O site mudou de servidor, mas você ainda cai no antigo.",
+        "howToInvestigate": "Suspeite do que ficou guardado: limpe o cache de DNS (no Windows, ipconfig /flushdns) e tente de novo."
+      },
+      "highlight": {}
+    },
+    {
+      "short": "Pedido",
+      "title": "Pedido ao servidor do site",
+      "tag": "REQUISIÇÃO",
+      "kind": "req",
+      "path": [
+        "laptop",
+        "router",
+        "isp",
+        "server"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "GET /  (me envie a página)",
+        "x": 450,
+        "y": 70,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "Servidor do site"
+        },
+        {
+          "label": "MENSAGEM",
+          "value": "Requisição"
+        },
+        {
+          "label": "PROTOCOLO",
+          "value": "HTTPS"
+        },
+        {
+          "label": "SALTOS",
+          "value": "3"
+        }
+      ],
+      "text": "Com o IP em mãos, o navegador envia um novo pedido, agora direto para o servidor do site: “me envie a página inicial”. Esse pedido segue as regras do HTTP, ou HTTPS, a versão protegida.",
+      "analogy": "Agora que você sabe o endereço da loja, vai até lá e faz o pedido no balcão.",
+      "keyIdea": "Protocolo é um conjunto de regras combinadas para conversar. HTTP é o protocolo da web.",
+      "terms": [
+        {
+          "en": "request",
+          "pt": "requisição (pedido)"
+        },
+        {
+          "en": "server",
+          "pt": "servidor"
+        }
+      ],
+      "quiz": {
+        "question": "Qual a diferença entre o pedido ao DNS e o pedido ao servidor do site?",
+        "answer": "O primeiro pergunta onde fica o site (nome → IP). O segundo pede o conteúdo ao próprio site."
+      },
+      "debug": {
+        "symptom": "“Tempo esgotado” ou “conexão recusada”.",
+        "howToInvestigate": "O DNS já funcionou, então olhe a próxima parte: curl -I https://exemplo.com mostra se o servidor responde."
+      },
+      "highlight": {}
+    },
+    {
+      "short": "Resposta",
+      "title": "A resposta volta",
+      "tag": "RESPOSTA",
+      "kind": "res",
+      "path": [
+        "server",
+        "isp",
+        "router",
+        "laptop"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "200 OK + HTML, CSS, JS",
+        "x": 10,
+        "y": 175,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "Seu notebook"
+        },
+        {
+          "label": "MENSAGEM",
+          "value": "Resposta"
+        },
+        {
+          "label": "PROTOCOLO",
+          "value": "HTTPS"
+        },
+        {
+          "label": "SALTOS",
+          "value": "3"
+        }
+      ],
+      "text": "O servidor encontra a página e responde com o conteúdo: HTML (a estrutura), CSS (o visual) e JavaScript (o comportamento). A resposta faz o caminho de volta até o seu notebook.",
+      "analogy": "O balconista entrega o pedido e ele volta pelo mesmo caminho até a sua casa.",
+      "keyIdea": "A requisição vai, a resposta volta. Esse é o ciclo básico da web.",
+      "terms": [
+        {
+          "en": "response",
+          "pt": "resposta"
+        },
+        {
+          "en": "200 OK",
+          "pt": "código de “deu certo”"
+        }
+      ],
+      "quiz": {
+        "question": "Quais são as três partes que formam uma página web?",
+        "answer": "HTML (estrutura), CSS (visual) e JavaScript (comportamento)."
+      },
+      "debug": {
+        "symptom": "A página mostra erro 404 ou 500.",
+        "howToInvestigate": "Leia o código de status (F12 → aba Network): 4xx quer dizer que o pedido está errado; 5xx quer dizer que o erro está no servidor."
+      },
+      "highlight": {}
+    },
+    {
+      "short": "Página",
+      "title": "O navegador monta a página",
+      "tag": "RESUMO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "laptop",
+        "router",
+        "isp",
+        "dns",
+        "server"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "INDO PARA",
+          "value": "Tela"
+        },
+        {
+          "label": "MENSAGEM",
+          "value": "Concluído"
+        },
+        {
+          "label": "PROTOCOLO",
+          "value": "—"
+        },
+        {
+          "label": "SALTOS",
+          "value": "0"
+        }
+      ],
+      "text": "O navegador lê o HTML, aplica o CSS, roda o JavaScript e desenha a página na tela. Muitas vezes tudo isso leva menos de um segundo, mesmo passando por várias máquinas.",
+      "analogy": "Você recebeu as peças e o manual: o navegador monta o móvel na sua frente.",
+      "keyIdea": "Abrir um site é uma sequência de vai-e-voltas entre máquinas diferentes.",
+      "terms": [
+        {
+          "en": "browser",
+          "pt": "navegador"
+        },
+        {
+          "en": "render",
+          "pt": "desenhar na tela"
+        }
+      ],
+      "quiz": {
+        "question": "Explique com suas palavras, em três frases, o que acontece quando você digita um endereço.",
+        "answer": "Compare com os passos 1 a 7: nome → DNS devolve o IP → pedido ao servidor → resposta volta → navegador monta a página."
+      },
+      "debug": {
+        "symptom": "A página abre, mas sem estilo ou com botões que não funcionam.",
+        "howToInvestigate": "Um arquivo não chegou: F12 → Network mostra em vermelho o CSS ou JS que falhou, e o Console mostra o erro."
+      },
+      "highlight": {}
+    }
+  ]
+}

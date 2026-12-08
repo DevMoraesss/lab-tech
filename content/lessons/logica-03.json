@@ -1,0 +1,763 @@
+{
+  "id": "logica-03",
+  "trackCode": "LOG",
+  "trackName": "Lógica de programação",
+  "order": 3,
+  "title": "Tipos de dados: por que “10” + “5” dá “105”?",
+  "subtitle": "Siga quatro tipos de valor e veja o que muda quando o computador junta ou soma.",
+  "legend": {
+    "request": "valor (dado)",
+    "response": "resultado"
+  },
+  "scene": {
+    "width": 680,
+    "height": 430,
+    "nodes": [
+      {
+        "id": "dbl",
+        "name": "double · altura",
+        "x": 140,
+        "y": 100,
+        "height": 30,
+        "colors": {
+          "top": "#CFE0F3",
+          "left": "#9DBFE4",
+          "right": "#7AA3D2"
+        }
+      },
+      {
+        "id": "bool",
+        "name": "bool · maiorDeIdade",
+        "x": 330,
+        "y": 110,
+        "height": 22,
+        "colors": {
+          "top": "#D6EBC9",
+          "left": "#9FCB98",
+          "right": "#6FA872"
+        }
+      },
+      {
+        "id": "int",
+        "name": "int · idade",
+        "x": 150,
+        "y": 300,
+        "height": 30,
+        "colors": {
+          "top": "#F8E3A6",
+          "left": "#EBC764",
+          "right": "#D2A93C"
+        }
+      },
+      {
+        "id": "str",
+        "name": "string · nome",
+        "x": 360,
+        "y": 320,
+        "height": 30,
+        "colors": {
+          "top": "#DCD3F3",
+          "left": "#B9ABE3",
+          "right": "#9A89D0"
+        }
+      },
+      {
+        "id": "tela",
+        "name": "Tela (saída)",
+        "x": 570,
+        "y": 200,
+        "height": 30,
+        "colors": {
+          "top": "#C8E6E0",
+          "left": "#93CBC0",
+          "right": "#6AAE9F"
+        }
+      }
+    ],
+    "links": [
+      [
+        "str",
+        "int"
+      ],
+      [
+        "int",
+        "tela"
+      ],
+      [
+        "str",
+        "tela"
+      ]
+    ]
+  },
+  "code": {
+    "pseudo": [
+      "idade ← 25",
+      "altura ← 1.75",
+      "nome ← \"Ana\"",
+      "maiorDeIdade ← verdadeiro",
+      "escreva \"10\" + \"5\"        // 105",
+      "escreva 10 + 5            // 15",
+      "idade ← \"vinte\"           // erro!",
+      "n ← converta \"10\" para inteiro"
+    ],
+    "cs": [
+      "int idade = 25;",
+      "double altura = 1.75;",
+      "string nome = \"Ana\";",
+      "bool maiorDeIdade = true;",
+      "Console.WriteLine(\"10\" + \"5\");  // 105",
+      "Console.WriteLine(10 + 5);      // 15",
+      "idade = \"vinte\";                // erro!",
+      "int n = int.Parse(\"10\");        // 10"
+    ],
+    "py": [
+      "idade = 25",
+      "altura = 1.75",
+      "nome = \"Ana\"",
+      "maior_de_idade = True",
+      "print(\"10\" + \"5\")      # 105",
+      "print(10 + 5)          # 15",
+      "idade = \"vinte\"        # Python aceita: o tipo é dinâmico!",
+      "n = int(\"10\")          # 10"
+    ],
+    "cpp": [
+      "#include <iostream>",
+      "#include <string>",
+      "using namespace std;",
+      "",
+      "int main() {",
+      "    int idade = 25;",
+      "    double altura = 1.75;",
+      "    string nome = \"Ana\";",
+      "    bool maiorDeIdade = true;",
+      "    cout << string(\"10\") + \"5\" << endl;  // 105",
+      "    cout << 10 + 5 << endl;              // 15",
+      "    // idade = \"vinte\";  // erro de compilação",
+      "    int n = stoi(\"10\");                  // 10",
+      "    return 0;",
+      "}"
+    ],
+    "ts": [
+      "let idade: number = 25;",
+      "let altura: number = 1.75;    // em TS, inteiro e decimal são number",
+      "let nome: string = \"Ana\";",
+      "let maiorDeIdade: boolean = true;",
+      "console.log(\"10\" + \"5\");      // 105",
+      "console.log(10 + 5);          // 15",
+      "idade = \"vinte\";              // erro: o TypeScript avisa",
+      "const n = Number(\"10\");       // 10"
+    ],
+    "java": [
+      "public class Main {",
+      "    public static void main(String[] args) {",
+      "        int idade = 25;",
+      "        double altura = 1.75;",
+      "        String nome = \"Ana\";",
+      "        boolean maiorDeIdade = true;",
+      "        System.out.println(\"10\" + \"5\");  // 105",
+      "        System.out.println(10 + 5);      // 15",
+      "        // idade = \"vinte\";  // erro de compilação",
+      "        int n = Integer.parseInt(\"10\");  // 10",
+      "    }",
+      "}"
+    ]
+  },
+  "steps": [
+    {
+      "short": "Tipos",
+      "title": "Cada valor tem um tipo",
+      "tag": "COMEÇO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "dbl",
+        "bool",
+        "int",
+        "str"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "idade (int)",
+          "value": "—"
+        },
+        {
+          "label": "altura (double)",
+          "value": "—"
+        },
+        {
+          "label": "nome (string)",
+          "value": "—"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "O computador precisa saber que tipo de coisa está em cada gaveta: um número inteiro, um número com casas decimais, um texto ou um sim/não. O tipo decide quanto espaço reservar e o que dá para fazer com o valor.",
+      "analogy": "Na cozinha, você não guarda sopa num saco de papel: cada coisa tem o recipiente certo.",
+      "keyIdea": "Tipo = a espécie de valor que a variável guarda e as operações que valem para ele.",
+      "terms": [
+        {
+          "en": "data type",
+          "pt": "tipo de dado"
+        },
+        {
+          "en": "value",
+          "pt": "valor"
+        }
+      ],
+      "quiz": {
+        "question": "Por que o computador precisa saber o tipo de um valor?",
+        "answer": "Para saber quanto espaço reservar e o que pode ser feito com ele: somar números, juntar textos, comparar."
+      },
+      "debug": {
+        "symptom": "O programa faz uma operação estranha com um valor.",
+        "howToInvestigate": "Pergunte primeiro: qual é o tipo desse valor agora? No VS Code, passar o mouse sobre a variável mostra o tipo."
+      },
+      "highlight": {
+        "pseudo": [],
+        "cs": [],
+        "py": [],
+        "cpp": [],
+        "ts": [],
+        "java": []
+      }
+    },
+    {
+      "short": "Números",
+      "title": "Inteiro e decimal",
+      "tag": "TIPO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "int",
+        "dbl"
+      ],
+      "bubble": {
+        "text": "idade ← 25  ·  altura ← 1.75",
+        "x": 330,
+        "y": 200,
+        "bg": "#ECE6F8"
+      },
+      "metrics": [
+        {
+          "label": "idade (int)",
+          "value": "25"
+        },
+        {
+          "label": "altura (double)",
+          "value": "1.75"
+        },
+        {
+          "label": "nome (string)",
+          "value": "—"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "int guarda números inteiros, sem casas decimais: idade, quantidade, ano. double guarda números com casas decimais: altura, preço, temperatura. No código C#, a casa decimal usa ponto: 1.75.",
+      "analogy": "Contar pessoas (inteiro) é diferente de medir a altura delas (decimal).",
+      "keyIdea": "Inteiro para contar, decimal para medir.",
+      "terms": [
+        {
+          "en": "int (integer)",
+          "pt": "inteiro"
+        },
+        {
+          "en": "double",
+          "pt": "número com casas decimais"
+        }
+      ],
+      "quiz": {
+        "question": "Que tipo você usaria para a quantidade de alunos numa sala? E para a nota média?",
+        "answer": "Quantidade: int (não existe meio aluno). Média: double (pode ser 7.5)."
+      },
+      "debug": {
+        "symptom": "Em C#, 7 / 2 dá 3, e não 3.5.",
+        "howToInvestigate": "Dividir dois inteiros dá um inteiro: a parte decimal é cortada. Use pelo menos um decimal: 7.0 / 2 dá 3.5."
+      },
+      "highlight": {
+        "pseudo": [
+          1,
+          2
+        ],
+        "cs": [
+          1,
+          2
+        ],
+        "py": [
+          1,
+          2
+        ],
+        "cpp": [
+          6,
+          7
+        ],
+        "ts": [
+          1,
+          2
+        ],
+        "java": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "short": "Texto",
+      "title": "Texto (string)",
+      "tag": "TIPO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "str"
+      ],
+      "bubble": {
+        "text": "nome ← \"Ana\"",
+        "x": 330,
+        "y": 200,
+        "bg": "#ECE6F8"
+      },
+      "metrics": [
+        {
+          "label": "idade (int)",
+          "value": "25"
+        },
+        {
+          "label": "altura (double)",
+          "value": "1.75"
+        },
+        {
+          "label": "nome (string)",
+          "value": "\"Ana\""
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "string guarda texto: nomes, mensagens, e-mails. O texto sempre fica entre aspas. As aspas dizem ao computador: “isto é texto, não é nome de variável nem número”.",
+      "analogy": "Aspas são um envelope fechado: o computador entrega o conteúdo sem tentar entender.",
+      "keyIdea": "Entre aspas é texto. Até \"10\" entre aspas é texto, não número.",
+      "terms": [
+        {
+          "en": "string",
+          "pt": "texto (cadeia de caracteres)"
+        },
+        {
+          "en": "quotes",
+          "pt": "aspas"
+        }
+      ],
+      "quiz": {
+        "question": "Qual a diferença entre nome e \"nome\"?",
+        "answer": "nome (sem aspas) é uma variável; \"nome\" (com aspas) é o próprio texto n-o-m-e."
+      },
+      "debug": {
+        "symptom": "Erro dizendo que um nome não existe, mas você queria escrever a palavra.",
+        "howToInvestigate": "Faltaram as aspas: sem elas, o computador procura uma variável com esse nome."
+      },
+      "highlight": {
+        "pseudo": [
+          3
+        ],
+        "cs": [
+          3
+        ],
+        "py": [
+          3
+        ],
+        "cpp": [
+          8
+        ],
+        "ts": [
+          3
+        ],
+        "java": [
+          5
+        ]
+      }
+    },
+    {
+      "short": "Lógico",
+      "title": "Lógico (bool): verdadeiro ou falso",
+      "tag": "TIPO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "bool"
+      ],
+      "bubble": {
+        "text": "maiorDeIdade ← verdadeiro",
+        "x": 230,
+        "y": 200,
+        "bg": "#ECE6F8"
+      },
+      "metrics": [
+        {
+          "label": "idade (int)",
+          "value": "25"
+        },
+        {
+          "label": "altura (double)",
+          "value": "1.75"
+        },
+        {
+          "label": "nome (string)",
+          "value": "\"Ana\""
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "bool guarda só dois valores possíveis: verdadeiro (true) ou falso (false). É o tipo das perguntas de sim ou não, como as decisões da lição 1: media >= 7 dá um bool.",
+      "analogy": "Um interruptor: ligado ou desligado, nada no meio.",
+      "keyIdea": "Toda condição de um se produz um bool.",
+      "terms": [
+        {
+          "en": "bool (boolean)",
+          "pt": "lógico"
+        },
+        {
+          "en": "true / false",
+          "pt": "verdadeiro / falso"
+        }
+      ],
+      "quiz": {
+        "question": "Que tipo tem o resultado de 7 >= 5?",
+        "answer": "bool: verdadeiro (true)."
+      },
+      "debug": {
+        "symptom": "Uma condição nunca entra no se.",
+        "howToInvestigate": "Mostre o valor da condição antes do se (Console.WriteLine). Se sempre aparece False, o erro está na comparação, não no se."
+      },
+      "highlight": {
+        "pseudo": [
+          4
+        ],
+        "cs": [
+          4
+        ],
+        "py": [
+          4
+        ],
+        "cpp": [
+          9
+        ],
+        "ts": [
+          4
+        ],
+        "java": [
+          6
+        ]
+      }
+    },
+    {
+      "short": "Juntar",
+      "title": "Texto + texto = juntar",
+      "tag": "OPERAÇÃO",
+      "kind": "res",
+      "path": [
+        "str",
+        "tela"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "\"10\" + \"5\" → \"105\"",
+        "x": 390,
+        "y": 80,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "idade (int)",
+          "value": "25"
+        },
+        {
+          "label": "altura (double)",
+          "value": "1.75"
+        },
+        {
+          "label": "nome (string)",
+          "value": "\"Ana\""
+        },
+        {
+          "label": "saída",
+          "value": "105"
+        }
+      ],
+      "text": "Com texto, o sinal + não soma: ele junta (concatena). \"10\" + \"5\" vira \"105\", porque o computador está colando dois pedaços de texto, como se fossem letras.",
+      "analogy": "Colar duas etiquetas lado a lado: “10” e “5” viram “105”.",
+      "keyIdea": "O mesmo símbolo faz coisas diferentes conforme o tipo: + com texto junta; + com números soma.",
+      "terms": [
+        {
+          "en": "concatenate",
+          "pt": "juntar textos"
+        },
+        {
+          "en": "operator",
+          "pt": "operador"
+        }
+      ],
+      "quiz": {
+        "question": "Quanto dá \"Ana\" + \"Maria\"?",
+        "answer": "\"AnaMaria\", sem espaço, porque nenhum espaço foi colocado."
+      },
+      "debug": {
+        "symptom": "Um formulário soma 10 + 5 e mostra 105.",
+        "howToInvestigate": "Os valores chegaram como texto: todo campo de formulário é texto. Confira o tipo e converta para número antes de somar (passo 8)."
+      },
+      "highlight": {
+        "pseudo": [
+          5
+        ],
+        "cs": [
+          5
+        ],
+        "py": [
+          5
+        ],
+        "cpp": [
+          10
+        ],
+        "ts": [
+          5
+        ],
+        "java": [
+          7
+        ]
+      }
+    },
+    {
+      "short": "Somar",
+      "title": "Número + número = somar",
+      "tag": "OPERAÇÃO",
+      "kind": "res",
+      "path": [
+        "int",
+        "tela"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "10 + 5 → 15",
+        "x": 390,
+        "y": 80,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "idade (int)",
+          "value": "25"
+        },
+        {
+          "label": "altura (double)",
+          "value": "1.75"
+        },
+        {
+          "label": "nome (string)",
+          "value": "\"Ana\""
+        },
+        {
+          "label": "saída",
+          "value": "15"
+        }
+      ],
+      "text": "Agora, sem aspas, 10 e 5 são números inteiros. O + faz a soma de verdade e o resultado é 15. Na tela parecem parecidos, mas por dentro os tipos são diferentes.",
+      "analogy": "Juntar uma moeda de 10 e outra de 5 centavos dá 15 centavos, não “105”.",
+      "keyIdea": "Antes de operar, pergunte: qual é o tipo de cada lado?",
+      "terms": [
+        {
+          "en": "sum",
+          "pt": "soma"
+        },
+        {
+          "en": "numeric",
+          "pt": "numérico"
+        }
+      ],
+      "quiz": {
+        "question": "Quanto dá 10 + \"5\" em C#?",
+        "answer": "\"105\". Quando um dos lados é texto, o C# transforma o outro em texto e junta."
+      },
+      "debug": {
+        "symptom": "A conta dá certo às vezes e errado em outras.",
+        "howToInvestigate": "Talvez o tipo mude conforme a origem do dado (texto de um campo, número de outro). Siga o dado até onde ele nasce e confira o tipo."
+      },
+      "highlight": {
+        "pseudo": [
+          6
+        ],
+        "cs": [
+          6
+        ],
+        "py": [
+          6
+        ],
+        "cpp": [
+          11
+        ],
+        "ts": [
+          6
+        ],
+        "java": [
+          8
+        ]
+      }
+    },
+    {
+      "short": "Erro",
+      "title": "Tipo errado: o C# não deixa",
+      "tag": "ERRO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "int"
+      ],
+      "bubble": {
+        "text": "idade ← \"vinte\"  ✗",
+        "x": 20,
+        "y": 190,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "idade (int)",
+          "value": "25"
+        },
+        {
+          "label": "altura (double)",
+          "value": "1.75"
+        },
+        {
+          "label": "nome (string)",
+          "value": "\"Ana\""
+        },
+        {
+          "label": "saída",
+          "value": "erro de tipo"
+        }
+      ],
+      "text": "Tentar guardar o texto \"vinte\" na gaveta idade, que é int, dá erro antes mesmo de o programa rodar. O C# confere os tipos ao compilar. É um aviso amigo, que evita bugs depois.",
+      "analogy": "Tentar pôr sopa no saco de papel: alguém te impede antes de derramar.",
+      "keyIdea": "Em C#, cada variável tem um tipo fixo. O compilador avisa quando você mistura.",
+      "terms": [
+        {
+          "en": "compile",
+          "pt": "compilar (traduzir para a máquina)"
+        },
+        {
+          "en": "type error",
+          "pt": "erro de tipo"
+        }
+      ],
+      "quiz": {
+        "question": "Por que é bom o erro aparecer antes de o programa rodar?",
+        "answer": "Porque você corrige na hora, em vez de um usuário encontrar o problema depois."
+      },
+      "debug": {
+        "symptom": "Erro: “Não é possível converter implicitamente tipo 'string' em 'int'”.",
+        "howToInvestigate": "Leia a mensagem inteira: ela diz o tipo que chegou (string) e o que era esperado (int). Converta o valor ou corrija o tipo da variável."
+      },
+      "highlight": {
+        "pseudo": [
+          7
+        ],
+        "cs": [
+          7
+        ],
+        "py": [
+          7
+        ],
+        "cpp": [
+          12
+        ],
+        "ts": [
+          7
+        ],
+        "java": [
+          9
+        ]
+      }
+    },
+    {
+      "short": "Converter",
+      "title": "Converter: de texto para número",
+      "tag": "CONVERSÃO",
+      "kind": "req",
+      "path": [
+        "str",
+        "int"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "int.Parse(\"10\") → 10",
+        "x": 230,
+        "y": 200,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "idade (int)",
+          "value": "25"
+        },
+        {
+          "label": "altura (double)",
+          "value": "1.75"
+        },
+        {
+          "label": "nome (string)",
+          "value": "\"Ana\""
+        },
+        {
+          "label": "saída",
+          "value": "10 (int)"
+        }
+      ],
+      "text": "Quando um número chega como texto (do teclado, de um formulário, de um arquivo), você converte antes de usar. int.Parse(\"10\") lê o texto e devolve o número 10, agora pronto para somar.",
+      "analogy": "Tirar o conteúdo do envelope para poder usá-lo.",
+      "keyIdea": "A entrada do usuário quase sempre chega como texto. Converta antes de calcular.",
+      "terms": [
+        {
+          "en": "parse",
+          "pt": "ler texto como número"
+        },
+        {
+          "en": "conversion",
+          "pt": "conversão"
+        }
+      ],
+      "quiz": {
+        "question": "O que acontece com int.Parse(\"dez\")?",
+        "answer": "Dá erro ao rodar (FormatException): “dez” não está escrito com algarismos. Por isso existe int.TryParse, que testa antes de converter."
+      },
+      "debug": {
+        "symptom": "O programa quebra com FormatException.",
+        "howToInvestigate": "O texto não era um número válido (vazio, com letras ou com vírgula no lugar errado). Use int.TryParse e trate o caso inválido."
+      },
+      "highlight": {
+        "pseudo": [
+          8
+        ],
+        "cs": [
+          8
+        ],
+        "py": [
+          8
+        ],
+        "cpp": [
+          13
+        ],
+        "ts": [
+          8
+        ],
+        "java": [
+          10
+        ]
+      }
+    }
+  ]
+}

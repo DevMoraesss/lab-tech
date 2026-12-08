@@ -1,0 +1,317 @@
+{
+  "stages": [
+    {
+      "tag": "ETAPA 1",
+      "name": "Base",
+      "description": "A máquina, as ferramentas e o terminal.",
+      "color": "#F6D98B",
+      "tracks": [
+        {
+          "code": "FUN",
+          "title": "Fundamentos do computador",
+          "description": "CPU, memória, bits e hardware: o que existe dentro da máquina e como as peças conversam.",
+          "color": null,
+          "lessons": [
+            "fundamentos-01"
+          ]
+        },
+        {
+          "code": "ENV",
+          "title": "Preparar o ambiente",
+          "description": "Instale Python, C#, Node/TypeScript, Java e C/C++ no Windows, macOS ou Linux.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "CLI",
+          "title": "Terminal e Linux",
+          "description": "Comandos, arquivos, permissões, processos e variáveis de ambiente.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "GIT",
+          "title": "Git e versionamento",
+          "description": "Commit, branch, merge, conflitos e pull request: o histórico do seu código.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "MAT",
+          "title": "Matemática para computação",
+          "description": "Binário, lógica booleana, conjuntos e um pouco de estatística, sem medo.",
+          "color": null,
+          "lessons": []
+        }
+      ]
+    },
+    {
+      "tag": "ETAPA 2",
+      "name": "Programar",
+      "description": "Pensar em passos e escrever código que funciona e dura.",
+      "color": "#DCD3F3",
+      "tracks": [
+        {
+          "code": "LOG",
+          "title": "Lógica de programação",
+          "description": "Algoritmos, variáveis, decisões, repetições e fluxo, em 6 linguagens.",
+          "color": null,
+          "lessons": [
+            "logica-01",
+            "logica-02",
+            "logica-03",
+            "logica-04",
+            "logica-05",
+            "logica-06",
+            "logica-07",
+            "logica-08"
+          ]
+        },
+        {
+          "code": "LNG",
+          "title": "Linguagens",
+          "description": "C#, Python, TypeScript, Java e C++: a mesma ideia escrita de formas diferentes.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "POO",
+          "title": "Orientação a objetos",
+          "description": "Classes, objetos, herança e interfaces: por que organizar o código assim.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "DSA",
+          "title": "Estruturas de dados e algoritmos",
+          "description": "Listas, pilhas, filas, árvores, grafos, busca, ordenação e Big-O.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "TST",
+          "title": "Testes de software",
+          "description": "Testes unitários e de integração, TDD e como saber que o código funciona.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "CLN",
+          "title": "Código limpo e arquitetura",
+          "description": "Nomes, refatoração, SOLID e padrões de projeto.",
+          "color": null,
+          "lessons": []
+        }
+      ]
+    },
+    {
+      "tag": "ETAPA 3",
+      "name": "Construir para a web",
+      "description": "Do pedido do cliente a um sistema no ar.",
+      "color": "#D6EBC9",
+      "tracks": [
+        {
+          "code": "NET",
+          "title": "Redes",
+          "description": "Como uma mensagem sai do seu computador e chega a outro, do outro lado do mundo.",
+          "color": null,
+          "lessons": [
+            "redes-01"
+          ]
+        },
+        {
+          "code": "SO",
+          "title": "Sistemas operacionais",
+          "description": "Processos, threads, memória e arquivos: quem organiza tudo que roda.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "WEB",
+          "title": "Web",
+          "description": "Como o navegador funciona: HTML, CSS, JavaScript e o DOM.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "DB",
+          "title": "Banco de dados",
+          "description": "Modelar, guardar, buscar e relacionar dados com SQL e Postgres.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "API",
+          "title": "APIs e integração",
+          "description": "REST, JSON, códigos HTTP, autenticação (JWT, OAuth) e webhooks.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "BE",
+          "title": "Backend",
+          "description": "APIs com C# e Node, do primeiro endpoint até o deploy.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "FE",
+          "title": "Frontend",
+          "description": "Angular primeiro, depois React e Next: telas que conversam com APIs.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "REQ",
+          "title": "Levantamento de requisitos",
+          "description": "Transformar o pedido de alguém em um sistema: histórias, regras e diagramas.",
+          "color": null,
+          "lessons": []
+        }
+      ]
+    },
+    {
+      "tag": "ETAPA 4",
+      "name": "Escalar e operar",
+      "description": "Sistemas que aguentam muita gente e não caem.",
+      "color": "#F4C3A6",
+      "tracks": [
+        {
+          "code": "SD",
+          "title": "System Design",
+          "description": "Como sistemas grandes atendem muita gente sem cair.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "MQ",
+          "title": "Cache, filas e mensageria",
+          "description": "Redis, RabbitMQ e Kafka: velocidade e trabalho em segundo plano.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "DIST",
+          "title": "Sistemas distribuídos",
+          "description": "Várias máquinas trabalhando juntas como se fossem uma só.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "OPS",
+          "title": "DevOps",
+          "description": "CI/CD, containers, nuvem e monitoramento: o caminho do código até o servidor.",
+          "color": null,
+          "lessons": []
+        }
+      ]
+    },
+    {
+      "tag": "ETAPA 5",
+      "name": "Especializar",
+      "description": "Segurança, dados pessoais e inteligência artificial.",
+      "color": "#F2B8B5",
+      "tracks": [
+        {
+          "code": "SEC",
+          "title": "Segurança / Cyber",
+          "description": "Como ataques funcionam por dentro e como se defender deles.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "CRY",
+          "title": "Criptografia na prática",
+          "description": "Hash, chaves simétricas e assimétricas, assinaturas e TLS.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "LGPD",
+          "title": "Privacidade e LGPD",
+          "description": "Como coletar, guardar e apagar dados pessoais do jeito certo.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "IA",
+          "title": "Inteligência artificial",
+          "description": "Como a IA funciona por dentro, como usar bem hoje e para onde ela vai.",
+          "color": null,
+          "lessons": []
+        }
+      ]
+    },
+    {
+      "tag": "SEMPRE JUNTO",
+      "name": "Carreira e prática",
+      "description": "Acompanha todas as etapas, do primeiro dia à primeira vaga.",
+      "color": "#E5DDCB",
+      "tracks": [
+        {
+          "code": "MAP",
+          "title": "Mapa de carreiras",
+          "description": "Quais trilhas seguir para frontend, backend, DevOps, AppSec ou dados.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "PRJ",
+          "title": "Projetos integradores",
+          "description": "Um projeto por etapa que junta várias trilhas, do código à análise de segurança.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "TEAM",
+          "title": "Trabalho em equipe",
+          "description": "Scrum, Kanban, code review, como pedir ajuda e inglês técnico.",
+          "color": null,
+          "lessons": []
+        },
+        {
+          "code": "CAR",
+          "title": "Mercado e carreira",
+          "description": "O mercado de TI, currículo, entrevistas e como se candidatar a vagas.",
+          "color": null,
+          "lessons": []
+        }
+      ]
+    }
+  ],
+  "method": [
+    "Entender",
+    "Quebrar",
+    "Planejar",
+    "Fazer",
+    "Verificar",
+    "Melhorar"
+  ],
+  "lessonCycle": [
+    {
+      "tag": "01 · GANCHO",
+      "title": "Uma pergunta real",
+      "description": "Toda lição começa com algo do seu dia a dia: “o que acontece quando eu aperto Enter?”."
+    },
+    {
+      "tag": "02 · VER",
+      "title": "Animação passo a passo",
+      "description": "A cena 3D mostra os dados se movendo. Você controla: avança, volta, pausa e repete."
+    },
+    {
+      "tag": "03 · ENTENDER",
+      "title": "Uma ideia por passo",
+      "description": "Texto curto, uma analogia do mundo real e o termo em inglês que você vai ver no trabalho."
+    },
+    {
+      "tag": "04 · FAZER",
+      "title": "Prática guiada",
+      "description": "Primeiro com exemplo resolvido, depois com dicas, por fim sozinho, no seu VS Code."
+    },
+    {
+      "tag": "05 · LEMBRAR",
+      "title": "Teste sem olhar",
+      "description": "Perguntas rápidas a cada passo e revisões em 1, 3, 7 e 30 dias na aba Provas."
+    }
+  ]
+}

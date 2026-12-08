@@ -1,0 +1,879 @@
+{
+  "id": "logica-01",
+  "trackCode": "LOG",
+  "trackName": "Lógica de programação",
+  "order": 1,
+  "title": "O que é um algoritmo?",
+  "subtitle": "Siga duas notas por um algoritmo que decide se o aluno passou, no fluxo e no código.",
+  "legend": {
+    "request": "valor (dado)",
+    "response": "resultado"
+  },
+  "scene": {
+    "width": 680,
+    "height": 430,
+    "nodes": [
+      {
+        "id": "entrada",
+        "name": "Entrada (leia)",
+        "x": 85,
+        "y": 300,
+        "height": 18,
+        "colors": {
+          "top": "#DCD3F3",
+          "left": "#B9ABE3",
+          "right": "#9A89D0"
+        }
+      },
+      {
+        "id": "variavel",
+        "name": "Variáveis",
+        "x": 205,
+        "y": 215,
+        "height": 30,
+        "colors": {
+          "top": "#CFE0F3",
+          "left": "#9DBFE4",
+          "right": "#7AA3D2"
+        }
+      },
+      {
+        "id": "calculo",
+        "name": "Cálculo",
+        "x": 330,
+        "y": 300,
+        "height": 30,
+        "colors": {
+          "top": "#F8E3A6",
+          "left": "#EBC764",
+          "right": "#D2A93C"
+        }
+      },
+      {
+        "id": "decisao",
+        "name": "Decisão (se)",
+        "x": 460,
+        "y": 215,
+        "height": 30,
+        "colors": {
+          "top": "#F8D2BC",
+          "left": "#EFAE88",
+          "right": "#DA8E62"
+        }
+      },
+      {
+        "id": "aprovado",
+        "name": "Saída: Aprovado",
+        "x": 590,
+        "y": 110,
+        "height": 22,
+        "colors": {
+          "top": "#D6EBC9",
+          "left": "#9FCB98",
+          "right": "#6FA872"
+        }
+      },
+      {
+        "id": "reprovado",
+        "name": "Saída: Reprovado",
+        "x": 590,
+        "y": 320,
+        "height": 22,
+        "colors": {
+          "top": "#F6CFCB",
+          "left": "#EBA39C",
+          "right": "#D47D75"
+        }
+      }
+    ],
+    "links": [
+      [
+        "entrada",
+        "variavel"
+      ],
+      [
+        "variavel",
+        "calculo"
+      ],
+      [
+        "calculo",
+        "decisao"
+      ],
+      [
+        "decisao",
+        "aprovado"
+      ],
+      [
+        "decisao",
+        "reprovado"
+      ]
+    ]
+  },
+  "code": {
+    "pseudo": [
+      "inicio",
+      "  leia n1, n2",
+      "  media ← (n1 + n2) / 2",
+      "  se media >= 7 entao",
+      "    escreva \"Aprovado\"",
+      "  senao",
+      "    escreva \"Reprovado\"",
+      "  fimse",
+      "fim"
+    ],
+    "cs": [
+      "double n1 = double.Parse(Console.ReadLine());",
+      "double n2 = double.Parse(Console.ReadLine());",
+      "double media = (n1 + n2) / 2;",
+      "if (media >= 7)",
+      "    Console.WriteLine(\"Aprovado\");",
+      "else",
+      "    Console.WriteLine(\"Reprovado\");"
+    ],
+    "py": [
+      "n1 = float(input())",
+      "n2 = float(input())",
+      "media = (n1 + n2) / 2",
+      "if media >= 7:",
+      "    print(\"Aprovado\")",
+      "else:",
+      "    print(\"Reprovado\")"
+    ],
+    "cpp": [
+      "#include <iostream>",
+      "using namespace std;",
+      "",
+      "int main() {",
+      "    double n1, n2;",
+      "    cin >> n1 >> n2;",
+      "    double media = (n1 + n2) / 2;",
+      "    if (media >= 7)",
+      "        cout << \"Aprovado\" << endl;",
+      "    else",
+      "        cout << \"Reprovado\" << endl;",
+      "    return 0;",
+      "}"
+    ],
+    "ts": [
+      "import * as readline from \"node:readline/promises\";",
+      "",
+      "async function main() {",
+      "  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });",
+      "  const n1 = Number(await rl.question(\"Nota 1: \"));",
+      "  const n2 = Number(await rl.question(\"Nota 2: \"));",
+      "  const media: number = (n1 + n2) / 2;",
+      "  if (media >= 7) {",
+      "    console.log(\"Aprovado\");",
+      "  } else {",
+      "    console.log(\"Reprovado\");",
+      "  }",
+      "  rl.close();",
+      "}",
+      "main();"
+    ],
+    "java": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "    public static void main(String[] args) {",
+      "        Scanner sc = new Scanner(System.in);",
+      "        double n1 = sc.nextDouble();",
+      "        double n2 = sc.nextDouble();",
+      "        double media = (n1 + n2) / 2;",
+      "        if (media >= 7) {",
+      "            System.out.println(\"Aprovado\");",
+      "        } else {",
+      "            System.out.println(\"Reprovado\");",
+      "        }",
+      "    }",
+      "}"
+    ]
+  },
+  "steps": [
+    {
+      "short": "Algoritmo",
+      "title": "Algoritmo: uma receita",
+      "tag": "COMEÇO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "entrada",
+        "variavel",
+        "calculo",
+        "decisao",
+        "aprovado",
+        "reprovado"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "n1",
+          "value": "—"
+        },
+        {
+          "label": "n2",
+          "value": "—"
+        },
+        {
+          "label": "media",
+          "value": "—"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "Algoritmo é uma sequência de passos, em ordem, para resolver um problema. Nada de mágica: é o que você faz ao seguir uma receita. Vamos seguir um algoritmo que recebe duas notas e diz se o aluno passou.",
+      "analogy": "Receita de bolo: ingredientes (entrada), modo de preparo (passos), bolo pronto (saída).",
+      "keyIdea": "Todo algoritmo tem entrada, processamento e saída, executados em ordem.",
+      "terms": [
+        {
+          "en": "algorithm",
+          "pt": "algoritmo"
+        },
+        {
+          "en": "step",
+          "pt": "passo"
+        }
+      ],
+      "quiz": {
+        "question": "Quais são as três partes de todo algoritmo?",
+        "answer": "Entrada, processamento e saída."
+      },
+      "debug": {
+        "symptom": "O programa faz as coisas na ordem errada.",
+        "howToInvestigate": "Leia o algoritmo em voz alta, linha por linha, como se você fosse o computador. A ordem em que você lê é a ordem em que ele executa."
+      },
+      "highlight": {
+        "pseudo": [
+          1
+        ],
+        "cs": [],
+        "py": [],
+        "cpp": [
+          1,
+          2,
+          4
+        ],
+        "ts": [
+          1,
+          3,
+          4,
+          15
+        ],
+        "java": [
+          1,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "short": "Entrada",
+      "title": "Entrada: ler as notas",
+      "tag": "ENTRADA",
+      "kind": "req",
+      "path": [
+        "entrada",
+        "variavel"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "n1 = 8, n2 = 6",
+        "x": 20,
+        "y": 110,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "n1",
+          "value": "8"
+        },
+        {
+          "label": "n2",
+          "value": "6"
+        },
+        {
+          "label": "media",
+          "value": "—"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "O algoritmo começa pedindo dados: o usuário digita a primeira nota (8) e a segunda (6). Sem entrada, o algoritmo não tem com o que trabalhar.",
+      "analogy": "Separar os ingredientes na bancada antes de começar.",
+      "keyIdea": "Entrada é todo dado que vem de fora: teclado, arquivo, API, banco de dados.",
+      "terms": [
+        {
+          "en": "input",
+          "pt": "entrada"
+        },
+        {
+          "en": "read",
+          "pt": "ler"
+        }
+      ],
+      "quiz": {
+        "question": "Neste algoritmo, quais são as entradas?",
+        "answer": "As duas notas: n1 e n2."
+      },
+      "debug": {
+        "symptom": "O programa quebra quando alguém digita “oito” em vez de 8.",
+        "howToInvestigate": "Toda entrada pode vir errada. Pergunte sempre: e se vier vazio, texto ou um número negativo?"
+      },
+      "highlight": {
+        "pseudo": [
+          2
+        ],
+        "cs": [
+          1,
+          2
+        ],
+        "py": [
+          1,
+          2
+        ],
+        "cpp": [
+          5,
+          6
+        ],
+        "ts": [
+          5,
+          6
+        ],
+        "java": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "short": "Variável",
+      "title": "Variáveis guardam valores",
+      "tag": "VARIÁVEL",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "variavel"
+      ],
+      "bubble": {
+        "text": "n1 → 8   ·   n2 → 6",
+        "x": 20,
+        "y": 110,
+        "bg": "#ECE6F8"
+      },
+      "metrics": [
+        {
+          "label": "n1",
+          "value": "8"
+        },
+        {
+          "label": "n2",
+          "value": "6"
+        },
+        {
+          "label": "media",
+          "value": "—"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "Cada nota fica guardada numa variável: uma caixa com nome. A caixa n1 guarda 8 e a caixa n2 guarda 6. Lembra das gavetas da RAM? Variável é o nome que damos a uma dessas gavetas.",
+      "analogy": "Potes com etiqueta na cozinha: a etiqueta é o nome, o que está dentro é o valor.",
+      "keyIdea": "Variável = nome + valor. O valor pode mudar; o nome continua o mesmo.",
+      "terms": [
+        {
+          "en": "variable",
+          "pt": "variável"
+        },
+        {
+          "en": "value",
+          "pt": "valor"
+        }
+      ],
+      "quiz": {
+        "question": "Qual a diferença entre o nome e o valor de uma variável?",
+        "answer": "O nome identifica a caixa (n1). O valor é o que está dentro dela (8) e pode mudar."
+      },
+      "debug": {
+        "symptom": "O resultado usa um valor antigo.",
+        "howToInvestigate": "Observe as variáveis a cada passo, como no painel acima. Achar o momento em que um valor muda errado é metade do debug."
+      },
+      "highlight": {
+        "pseudo": [
+          2
+        ],
+        "cs": [
+          1,
+          2
+        ],
+        "py": [
+          1,
+          2
+        ],
+        "cpp": [
+          5,
+          6
+        ],
+        "ts": [
+          5,
+          6
+        ],
+        "java": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "short": "Calcular",
+      "title": "Processar: calcular a média",
+      "tag": "PROCESSAMENTO",
+      "kind": "req",
+      "path": [
+        "variavel",
+        "calculo"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "media = (8 + 6) / 2 = 7",
+        "x": 290,
+        "y": 100,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "n1",
+          "value": "8"
+        },
+        {
+          "label": "n2",
+          "value": "6"
+        },
+        {
+          "label": "media",
+          "value": "7"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "Agora o algoritmo usa os valores: soma as duas notas e divide por 2. O resultado vai para uma nova variável, media, que passa a valer 7.",
+      "analogy": "Misturar os ingredientes: eles viram uma coisa nova.",
+      "keyIdea": "Processar é transformar os dados de entrada em um resultado.",
+      "terms": [
+        {
+          "en": "expression",
+          "pt": "expressão"
+        },
+        {
+          "en": "operator",
+          "pt": "operador (+ - * /)"
+        }
+      ],
+      "quiz": {
+        "question": "Por que os parênteses em (n1 + n2) / 2 são importantes?",
+        "answer": "Sem eles a divisão acontece primeiro: n1 + n2 / 2 daria 8 + 3 = 11, e não 7."
+      },
+      "debug": {
+        "symptom": "A média deu 11 em vez de 7.",
+        "howToInvestigate": "Confira a ordem das operações: divisão vem antes da soma. Faça a conta à mão e compare com o programa."
+      },
+      "highlight": {
+        "pseudo": [
+          3
+        ],
+        "cs": [
+          3
+        ],
+        "py": [
+          3
+        ],
+        "cpp": [
+          7
+        ],
+        "ts": [
+          7
+        ],
+        "java": [
+          8
+        ]
+      }
+    },
+    {
+      "short": "Decidir",
+      "title": "Decidir: a média é 7 ou mais?",
+      "tag": "DECISÃO",
+      "kind": "req",
+      "path": [
+        "calculo",
+        "decisao"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "7 >= 7 → verdadeiro",
+        "x": 290,
+        "y": 100,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "n1",
+          "value": "8"
+        },
+        {
+          "label": "n2",
+          "value": "6"
+        },
+        {
+          "label": "media",
+          "value": "7"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "O algoritmo faz uma pergunta que só tem duas respostas: verdadeiro ou falso. “A média é maior ou igual a 7?” Como 7 é igual a 7, a resposta é verdadeiro.",
+      "analogy": "Uma bifurcação na estrada: a placa decide para qual lado você vai.",
+      "keyIdea": "Uma decisão (se) escolhe o caminho do fluxo com base em verdadeiro ou falso.",
+      "terms": [
+        {
+          "en": "if / else",
+          "pt": "se / senão"
+        },
+        {
+          "en": "boolean",
+          "pt": "verdadeiro ou falso"
+        }
+      ],
+      "quiz": {
+        "question": "Se a condição fosse media > 7 (sem o igual), a média 7 passaria?",
+        "answer": "Não: 7 > 7 é falso. O sinal de igual muda o resultado exatamente no limite."
+      },
+      "debug": {
+        "symptom": "O aluno com média exatamente 7 foi reprovado.",
+        "howToInvestigate": "Teste sempre o valor do limite (6,9, 7 e 7,1). Trocar >= por > é um dos erros mais comuns."
+      },
+      "highlight": {
+        "pseudo": [
+          4
+        ],
+        "cs": [
+          4
+        ],
+        "py": [
+          4
+        ],
+        "cpp": [
+          8
+        ],
+        "ts": [
+          8
+        ],
+        "java": [
+          9
+        ]
+      }
+    },
+    {
+      "short": "Verdadeiro",
+      "title": "Caminho verdadeiro: Aprovado",
+      "tag": "SAÍDA",
+      "kind": "res",
+      "path": [
+        "decisao",
+        "aprovado"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "escreva “Aprovado”",
+        "x": 290,
+        "y": 80,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "n1",
+          "value": "8"
+        },
+        {
+          "label": "n2",
+          "value": "6"
+        },
+        {
+          "label": "media",
+          "value": "7"
+        },
+        {
+          "label": "saída",
+          "value": "Aprovado"
+        }
+      ],
+      "text": "Como a condição foi verdadeira, o fluxo segue pelo “então” e mostra “Aprovado”. O caminho do “senão” é pulado: o computador nem passa por ele.",
+      "analogy": "Você pegou a estrada da direita; a da esquerda ficou para trás.",
+      "keyIdea": "Em uma decisão, só um dos caminhos é executado.",
+      "terms": [
+        {
+          "en": "output",
+          "pt": "saída"
+        },
+        {
+          "en": "branch",
+          "pt": "ramo (caminho)"
+        }
+      ],
+      "quiz": {
+        "question": "Neste caso, a linha escreva “Reprovado” é executada?",
+        "answer": "Não. Só o caminho verdadeiro roda."
+      },
+      "debug": {
+        "symptom": "Aparece “Aprovado” e “Reprovado” ao mesmo tempo.",
+        "howToInvestigate": "Provavelmente faltou o senão (else) e as duas linhas rodam. Siga o fluxo com o dedo, linha por linha."
+      },
+      "highlight": {
+        "pseudo": [
+          5
+        ],
+        "cs": [
+          5
+        ],
+        "py": [
+          5
+        ],
+        "cpp": [
+          9
+        ],
+        "ts": [
+          9
+        ],
+        "java": [
+          10
+        ]
+      }
+    },
+    {
+      "short": "Outro teste",
+      "title": "E se as notas fossem 5 e 5?",
+      "tag": "TESTE",
+      "kind": "req",
+      "path": [
+        "entrada",
+        "variavel",
+        "calculo",
+        "decisao",
+        "reprovado"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "media = 5 → falso → “Reprovado”",
+        "x": 290,
+        "y": 90,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "n1",
+          "value": "5"
+        },
+        {
+          "label": "n2",
+          "value": "5"
+        },
+        {
+          "label": "media",
+          "value": "5"
+        },
+        {
+          "label": "saída",
+          "value": "Reprovado"
+        }
+      ],
+      "text": "Mesmo algoritmo, entrada diferente: 5 e 5 dão média 5. Agora “média >= 7?” é falso, e o fluxo segue pelo senão até “Reprovado”. Testar com outros valores é como um dev confere se o algoritmo está certo.",
+      "analogy": "Fazer a receita em outro forno para ver se o bolo ainda dá certo.",
+      "keyIdea": "Um bom algoritmo funciona para qualquer entrada válida, não só para o exemplo.",
+      "terms": [
+        {
+          "en": "test case",
+          "pt": "caso de teste"
+        },
+        {
+          "en": "edge case",
+          "pt": "caso limite"
+        }
+      ],
+      "quiz": {
+        "question": "Que valores você testaria para ter certeza de que o algoritmo está certo?",
+        "answer": "Um que passa (8 e 9), um que reprova (5 e 5), o limite (7 e 7) e entradas estranhas (0, 10, vazio)."
+      },
+      "debug": {
+        "symptom": "Funciona com o exemplo, mas falha com outros valores.",
+        "howToInvestigate": "Monte uma tabela: entrada → saída esperada → saída real. A linha que não bate mostra onde investigar."
+      },
+      "highlight": {
+        "pseudo": [
+          6,
+          7
+        ],
+        "cs": [
+          6,
+          7
+        ],
+        "py": [
+          6,
+          7
+        ],
+        "cpp": [
+          10,
+          11
+        ],
+        "ts": [
+          10,
+          11
+        ],
+        "java": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "short": "Resumo",
+      "title": "O fluxo inteiro",
+      "tag": "RESUMO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "entrada",
+        "variavel",
+        "calculo",
+        "decisao",
+        "aprovado",
+        "reprovado"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "n1",
+          "value": "8"
+        },
+        {
+          "label": "n2",
+          "value": "6"
+        },
+        {
+          "label": "media",
+          "value": "7"
+        },
+        {
+          "label": "saída",
+          "value": "Aprovado"
+        }
+      ],
+      "text": "Entrada (ler as notas) → variáveis (guardar) → processamento (média) → decisão (se) → saída (aprovado ou reprovado). Esse mesmo desenho aparece em todo programa, do app do banco a um jogo.",
+      "analogy": "A receita completa: ingredientes, preparo, prova e prato servido.",
+      "keyIdea": "Pense no fluxo antes de pensar no código: primeiro os passos, depois a linguagem.",
+      "terms": [
+        {
+          "en": "flowchart",
+          "pt": "fluxograma"
+        },
+        {
+          "en": "pseudocode",
+          "pt": "pseudocódigo"
+        }
+      ],
+      "quiz": {
+        "question": "Escreva em pseudocódigo um algoritmo que diz se um número é par ou ímpar.",
+        "answer": "leia n → se n % 2 = 0 então escreva “par”, senão escreva “ímpar”. (% dá o resto da divisão.)"
+      },
+      "debug": {
+        "symptom": "Você não sabe nem por onde começar um exercício.",
+        "howToInvestigate": "Volte ao método: entenda a entrada e a saída, quebre em passos e escreva em português antes de qualquer código."
+      },
+      "highlight": {
+        "pseudo": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "cs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "cpp": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "ts": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "java": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      }
+    }
+  ]
+}

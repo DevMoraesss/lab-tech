@@ -1,0 +1,884 @@
+{
+  "id": "logica-08",
+  "trackCode": "LOG",
+  "trackName": "Lógica de programação",
+  "order": 8,
+  "title": "Do problema ao código: fluxograma e pseudocódigo",
+  "subtitle": "Planeje um login com 3 tentativas: desenhe, teste no papel e só então traduza para código.",
+  "legend": {
+    "request": "valor (dado)",
+    "response": "resultado"
+  },
+  "scene": {
+    "width": 680,
+    "height": 430,
+    "nodes": [
+      {
+        "id": "inicio",
+        "name": "Início",
+        "x": 75,
+        "y": 80,
+        "height": 14,
+        "colors": {
+          "top": "#DCD3F3",
+          "left": "#B9ABE3",
+          "right": "#9A89D0"
+        }
+      },
+      {
+        "id": "leia",
+        "name": "Entrada: leia senha",
+        "x": 210,
+        "y": 200,
+        "height": 22,
+        "colors": {
+          "top": "#CFE0F3",
+          "left": "#9DBFE4",
+          "right": "#7AA3D2"
+        }
+      },
+      {
+        "id": "d1",
+        "name": "Senha certa?",
+        "x": 400,
+        "y": 195,
+        "height": 30,
+        "colors": {
+          "top": "#F8D2BC",
+          "left": "#EFAE88",
+          "right": "#DA8E62"
+        }
+      },
+      {
+        "id": "ok",
+        "name": "Saída: liberado",
+        "x": 600,
+        "y": 100,
+        "height": 22,
+        "colors": {
+          "top": "#D6EBC9",
+          "left": "#9FCB98",
+          "right": "#6FA872"
+        }
+      },
+      {
+        "id": "d2",
+        "name": "Tentativas < 3?",
+        "x": 360,
+        "y": 335,
+        "height": 30,
+        "colors": {
+          "top": "#F8D2BC",
+          "left": "#EFAE88",
+          "right": "#DA8E62"
+        }
+      },
+      {
+        "id": "bloq",
+        "name": "Saída: bloqueado",
+        "x": 580,
+        "y": 330,
+        "height": 22,
+        "colors": {
+          "top": "#F6CFCB",
+          "left": "#EBA39C",
+          "right": "#D47D75"
+        }
+      }
+    ],
+    "links": [
+      [
+        "inicio",
+        "leia"
+      ],
+      [
+        "leia",
+        "d1"
+      ],
+      [
+        "d1",
+        "ok"
+      ],
+      [
+        "d1",
+        "d2"
+      ],
+      [
+        "d2",
+        "leia"
+      ],
+      [
+        "d2",
+        "bloq"
+      ]
+    ]
+  },
+  "code": {
+    "pseudo": [
+      "tentativas ← 0",
+      "acertou ← falso",
+      "enquanto nao acertou e tentativas < 3 faca",
+      "  leia senha",
+      "  tentativas ← tentativas + 1",
+      "  acertou ← senha = \"gato42\"",
+      "fimenquanto",
+      "se acertou entao escreva \"Liberado\"",
+      "senao escreva \"Bloqueado\""
+    ],
+    "cs": [
+      "int tentativas = 0;",
+      "bool acertou = false;",
+      "while (!acertou && tentativas < 3)",
+      "{",
+      "    string senha = Console.ReadLine();",
+      "    tentativas++;",
+      "    acertou = senha == \"gato42\";",
+      "}",
+      "if (acertou) Console.WriteLine(\"Liberado\");",
+      "else Console.WriteLine(\"Bloqueado\");"
+    ],
+    "py": [
+      "tentativas = 0",
+      "acertou = False",
+      "while not acertou and tentativas < 3:",
+      "    senha = input(\"Senha: \")",
+      "    tentativas += 1",
+      "    acertou = senha == \"gato42\"",
+      "if acertou:",
+      "    print(\"Liberado\")",
+      "else:",
+      "    print(\"Bloqueado\")"
+    ],
+    "cpp": [
+      "#include <iostream>",
+      "#include <string>",
+      "using namespace std;",
+      "",
+      "int main() {",
+      "    int tentativas = 0;",
+      "    bool acertou = false;",
+      "    while (!acertou && tentativas < 3) {",
+      "        string senha;",
+      "        getline(cin, senha);",
+      "        tentativas++;",
+      "        acertou = senha == \"gato42\";",
+      "    }",
+      "    if (acertou) cout << \"Liberado\" << endl;",
+      "    else cout << \"Bloqueado\" << endl;",
+      "    return 0;",
+      "}"
+    ],
+    "ts": [
+      "import * as readline from \"node:readline/promises\";",
+      "",
+      "async function main() {",
+      "  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });",
+      "  let tentativas = 0;",
+      "  let acertou = false;",
+      "  while (!acertou && tentativas < 3) {",
+      "    const senha = await rl.question(\"Senha: \");",
+      "    tentativas++;",
+      "    acertou = senha === \"gato42\";",
+      "  }",
+      "  if (acertou) console.log(\"Liberado\");",
+      "  else console.log(\"Bloqueado\");",
+      "  rl.close();",
+      "}",
+      "main();"
+    ],
+    "java": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "    public static void main(String[] args) {",
+      "        Scanner sc = new Scanner(System.in);",
+      "        int tentativas = 0;",
+      "        boolean acertou = false;",
+      "        while (!acertou && tentativas < 3) {",
+      "            String senha = sc.nextLine();",
+      "            tentativas++;",
+      "            acertou = senha.equals(\"gato42\");  // texto em Java: .equals",
+      "        }",
+      "        if (acertou) System.out.println(\"Liberado\");",
+      "        else System.out.println(\"Bloqueado\");",
+      "    }",
+      "}"
+    ]
+  },
+  "steps": [
+    {
+      "short": "Problema",
+      "title": "Planejar antes de programar",
+      "tag": "MÉTODO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "inicio",
+        "leia",
+        "d1",
+        "ok",
+        "d2",
+        "bloq"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "tentativas",
+          "value": "—"
+        },
+        {
+          "label": "senha",
+          "value": "—"
+        },
+        {
+          "label": "acertou",
+          "value": "—"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "Agora você junta tudo: variáveis, decisões e repetição. O problema: “O usuário tem até 3 tentativas para acertar a senha. Acertou: acesso liberado. Errou 3 vezes: bloqueado.” Antes de qualquer código, vamos desenhar o fluxo. É o passo Planejar do método.",
+      "analogy": "O arquiteto desenha a planta antes de levantar as paredes.",
+      "keyIdea": "Fluxograma e pseudocódigo são o plano. O código é a construção.",
+      "terms": [
+        {
+          "en": "flowchart",
+          "pt": "fluxograma"
+        },
+        {
+          "en": "pseudocode",
+          "pt": "pseudocódigo"
+        }
+      ],
+      "quiz": {
+        "question": "Quais são a entrada e a saída deste problema?",
+        "answer": "Entrada: a senha digitada (até 3 vezes). Saída: “Liberado” ou “Bloqueado”."
+      },
+      "debug": {
+        "symptom": "Você começa a programar e se perde no meio.",
+        "howToInvestigate": "Pare e desenhe o fluxo no papel primeiro. Se não consegue desenhar, ainda não entendeu o problema (passo 1 do método)."
+      },
+      "highlight": {
+        "pseudo": [],
+        "cs": [],
+        "py": [],
+        "cpp": [],
+        "ts": [],
+        "java": []
+      }
+    },
+    {
+      "short": "Início",
+      "title": "Início: preparar as variáveis",
+      "tag": "INÍCIO",
+      "kind": "req",
+      "path": [
+        "inicio",
+        "leia"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "tentativas ← 0 · acertou ← falso",
+        "x": 180,
+        "y": 40,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "tentativas",
+          "value": "0"
+        },
+        {
+          "label": "senha",
+          "value": "—"
+        },
+        {
+          "label": "acertou",
+          "value": "falso"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "Todo fluxograma começa num Início e termina num Fim, desenhados como ovais. Logo no começo preparamos as variáveis: tentativas começa em 0 e acertou começa falso.",
+      "analogy": "Antes do jogo: zerar o placar.",
+      "keyIdea": "No fluxograma: oval = início/fim; retângulo = processamento; paralelogramo = entrada/saída; losango = decisão.",
+      "terms": [
+        {
+          "en": "start / end",
+          "pt": "início / fim"
+        },
+        {
+          "en": "process",
+          "pt": "processamento"
+        }
+      ],
+      "quiz": {
+        "question": "Que forma representa uma decisão num fluxograma?",
+        "answer": "O losango. Ele tem uma saída para “sim” e outra para “não”."
+      },
+      "debug": {
+        "symptom": "Seu fluxograma tem um caminho que não chega a lugar nenhum.",
+        "howToInvestigate": "Siga cada seta com o dedo. Todo caminho precisa terminar num Fim ou voltar para um ponto anterior."
+      },
+      "highlight": {
+        "pseudo": [
+          1,
+          2
+        ],
+        "cs": [
+          1,
+          2
+        ],
+        "py": [
+          1,
+          2
+        ],
+        "cpp": [
+          6,
+          7
+        ],
+        "ts": [
+          5,
+          6
+        ],
+        "java": [
+          6,
+          7
+        ]
+      }
+    },
+    {
+      "short": "Entrada",
+      "title": "Entrada: ler a senha e contar a tentativa",
+      "tag": "ENTRADA",
+      "kind": "req",
+      "path": [
+        "leia",
+        "d1"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "senha = \"1234\" · tentativas = 1",
+        "x": 180,
+        "y": 40,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "tentativas",
+          "value": "1"
+        },
+        {
+          "label": "senha",
+          "value": "\"1234\""
+        },
+        {
+          "label": "acertou",
+          "value": "falso"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "O usuário digita \"1234\". Ao mesmo tempo, somamos 1 em tentativas, porque cada leitura gasta uma tentativa. No fluxograma, a leitura é um paralelogramo.",
+      "analogy": "Cada vez que você tenta abrir o cadeado, gasta uma chance.",
+      "keyIdea": "Contar a tentativa logo na leitura evita esquecer alguma.",
+      "terms": [
+        {
+          "en": "read",
+          "pt": "ler"
+        },
+        {
+          "en": "attempt",
+          "pt": "tentativa"
+        }
+      ],
+      "quiz": {
+        "question": "Por que somar a tentativa logo depois de ler, e não só quando o usuário erra?",
+        "answer": "Porque toda leitura gasta uma tentativa, certa ou errada. Assim a contagem nunca fica para trás."
+      },
+      "debug": {
+        "symptom": "O usuário consegue tentar 4 vezes em vez de 3.",
+        "howToInvestigate": "Confira onde o contador soma e a condição (< 3 ou <= 3). É um erro de “um a mais” (lição 6)."
+      },
+      "highlight": {
+        "pseudo": [
+          4,
+          5
+        ],
+        "cs": [
+          5,
+          6
+        ],
+        "py": [
+          4,
+          5
+        ],
+        "cpp": [
+          9,
+          10,
+          11
+        ],
+        "ts": [
+          8,
+          9
+        ],
+        "java": [
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "short": "Decidir",
+      "title": "Decisão: a senha está certa?",
+      "tag": "DECISÃO",
+      "kind": "req",
+      "path": [
+        "d1",
+        "d2"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "\"1234\" == \"gato42\"? não",
+        "x": 180,
+        "y": 40,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "tentativas",
+          "value": "1"
+        },
+        {
+          "label": "senha",
+          "value": "\"1234\""
+        },
+        {
+          "label": "acertou",
+          "value": "falso"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "O losango pergunta: a senha digitada é igual à certa? \"1234\" não é \"gato42\", então acertou continua falso e o fluxo segue pela seta do “não”, até a próxima pergunta.",
+      "analogy": "O cadeado não abriu: você confere quantas chances ainda tem.",
+      "keyIdea": "Cada losango tem exatamente duas saídas: sim e não.",
+      "terms": [
+        {
+          "en": "equals (==)",
+          "pt": "é igual a"
+        },
+        {
+          "en": "boolean",
+          "pt": "verdadeiro ou falso"
+        }
+      ],
+      "quiz": {
+        "question": "Para onde vai a seta do “sim” deste losango?",
+        "answer": "Para a saída “acesso liberado”."
+      },
+      "debug": {
+        "symptom": "A senha certa é recusada.",
+        "howToInvestigate": "Compare os textos letra por letra: maiúsculas e espaços no fim fazem \"gato42 \" ser diferente de \"gato42\"."
+      },
+      "highlight": {
+        "pseudo": [
+          6
+        ],
+        "cs": [
+          7
+        ],
+        "py": [
+          6
+        ],
+        "cpp": [
+          12
+        ],
+        "ts": [
+          10
+        ],
+        "java": [
+          11
+        ]
+      }
+    },
+    {
+      "short": "Voltar",
+      "title": "Repetição: a seta que volta",
+      "tag": "REPETIÇÃO",
+      "kind": "req",
+      "path": [
+        "d2",
+        "leia"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "1 < 3 → tentar de novo",
+        "x": 180,
+        "y": 40,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "tentativas",
+          "value": "1"
+        },
+        {
+          "label": "senha",
+          "value": "\"1234\""
+        },
+        {
+          "label": "acertou",
+          "value": "falso"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "Ainda há tentativas: 1 < 3. A seta volta para a leitura da senha. No fluxograma, toda seta que volta para trás é um laço; no código, ela vira um enquanto (while).",
+      "analogy": "Errou o cadeado, mas ainda tem chance: tenta de novo.",
+      "keyIdea": "Seta voltando no fluxograma = laço no código.",
+      "terms": [
+        {
+          "en": "loop back",
+          "pt": "voltar (repetir)"
+        },
+        {
+          "en": "while",
+          "pt": "enquanto"
+        }
+      ],
+      "quiz": {
+        "question": "Qual é a condição para continuar repetindo?",
+        "answer": "Não ter acertado E ainda ter tentativas: não acertou e tentativas < 3."
+      },
+      "debug": {
+        "symptom": "O usuário acerta a senha, mas o programa continua pedindo.",
+        "howToInvestigate": "A condição do laço não está olhando para acertou. Confira se ela usa e (&&) com as duas partes."
+      },
+      "highlight": {
+        "pseudo": [
+          3
+        ],
+        "cs": [
+          3
+        ],
+        "py": [
+          3
+        ],
+        "cpp": [
+          8
+        ],
+        "ts": [
+          7
+        ],
+        "java": [
+          8
+        ]
+      }
+    },
+    {
+      "short": "Acertou",
+      "title": "Caminho feliz: acesso liberado",
+      "tag": "SAÍDA",
+      "kind": "res",
+      "path": [
+        "leia",
+        "d1",
+        "ok"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "\"gato42\" → sim → Liberado",
+        "x": 180,
+        "y": 40,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "tentativas",
+          "value": "2"
+        },
+        {
+          "label": "senha",
+          "value": "\"gato42\""
+        },
+        {
+          "label": "acertou",
+          "value": "verdadeiro"
+        },
+        {
+          "label": "saída",
+          "value": "Liberado"
+        }
+      ],
+      "text": "Na segunda tentativa, o usuário digita \"gato42\". O losango responde sim, acertou vira verdadeiro, o laço termina e a saída mostra “Liberado”.",
+      "analogy": "O cadeado abriu na segunda tentativa.",
+      "keyIdea": "O caminho feliz é o que acontece quando tudo dá certo. Teste ele, mas não só ele.",
+      "terms": [
+        {
+          "en": "happy path",
+          "pt": "caminho feliz"
+        },
+        {
+          "en": "output",
+          "pt": "saída"
+        }
+      ],
+      "quiz": {
+        "question": "Quantas vezes a senha foi lida neste teste?",
+        "answer": "Duas: \"1234\" e \"gato42\"."
+      },
+      "debug": {
+        "symptom": "Funciona quando você testa, mas falha com outras pessoas.",
+        "howToInvestigate": "Você testou só o caminho feliz. Teste também os caminhos de erro (próximo passo)."
+      },
+      "highlight": {
+        "pseudo": [
+          6,
+          8
+        ],
+        "cs": [
+          7,
+          9
+        ],
+        "py": [
+          6,
+          7,
+          8
+        ],
+        "cpp": [
+          12,
+          14
+        ],
+        "ts": [
+          10,
+          12
+        ],
+        "java": [
+          11,
+          13
+        ]
+      }
+    },
+    {
+      "short": "Teste de mesa",
+      "title": "Teste de mesa: errar 3 vezes",
+      "tag": "TESTE",
+      "kind": "res",
+      "path": [
+        "d1",
+        "d2",
+        "bloq"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "3 erros → tentativas = 3 → Bloqueado",
+        "x": 180,
+        "y": 40,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "tentativas",
+          "value": "3"
+        },
+        {
+          "label": "senha",
+          "value": "\"0000\""
+        },
+        {
+          "label": "acertou",
+          "value": "falso"
+        },
+        {
+          "label": "saída",
+          "value": "Bloqueado"
+        }
+      ],
+      "text": "Teste de mesa é executar o algoritmo no papel, anotando as variáveis numa tabela, linha por linha. Errando 3 vezes, tentativas vai 1, 2, 3. Quando chega a 3, 3 < 3 é falso, o laço para e a saída é “Bloqueado”.",
+      "analogy": "Ensaiar a peça antes da estreia.",
+      "keyIdea": "O teste de mesa encontra erros antes de você escrever uma linha de código.",
+      "terms": [
+        {
+          "en": "desk check",
+          "pt": "teste de mesa"
+        },
+        {
+          "en": "trace table",
+          "pt": "tabela de valores"
+        }
+      ],
+      "quiz": {
+        "question": "Faça o teste de mesa com as entradas \"a\" e depois \"gato42\". Qual é a saída, e quanto vale tentativas no fim?",
+        "answer": "Saída: Liberado. tentativas termina em 2."
+      },
+      "debug": {
+        "symptom": "Você não sabe se o algoritmo está certo antes de programar.",
+        "howToInvestigate": "Escolha 3 entradas (acerta de primeira, acerta na última, erra todas) e faça o teste de mesa para cada uma."
+      },
+      "highlight": {
+        "pseudo": [
+          3,
+          9
+        ],
+        "cs": [
+          3,
+          10
+        ],
+        "py": [
+          3,
+          9,
+          10
+        ],
+        "cpp": [
+          8,
+          15
+        ],
+        "ts": [
+          7,
+          13
+        ],
+        "java": [
+          8,
+          14
+        ]
+      }
+    },
+    {
+      "short": "Código",
+      "title": "Do fluxograma ao código",
+      "tag": "RESUMO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "inicio",
+        "leia",
+        "d1",
+        "ok",
+        "d2",
+        "bloq"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "tentativas",
+          "value": "—"
+        },
+        {
+          "label": "senha",
+          "value": "—"
+        },
+        {
+          "label": "acertou",
+          "value": "—"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "Cada forma do fluxograma vira uma parte do código: retângulos viram atribuições, o paralelogramo vira a leitura, o losango vira um se e a seta que volta vira o enquanto. Com o plano pronto, escrever o código é traduzir, seja em C#, TypeScript ou outra linguagem.",
+      "analogy": "Com a planta pronta, a obra é seguir o desenho.",
+      "keyIdea": "Entender → desenhar (fluxograma) → escrever em português (pseudocódigo) → traduzir para código → testar.",
+      "terms": [
+        {
+          "en": "translate",
+          "pt": "traduzir"
+        },
+        {
+          "en": "implementation",
+          "pt": "implementação"
+        }
+      ],
+      "quiz": {
+        "question": "Desafio final da trilha: desenhe o fluxograma de um caixa eletrônico que só deixa sacar se o saldo for suficiente.",
+        "answer": "Início → leia valor → losango “valor <= saldo?” → sim: saldo ← saldo - valor e escreva “saque feito” / não: escreva “saldo insuficiente” → Fim."
+      },
+      "debug": {
+        "symptom": "O código ficou diferente do que você planejou.",
+        "howToInvestigate": "Compare linha por linha com o fluxograma. Se a regra mudou no meio, atualize primeiro o desenho e depois o código."
+      },
+      "highlight": {
+        "pseudo": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "cs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "cpp": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "ts": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "java": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      }
+    }
+  ]
+}

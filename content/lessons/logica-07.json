@@ -1,0 +1,818 @@
+{
+  "id": "logica-07",
+  "trackCode": "LOG",
+  "trackName": "Lógica de programação",
+  "order": 7,
+  "title": "Funções: como reaproveitar um pedaço de código?",
+  "subtitle": "Siga duas notas entrando numa função e a média voltando pelo return.",
+  "legend": {
+    "request": "valor (dado)",
+    "response": "resultado"
+  },
+  "scene": {
+    "width": 680,
+    "height": 430,
+    "nodes": [
+      {
+        "id": "programa",
+        "name": "Programa (chamada)",
+        "x": 90,
+        "y": 240,
+        "height": 18,
+        "colors": {
+          "top": "#DCD3F3",
+          "left": "#B9ABE3",
+          "right": "#9A89D0"
+        }
+      },
+      {
+        "id": "parametros",
+        "name": "Parâmetros: n1, n2",
+        "x": 250,
+        "y": 110,
+        "height": 26,
+        "colors": {
+          "top": "#CFE0F3",
+          "left": "#9DBFE4",
+          "right": "#7AA3D2"
+        }
+      },
+      {
+        "id": "corpo",
+        "name": "Corpo da função",
+        "x": 450,
+        "y": 130,
+        "height": 34,
+        "colors": {
+          "top": "#F8E3A6",
+          "left": "#EBC764",
+          "right": "#D2A93C"
+        }
+      },
+      {
+        "id": "retorno",
+        "name": "return (devolve)",
+        "x": 480,
+        "y": 330,
+        "height": 26,
+        "colors": {
+          "top": "#F8D2BC",
+          "left": "#EFAE88",
+          "right": "#DA8E62"
+        }
+      },
+      {
+        "id": "resultado",
+        "name": "Gaveta: mediaAna",
+        "x": 270,
+        "y": 340,
+        "height": 26,
+        "colors": {
+          "top": "#D6EBC9",
+          "left": "#9FCB98",
+          "right": "#6FA872"
+        }
+      }
+    ],
+    "links": [
+      [
+        "programa",
+        "parametros"
+      ],
+      [
+        "parametros",
+        "corpo"
+      ],
+      [
+        "corpo",
+        "retorno"
+      ],
+      [
+        "retorno",
+        "resultado"
+      ],
+      [
+        "resultado",
+        "programa"
+      ]
+    ]
+  },
+  "code": {
+    "pseudo": [
+      "funcao calcularMedia(n1, n2)",
+      "  retorne (n1 + n2) / 2",
+      "fimfuncao",
+      "",
+      "mediaAna ← calcularMedia(8, 6)      // 7",
+      "mediaBia ← calcularMedia(9, 10)     // 9.5",
+      "escreva mediaAna, mediaBia"
+    ],
+    "cs": [
+      "double CalcularMedia(double n1, double n2)",
+      "{",
+      "    return (n1 + n2) / 2;",
+      "}",
+      "",
+      "double mediaAna = CalcularMedia(8, 6);    // 7",
+      "double mediaBia = CalcularMedia(9, 10);   // 9.5",
+      "Console.WriteLine($\"{mediaAna} e {mediaBia}\");"
+    ],
+    "py": [
+      "def calcular_media(n1, n2):",
+      "    return (n1 + n2) / 2",
+      "",
+      "media_ana = calcular_media(8, 6)     # 7.0",
+      "media_bia = calcular_media(9, 10)    # 9.5",
+      "print(media_ana, media_bia)"
+    ],
+    "cpp": [
+      "#include <iostream>",
+      "using namespace std;",
+      "",
+      "double calcularMedia(double n1, double n2) {",
+      "    return (n1 + n2) / 2;",
+      "}",
+      "",
+      "int main() {",
+      "    double mediaAna = calcularMedia(8, 6);    // 7",
+      "    double mediaBia = calcularMedia(9, 10);   // 9.5",
+      "    cout << mediaAna << \" e \" << mediaBia << endl;",
+      "    return 0;",
+      "}"
+    ],
+    "ts": [
+      "function calcularMedia(n1: number, n2: number): number {",
+      "  return (n1 + n2) / 2;",
+      "}",
+      "",
+      "const mediaAna = calcularMedia(8, 6);    // 7",
+      "const mediaBia = calcularMedia(9, 10);   // 9.5",
+      "console.log(`${mediaAna} e ${mediaBia}`);"
+    ],
+    "java": [
+      "public class Main {",
+      "    static double calcularMedia(double n1, double n2) {",
+      "        return (n1 + n2) / 2;",
+      "    }",
+      "",
+      "    public static void main(String[] args) {",
+      "        double mediaAna = calcularMedia(8, 6);   // 7.0",
+      "        double mediaBia = calcularMedia(9, 10);  // 9.5",
+      "        System.out.println(mediaAna + \" e \" + mediaBia);",
+      "    }",
+      "}"
+    ]
+  },
+  "steps": [
+    {
+      "short": "Função",
+      "title": "Função: um pedaço de código com nome",
+      "tag": "COMEÇO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "programa",
+        "parametros",
+        "corpo",
+        "retorno",
+        "resultado"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "chamada",
+          "value": "—"
+        },
+        {
+          "label": "n1",
+          "value": "—"
+        },
+        {
+          "label": "n2",
+          "value": "—"
+        },
+        {
+          "label": "retorno",
+          "value": "—"
+        }
+      ],
+      "text": "Na lição 1, calculamos a média de um aluno. E se fossem 30 alunos? Em vez de repetir a conta, damos um nome a ela e a chamamos sempre que precisar. Isso é uma função: um mini-algoritmo com entrada, processamento e saída.",
+      "analogy": "Uma máquina de suco: você coloca as frutas (entrada), ela processa e devolve o suco (saída). Não precisa montar a máquina toda vez.",
+      "keyIdea": "Função = um bloco de código com nome, que recebe dados e devolve um resultado.",
+      "terms": [
+        {
+          "en": "function / method",
+          "pt": "função / método"
+        },
+        {
+          "en": "reuse",
+          "pt": "reaproveitar"
+        }
+      ],
+      "quiz": {
+        "question": "Qual a vantagem de usar uma função em vez de repetir a conta?",
+        "answer": "Você escreve uma vez e usa várias. Se precisar corrigir, corrige num lugar só."
+      },
+      "debug": {
+        "symptom": "Você corrigiu uma conta, mas o erro continua em outra parte do programa.",
+        "howToInvestigate": "A conta estava copiada em vários lugares. Transforme-a numa função e troque as cópias por chamadas."
+      },
+      "highlight": {
+        "pseudo": [],
+        "cs": [],
+        "py": [],
+        "cpp": [],
+        "ts": [],
+        "java": []
+      }
+    },
+    {
+      "short": "Definir",
+      "title": "Definir não é executar",
+      "tag": "DEFINIÇÃO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "parametros",
+        "corpo"
+      ],
+      "bubble": {
+        "text": "função definida, mas ainda parada",
+        "x": 170,
+        "y": 222,
+        "bg": "#ECE6F8"
+      },
+      "metrics": [
+        {
+          "label": "chamada",
+          "value": "—"
+        },
+        {
+          "label": "n1",
+          "value": "—"
+        },
+        {
+          "label": "n2",
+          "value": "—"
+        },
+        {
+          "label": "retorno",
+          "value": "—"
+        }
+      ],
+      "text": "Escrever a função é como anotar uma receita no caderno: ela fica pronta, mas nada é cozinhado. O código dentro dela só roda quando alguém chama a função pelo nome.",
+      "analogy": "A receita no caderno não faz bolo sozinha.",
+      "keyIdea": "Definir uma função não executa nada. Só a chamada executa.",
+      "terms": [
+        {
+          "en": "define",
+          "pt": "definir"
+        },
+        {
+          "en": "call",
+          "pt": "chamar"
+        }
+      ],
+      "quiz": {
+        "question": "Se o programa só tiver a definição de calcularMedia e nenhuma chamada, o que acontece?",
+        "answer": "Nada: a função existe, mas nunca roda."
+      },
+      "debug": {
+        "symptom": "Você escreveu a função, mas nada acontece.",
+        "howToInvestigate": "Procure a chamada. Se ela não existe, a função nunca roda. Um breakpoint na primeira linha da função confirma."
+      },
+      "highlight": {
+        "pseudo": [
+          1,
+          2,
+          3
+        ],
+        "cs": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "py": [
+          1,
+          2
+        ],
+        "cpp": [
+          4,
+          5,
+          6
+        ],
+        "ts": [
+          1,
+          2,
+          3
+        ],
+        "java": [
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "short": "Chamar",
+      "title": "Chamar: calcularMedia(8, 6)",
+      "tag": "CHAMADA",
+      "kind": "req",
+      "path": [
+        "programa",
+        "parametros"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "calcularMedia(8, 6) → n1 = 8, n2 = 6",
+        "x": 170,
+        "y": 222,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "chamada",
+          "value": "calcularMedia(8, 6)"
+        },
+        {
+          "label": "n1",
+          "value": "8"
+        },
+        {
+          "label": "n2",
+          "value": "6"
+        },
+        {
+          "label": "retorno",
+          "value": "—"
+        }
+      ],
+      "text": "O programa chama a função passando dois valores: 8 e 6. Eles são os argumentos. Dentro da função, viram os parâmetros n1 e n2: gavetas que só existem enquanto a função roda.",
+      "analogy": "Colocar as frutas na máquina de suco.",
+      "keyIdea": "Os argumentos (valores enviados) entram nos parâmetros (gavetas da função), na mesma ordem.",
+      "terms": [
+        {
+          "en": "argument",
+          "pt": "argumento (valor enviado)"
+        },
+        {
+          "en": "parameter",
+          "pt": "parâmetro (gaveta da função)"
+        }
+      ],
+      "quiz": {
+        "question": "Na chamada calcularMedia(8, 6), quanto vale n2?",
+        "answer": "6. A ordem importa: o primeiro valor vai para n1, o segundo para n2."
+      },
+      "debug": {
+        "symptom": "Erro dizendo que nenhuma versão do método recebe aquela quantidade de argumentos.",
+        "howToInvestigate": "A chamada enviou uma quantidade de valores diferente da que a função espera. Compare a chamada com a definição."
+      },
+      "highlight": {
+        "pseudo": [
+          5
+        ],
+        "cs": [
+          6
+        ],
+        "py": [
+          4
+        ],
+        "cpp": [
+          9
+        ],
+        "ts": [
+          5
+        ],
+        "java": [
+          7
+        ]
+      }
+    },
+    {
+      "short": "Corpo",
+      "title": "Executar o corpo",
+      "tag": "PROCESSAMENTO",
+      "kind": "req",
+      "path": [
+        "parametros",
+        "corpo"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "(8 + 6) / 2 = 7",
+        "x": 170,
+        "y": 222,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "chamada",
+          "value": "calcularMedia(8, 6)"
+        },
+        {
+          "label": "n1",
+          "value": "8"
+        },
+        {
+          "label": "n2",
+          "value": "6"
+        },
+        {
+          "label": "retorno",
+          "value": "—"
+        }
+      ],
+      "text": "Agora o corpo da função roda com os valores recebidos: (8 + 6) / 2 = 7. É a mesma conta da lição 1, só que escrita uma vez e com nomes genéricos (n1, n2), que servem para qualquer aluno.",
+      "analogy": "A máquina tritura as frutas.",
+      "keyIdea": "O corpo usa os parâmetros, não valores fixos. Por isso funciona para qualquer entrada.",
+      "terms": [
+        {
+          "en": "body",
+          "pt": "corpo"
+        },
+        {
+          "en": "generic",
+          "pt": "genérico"
+        }
+      ],
+      "quiz": {
+        "question": "Por que o corpo usa n1 e n2, e não 8 e 6?",
+        "answer": "Para funcionar com quaisquer notas. Com 8 e 6 escritos no código, ela sempre daria 7."
+      },
+      "debug": {
+        "symptom": "A função sempre devolve o mesmo resultado, não importa a entrada.",
+        "howToInvestigate": "O corpo provavelmente usa valores fixos em vez dos parâmetros. Procure números escritos direto na conta."
+      },
+      "highlight": {
+        "pseudo": [
+          2
+        ],
+        "cs": [
+          3
+        ],
+        "py": [
+          2
+        ],
+        "cpp": [
+          5
+        ],
+        "ts": [
+          2
+        ],
+        "java": [
+          3
+        ]
+      }
+    },
+    {
+      "short": "Devolver",
+      "title": "return: devolver o resultado",
+      "tag": "RETORNO",
+      "kind": "res",
+      "path": [
+        "corpo",
+        "retorno",
+        "resultado"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "return 7 → mediaAna = 7",
+        "x": 170,
+        "y": 222,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "chamada",
+          "value": "calcularMedia(8, 6)"
+        },
+        {
+          "label": "n1",
+          "value": "8"
+        },
+        {
+          "label": "n2",
+          "value": "6"
+        },
+        {
+          "label": "retorno",
+          "value": "7"
+        }
+      ],
+      "text": "O return entrega o resultado para quem chamou e encerra a função. O 7 volta para a linha da chamada e é guardado em mediaAna. Para o programa, calcularMedia(8, 6) virou simplesmente 7.",
+      "analogy": "A máquina devolve o copo de suco na sua mão.",
+      "keyIdea": "return devolve um valor e encerra a função na hora.",
+      "terms": [
+        {
+          "en": "return",
+          "pt": "retornar (devolver)"
+        },
+        {
+          "en": "return value",
+          "pt": "valor de retorno"
+        }
+      ],
+      "quiz": {
+        "question": "O que acontece com as linhas escritas depois de um return?",
+        "answer": "Não rodam: o return encerra a função naquele ponto."
+      },
+      "debug": {
+        "symptom": "A função roda, mas o resultado “some”.",
+        "howToInvestigate": "Faltou o return, ou faltou guardar o retorno numa variável na linha da chamada."
+      },
+      "highlight": {
+        "pseudo": [
+          2,
+          5
+        ],
+        "cs": [
+          3,
+          6
+        ],
+        "py": [
+          2,
+          4
+        ],
+        "cpp": [
+          5,
+          9
+        ],
+        "ts": [
+          2,
+          5
+        ],
+        "java": [
+          3,
+          7
+        ]
+      }
+    },
+    {
+      "short": "Reusar",
+      "title": "Reusar: calcularMedia(9, 10)",
+      "tag": "REUSO",
+      "kind": "req",
+      "path": [
+        "programa",
+        "parametros",
+        "corpo",
+        "retorno",
+        "resultado"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "(9 + 10) / 2 = 9.5 → mediaBia",
+        "x": 170,
+        "y": 222,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "chamada",
+          "value": "calcularMedia(9, 10)"
+        },
+        {
+          "label": "n1",
+          "value": "9"
+        },
+        {
+          "label": "n2",
+          "value": "10"
+        },
+        {
+          "label": "retorno",
+          "value": "9.5"
+        }
+      ],
+      "text": "A mesma função, outra aluna: 9 e 10 entram, 9.5 sai. Nenhuma linha nova de conta foi escrita. Se amanhã a regra da média mudar, você muda num lugar só.",
+      "analogy": "Outra fruta, mesma máquina.",
+      "keyIdea": "Escreva uma vez, chame quantas vezes precisar.",
+      "terms": [
+        {
+          "en": "DRY",
+          "pt": "não se repita (Don’t Repeat Yourself)"
+        },
+        {
+          "en": "call again",
+          "pt": "chamar de novo"
+        }
+      ],
+      "quiz": {
+        "question": "Quantas vezes a conta (n1 + n2) / 2 aparece escrita no programa?",
+        "answer": "Uma só, dentro da função, mesmo sendo usada duas vezes."
+      },
+      "debug": {
+        "symptom": "A regra da média mudou e só uma parte do sistema foi atualizada.",
+        "howToInvestigate": "Havia cópias da regra fora da função. Busque a conta no projeto e substitua as cópias por chamadas."
+      },
+      "highlight": {
+        "pseudo": [
+          6
+        ],
+        "cs": [
+          7
+        ],
+        "py": [
+          5
+        ],
+        "cpp": [
+          10
+        ],
+        "ts": [
+          6
+        ],
+        "java": [
+          8
+        ]
+      }
+    },
+    {
+      "short": "Escopo",
+      "title": "n1 e n2 só existem lá dentro",
+      "tag": "ESCOPO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "parametros",
+        "corpo"
+      ],
+      "bubble": {
+        "text": "fora da função, n1 não existe",
+        "x": 170,
+        "y": 222,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "chamada",
+          "value": "—"
+        },
+        {
+          "label": "n1",
+          "value": "não existe aqui"
+        },
+        {
+          "label": "n2",
+          "value": "não existe aqui"
+        },
+        {
+          "label": "retorno",
+          "value": "—"
+        }
+      ],
+      "text": "Os parâmetros e as variáveis criadas dentro da função são locais: nascem quando ela é chamada e somem quando ela termina. Fora dela, n1 e n2 não existem. Isso evita que uma função bagunce as variáveis de outra parte do programa.",
+      "analogy": "O que acontece dentro da máquina fica dentro da máquina; você só recebe o suco.",
+      "keyIdea": "Escopo é onde uma variável existe. As variáveis da função são locais a ela.",
+      "terms": [
+        {
+          "en": "scope",
+          "pt": "escopo (onde a variável existe)"
+        },
+        {
+          "en": "local variable",
+          "pt": "variável local"
+        }
+      ],
+      "quiz": {
+        "question": "Depois de chamar calcularMedia, dá para usar n1 no programa principal?",
+        "answer": "Não. n1 só existe dentro da função, enquanto ela roda."
+      },
+      "debug": {
+        "symptom": "Erro: “O nome n1 não existe no contexto atual”.",
+        "howToInvestigate": "Você está usando a variável fora do escopo dela. Use o valor devolvido pelo return, guardado numa variável sua."
+      },
+      "highlight": {
+        "pseudo": [
+          1,
+          2
+        ],
+        "cs": [
+          1,
+          3
+        ],
+        "py": [
+          1,
+          2
+        ],
+        "cpp": [
+          4,
+          5
+        ],
+        "ts": [
+          1,
+          2
+        ],
+        "java": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "short": "Resumo",
+      "title": "Resumo: a função por dentro",
+      "tag": "RESUMO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "programa",
+        "parametros",
+        "corpo",
+        "retorno",
+        "resultado"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "chamada",
+          "value": "—"
+        },
+        {
+          "label": "n1",
+          "value": "—"
+        },
+        {
+          "label": "n2",
+          "value": "—"
+        },
+        {
+          "label": "retorno",
+          "value": "—"
+        }
+      ],
+      "text": "Definir (escrever uma vez) → chamar com argumentos → os parâmetros recebem os valores → o corpo processa → o return devolve o resultado. Uma boa função faz uma coisa só e tem um nome que diz o quê: calcularMedia, validarSenha, enviarEmail.",
+      "analogy": "Uma máquina que faz uma coisa só, e bem feita.",
+      "keyIdea": "Uma função = uma tarefa. Verbo no nome, entrada pelos parâmetros, saída pelo return.",
+      "terms": [
+        {
+          "en": "signature",
+          "pt": "assinatura (nome + parâmetros + retorno)"
+        },
+        {
+          "en": "single responsibility",
+          "pt": "uma responsabilidade só"
+        }
+      ],
+      "quiz": {
+        "question": "Escreva em pseudocódigo uma função ehPar(n) que devolve verdadeiro se n for par.",
+        "answer": "funcao ehPar(n): retorne n % 2 = 0. (Lembra do % da lição 4?)"
+      },
+      "debug": {
+        "symptom": "Uma função ficou enorme e faz várias coisas.",
+        "howToInvestigate": "Quebre em funções menores, cada uma com um verbo no nome. É o passo Quebrar do método."
+      },
+      "highlight": {
+        "pseudo": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "cs": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8
+        ],
+        "py": [
+          1,
+          2,
+          4,
+          5,
+          6
+        ],
+        "cpp": [
+          4,
+          5,
+          6,
+          9,
+          10,
+          11
+        ],
+        "ts": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7
+        ],
+        "java": [
+          2,
+          3,
+          4,
+          7,
+          8,
+          9
+        ]
+      }
+    }
+  ]
+}
