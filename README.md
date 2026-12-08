@@ -39,4 +39,5 @@ O CI (GitHub Actions) roda `content:check`, `lint`, `test` e `build` em cada pul
 
 ## Licença
 
-A definir.
+- **Código:** [MIT](LICENSE). Pode usar, copiar e modificar, mantendo o aviso de autoria.
+- **Conteúdo das lições e telas (`content/`):** [CC BY-SA 4.0](content/LICENSE). Pode usar e adaptar, citando a autoria e mantendo a mesma licença.
