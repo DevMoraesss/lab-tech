@@ -1,0 +1,802 @@
+{
+  "id": "logica-02",
+  "trackCode": "LOG",
+  "trackName": "Lógica de programação",
+  "order": 2,
+  "title": "Variáveis: onde o programa guarda as coisas?",
+  "subtitle": "Siga o placar de um jogo: criar, guardar, somar e mostrar.",
+  "legend": {
+    "request": "valor (dado)",
+    "response": "resultado"
+  },
+  "scene": {
+    "width": 680,
+    "height": 430,
+    "nodes": [
+      {
+        "id": "codigo",
+        "name": "Linha de código",
+        "x": 85,
+        "y": 230,
+        "height": 14,
+        "colors": {
+          "top": "#DCD3F3",
+          "left": "#B9ABE3",
+          "right": "#9A89D0"
+        }
+      },
+      {
+        "id": "nome",
+        "name": "Gaveta: nome",
+        "x": 250,
+        "y": 110,
+        "height": 30,
+        "colors": {
+          "top": "#CFE0F3",
+          "left": "#9DBFE4",
+          "right": "#7AA3D2"
+        }
+      },
+      {
+        "id": "pontos",
+        "name": "Gaveta: pontos",
+        "x": 250,
+        "y": 320,
+        "height": 30,
+        "colors": {
+          "top": "#CFE0F3",
+          "left": "#9DBFE4",
+          "right": "#7AA3D2"
+        }
+      },
+      {
+        "id": "cpu",
+        "name": "CPU (calcula)",
+        "x": 450,
+        "y": 320,
+        "height": 34,
+        "colors": {
+          "top": "#F8D2BC",
+          "left": "#EFAE88",
+          "right": "#DA8E62"
+        }
+      },
+      {
+        "id": "tela",
+        "name": "Tela (saída)",
+        "x": 580,
+        "y": 170,
+        "height": 30,
+        "colors": {
+          "top": "#C8E6E0",
+          "left": "#93CBC0",
+          "right": "#6AAE9F"
+        }
+      }
+    ],
+    "links": [
+      [
+        "codigo",
+        "nome"
+      ],
+      [
+        "codigo",
+        "pontos"
+      ],
+      [
+        "pontos",
+        "cpu"
+      ],
+      [
+        "nome",
+        "tela"
+      ],
+      [
+        "pontos",
+        "tela"
+      ]
+    ]
+  },
+  "code": {
+    "pseudo": [
+      "inicio",
+      "  nome ← \"Ana\"",
+      "  pontos ← 0",
+      "  pontos ← pontos + 10",
+      "  pontos ← pontos + 5",
+      "  escreva nome, \" fez \", pontos, \" pontos\"",
+      "fim"
+    ],
+    "cs": [
+      "string nome = \"Ana\";",
+      "int pontos = 0;",
+      "pontos = pontos + 10;",
+      "pontos += 5;",
+      "Console.WriteLine($\"{nome} fez {pontos} pontos\");"
+    ],
+    "py": [
+      "nome = \"Ana\"",
+      "pontos = 0",
+      "pontos = pontos + 10",
+      "pontos += 5",
+      "print(f\"{nome} fez {pontos} pontos\")"
+    ],
+    "cpp": [
+      "#include <iostream>",
+      "#include <string>",
+      "using namespace std;",
+      "",
+      "int main() {",
+      "    string nome = \"Ana\";",
+      "    int pontos = 0;",
+      "    pontos = pontos + 10;",
+      "    pontos += 5;",
+      "    cout << nome << \" fez \" << pontos << \" pontos\" << endl;",
+      "    return 0;",
+      "}"
+    ],
+    "ts": [
+      "const nome: string = \"Ana\";",
+      "let pontos: number = 0;",
+      "pontos = pontos + 10;",
+      "pontos += 5;",
+      "console.log(`${nome} fez ${pontos} pontos`);"
+    ],
+    "java": [
+      "public class Main {",
+      "    public static void main(String[] args) {",
+      "        String nome = \"Ana\";",
+      "        int pontos = 0;",
+      "        pontos = pontos + 10;",
+      "        pontos += 5;",
+      "        System.out.println(nome + \" fez \" + pontos + \" pontos\");",
+      "    }",
+      "}"
+    ]
+  },
+  "steps": [
+    {
+      "short": "Variável",
+      "title": "Variável: uma gaveta com etiqueta",
+      "tag": "COMEÇO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "nome",
+        "pontos"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "nome",
+          "value": "—"
+        },
+        {
+          "label": "pontos",
+          "value": "—"
+        },
+        {
+          "label": "operação",
+          "value": "—"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "Programas precisam lembrar coisas: o nome do jogador, os pontos, a vida que sobrou. Para isso usamos variáveis: um espaço na memória (RAM) com um nome. Nesta lição vamos montar o placar de um jogo.",
+      "analogy": "Uma gaveta com etiqueta: a etiqueta é o nome, o que está dentro é o valor.",
+      "keyIdea": "Variável = nome + valor guardado na memória.",
+      "terms": [
+        {
+          "en": "variable",
+          "pt": "variável"
+        },
+        {
+          "en": "memory",
+          "pt": "memória"
+        }
+      ],
+      "quiz": {
+        "question": "Por que um programa precisa de variáveis?",
+        "answer": "Para guardar valores e poder usá-los ou mudá-los depois, como os pontos de um jogo."
+      },
+      "debug": {
+        "symptom": "O programa “esquece” um valor que você digitou.",
+        "howToInvestigate": "Se o valor não foi guardado numa variável, ele se perdeu. Procure a linha onde ele deveria ter sido guardado."
+      },
+      "highlight": {
+        "pseudo": [
+          1
+        ],
+        "cs": [],
+        "py": [],
+        "cpp": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "ts": [],
+        "java": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "short": "Criar",
+      "title": "Criar e guardar: nome ← \"Ana\"",
+      "tag": "ATRIBUIÇÃO",
+      "kind": "req",
+      "path": [
+        "codigo",
+        "nome"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "nome ← \"Ana\"",
+        "x": 300,
+        "y": 40,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "nome",
+          "value": "\"Ana\""
+        },
+        {
+          "label": "pontos",
+          "value": "—"
+        },
+        {
+          "label": "operação",
+          "value": "criar e guardar"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "A seta ← (em C#, o sinal =) quer dizer “guarde isto aqui”. O computador reserva uma gaveta chamada nome e coloca dentro o texto \"Ana\". Ler em voz alta ajuda: “nome recebe Ana”.",
+      "analogy": "Escrever a etiqueta numa gaveta vazia e colocar algo dentro.",
+      "keyIdea": "Em programação, = não quer dizer “igual”: quer dizer “recebe”. O valor da direita vai para a variável da esquerda.",
+      "terms": [
+        {
+          "en": "assignment",
+          "pt": "atribuição"
+        },
+        {
+          "en": "declare",
+          "pt": "declarar (criar)"
+        }
+      ],
+      "quiz": {
+        "question": "Como você lê em voz alta a linha nome ← \"Ana\"?",
+        "answer": "“nome recebe Ana”."
+      },
+      "debug": {
+        "symptom": "Erro: “O nome 'nome' não existe no contexto atual”.",
+        "howToInvestigate": "A variável foi usada antes de ser criada, ou está escrita diferente. Compare letra por letra: Nome e nome são variáveis diferentes."
+      },
+      "highlight": {
+        "pseudo": [
+          2
+        ],
+        "cs": [
+          1
+        ],
+        "py": [
+          1
+        ],
+        "cpp": [
+          6
+        ],
+        "ts": [
+          1
+        ],
+        "java": [
+          3
+        ]
+      }
+    },
+    {
+      "short": "Zerar",
+      "title": "Começar do zero: pontos ← 0",
+      "tag": "ATRIBUIÇÃO",
+      "kind": "req",
+      "path": [
+        "codigo",
+        "pontos"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "pontos ← 0",
+        "x": 310,
+        "y": 200,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "nome",
+          "value": "\"Ana\""
+        },
+        {
+          "label": "pontos",
+          "value": "0"
+        },
+        {
+          "label": "operação",
+          "value": "criar e guardar"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "Agora criamos a gaveta pontos e colocamos 0. Dar um valor inicial é importante: antes da partida, o placar começa em zero, e não “vazio”.",
+      "analogy": "Zerar o placar antes de a partida começar.",
+      "keyIdea": "Toda variável deve começar com um valor conhecido (valor inicial).",
+      "terms": [
+        {
+          "en": "initial value",
+          "pt": "valor inicial"
+        },
+        {
+          "en": "initialize",
+          "pt": "inicializar"
+        }
+      ],
+      "quiz": {
+        "question": "O que aconteceria se você somasse pontos sem antes dizer que pontos começa em 0?",
+        "answer": "O computador não saberia de onde partir. Em C# o programa nem compila: ele avisa que a variável não recebeu valor."
+      },
+      "debug": {
+        "symptom": "Erro em C#: “Uso de variável local não atribuída”.",
+        "howToInvestigate": "Você leu a gaveta antes de colocar algo nela. Dê um valor inicial na mesma linha em que cria a variável."
+      },
+      "highlight": {
+        "pseudo": [
+          3
+        ],
+        "cs": [
+          2
+        ],
+        "py": [
+          2
+        ],
+        "cpp": [
+          7
+        ],
+        "ts": [
+          2
+        ],
+        "java": [
+          4
+        ]
+      }
+    },
+    {
+      "short": "Somar",
+      "title": "Ler, calcular, guardar: pontos ← pontos + 10",
+      "tag": "PROCESSAMENTO",
+      "kind": "req",
+      "path": [
+        "pontos",
+        "cpu",
+        "pontos"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "0 + 10 = 10",
+        "x": 300,
+        "y": 200,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "nome",
+          "value": "\"Ana\""
+        },
+        {
+          "label": "pontos",
+          "value": "10"
+        },
+        {
+          "label": "operação",
+          "value": "ler → somar → guardar"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "Essa linha confunde no começo, mas segue três passos, sempre na mesma ordem: (1) a CPU lê o valor atual de pontos, que é 0; (2) soma 10; (3) guarda o resultado, 10, de volta na mesma gaveta.",
+      "analogy": "Tirar as moedas do cofrinho, contar junto com as novas e devolver tudo.",
+      "keyIdea": "O lado direito do ← é calculado primeiro; só depois o resultado é guardado à esquerda.",
+      "terms": [
+        {
+          "en": "expression",
+          "pt": "expressão"
+        },
+        {
+          "en": "read / write",
+          "pt": "ler / escrever"
+        }
+      ],
+      "quiz": {
+        "question": "Na linha pontos ← pontos + 10, o que acontece primeiro: a soma ou a gravação?",
+        "answer": "A soma (o lado direito). Depois o resultado é guardado em pontos."
+      },
+      "debug": {
+        "symptom": "Os pontos nunca passam de 10.",
+        "howToInvestigate": "Talvez o código faça pontos ← 10 (substitui) em vez de pontos ← pontos + 10 (soma ao que já tinha). Observe o valor antes e depois da linha."
+      },
+      "highlight": {
+        "pseudo": [
+          4
+        ],
+        "cs": [
+          3
+        ],
+        "py": [
+          3
+        ],
+        "cpp": [
+          8
+        ],
+        "ts": [
+          3
+        ],
+        "java": [
+          5
+        ]
+      }
+    },
+    {
+      "short": "Atualizar",
+      "title": "O valor antigo é substituído",
+      "tag": "PROCESSAMENTO",
+      "kind": "req",
+      "path": [
+        "pontos",
+        "cpu",
+        "pontos"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "10 + 5 = 15  (o 10 some)",
+        "x": 300,
+        "y": 200,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "nome",
+          "value": "\"Ana\""
+        },
+        {
+          "label": "pontos",
+          "value": "15"
+        },
+        {
+          "label": "operação",
+          "value": "ler → somar → guardar"
+        },
+        {
+          "label": "saída",
+          "value": "—"
+        }
+      ],
+      "text": "Mais 5 pontos: o computador lê 10, soma 5 e guarda 15. O 10 some, porque uma gaveta guarda um valor de cada vez. Em C#, pontos += 5 é um atalho para pontos = pontos + 5.",
+      "analogy": "Apagar o número do placar e escrever o novo por cima.",
+      "keyIdea": "Guardar um valor novo apaga o anterior. A variável só lembra o último.",
+      "terms": [
+        {
+          "en": "update",
+          "pt": "atualizar"
+        },
+        {
+          "en": "overwrite",
+          "pt": "sobrescrever"
+        }
+      ],
+      "quiz": {
+        "question": "Depois desta linha, ainda dá para saber que pontos já valeu 10?",
+        "answer": "Não. O 10 foi sobrescrito. Se precisasse dele, teria que guardá-lo em outra variável antes."
+      },
+      "debug": {
+        "symptom": "Você perdeu um valor de que ainda precisava.",
+        "howToInvestigate": "Ele foi sobrescrito. Ache a última linha que gravou nessa variável e guarde o valor antigo em outra gaveta antes de mudar."
+      },
+      "highlight": {
+        "pseudo": [
+          5
+        ],
+        "cs": [
+          4
+        ],
+        "py": [
+          4
+        ],
+        "cpp": [
+          9
+        ],
+        "ts": [
+          4
+        ],
+        "java": [
+          6
+        ]
+      }
+    },
+    {
+      "short": "Mostrar",
+      "title": "Usar os valores: mostrar na tela",
+      "tag": "SAÍDA",
+      "kind": "res",
+      "path": [
+        "pontos",
+        "tela"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "Ana fez 15 pontos",
+        "x": 330,
+        "y": 40,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "nome",
+          "value": "\"Ana\""
+        },
+        {
+          "label": "pontos",
+          "value": "15"
+        },
+        {
+          "label": "operação",
+          "value": "ler"
+        },
+        {
+          "label": "saída",
+          "value": "Ana fez 15 pontos"
+        }
+      ],
+      "text": "Por fim, o programa lê as duas gavetas e monta a frase. Ler uma variável não apaga nada: depois de mostrar, nome continua \"Ana\" e pontos continua 15.",
+      "analogy": "Olhar o placar não muda o placar.",
+      "keyIdea": "Ler uma variável não muda o valor dela. Só guardar (←) muda.",
+      "terms": [
+        {
+          "en": "output",
+          "pt": "saída"
+        },
+        {
+          "en": "$\"...\"",
+          "pt": "texto com variáveis dentro"
+        }
+      ],
+      "quiz": {
+        "question": "Depois de mostrar na tela, quanto vale pontos?",
+        "answer": "15. Ler não muda o valor."
+      },
+      "debug": {
+        "symptom": "Aparece a palavra “pontos” na tela em vez de 15.",
+        "howToInvestigate": "A palavra ficou entre aspas e virou texto. Sem aspas o computador lê a gaveta; com aspas, escreve a palavra."
+      },
+      "highlight": {
+        "pseudo": [
+          6
+        ],
+        "cs": [
+          5
+        ],
+        "py": [
+          5
+        ],
+        "cpp": [
+          10
+        ],
+        "ts": [
+          5
+        ],
+        "java": [
+          7
+        ]
+      }
+    },
+    {
+      "short": "Nomes",
+      "title": "Bons nomes: o código se explica",
+      "tag": "BOA PRÁTICA",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "nome",
+        "pontos"
+      ],
+      "bubble": {
+        "text": "pontos ✓    p ✗    2pontos ✗",
+        "x": 310,
+        "y": 200,
+        "bg": "#ECE6F8"
+      },
+      "metrics": [
+        {
+          "label": "nome",
+          "value": "\"Ana\""
+        },
+        {
+          "label": "pontos",
+          "value": "15"
+        },
+        {
+          "label": "operação",
+          "value": "—"
+        },
+        {
+          "label": "saída",
+          "value": "Ana fez 15 pontos"
+        }
+      ],
+      "text": "Você escolhe o nome da gaveta, então escolha bem: pontos diz o que guarda, p não diz nada. Em C#, o nome começa com letra e não tem espaços nem símbolos; evite acentos. Para juntar palavras, use pontosDoJogador (camelCase).",
+      "analogy": "Potes com etiqueta “açúcar” e “sal” evitam um bolo salgado.",
+      "keyIdea": "Um bom nome diz o que a variável guarda. Você vai ler o código muito mais vezes do que escrevê-lo.",
+      "terms": [
+        {
+          "en": "identifier",
+          "pt": "nome (identificador)"
+        },
+        {
+          "en": "camelCase",
+          "pt": "palavrasJuntasAssim"
+        }
+      ],
+      "quiz": {
+        "question": "Qual nome é melhor para guardar a idade de um usuário: x, i ou idadeUsuario?",
+        "answer": "idadeUsuario: diz exatamente o que guarda."
+      },
+      "debug": {
+        "symptom": "Você não entende um código que escreveu na semana passada.",
+        "howToInvestigate": "Renomeie as variáveis para dizer o que guardam. No VS Code, F2 renomeia em todos os lugares de uma vez."
+      },
+      "highlight": {
+        "pseudo": [
+          2,
+          3
+        ],
+        "cs": [
+          1,
+          2
+        ],
+        "py": [
+          1,
+          2
+        ],
+        "cpp": [
+          6,
+          7
+        ],
+        "ts": [
+          1,
+          2
+        ],
+        "java": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "short": "Resumo",
+      "title": "O ciclo de vida de uma variável",
+      "tag": "RESUMO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "codigo",
+        "nome",
+        "pontos",
+        "cpu",
+        "tela"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "nome",
+          "value": "\"Ana\""
+        },
+        {
+          "label": "pontos",
+          "value": "15"
+        },
+        {
+          "label": "operação",
+          "value": "—"
+        },
+        {
+          "label": "saída",
+          "value": "Ana fez 15 pontos"
+        }
+      ],
+      "text": "Criar (com nome) → guardar um valor inicial → ler, calcular e guardar de novo → usar. Toda variável de todo programa passa por esse ciclo.",
+      "analogy": "A gaveta: etiquetar, guardar, trocar o conteúdo, consultar.",
+      "keyIdea": "← (ou = em C#) guarda. Usar o nome lê. Só guardar muda o valor.",
+      "terms": [
+        {
+          "en": "lifecycle",
+          "pt": "ciclo de vida"
+        },
+        {
+          "en": "state",
+          "pt": "estado (os valores do momento)"
+        }
+      ],
+      "quiz": {
+        "question": "Desafio: a ← 1 e b ← 2. Como trocar, para que a valha 2 e b valha 1?",
+        "answer": "Use uma terceira gaveta: temp ← a; a ← b; b ← temp. Se fizer a ← b direto, o 1 se perde."
+      },
+      "debug": {
+        "symptom": "Ao trocar dois valores, os dois ficam iguais.",
+        "howToInvestigate": "O primeiro valor foi sobrescrito antes de ser guardado. Siga gaveta por gaveta, linha por linha, anotando os valores numa tabela."
+      },
+      "highlight": {
+        "pseudo": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "cs": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "py": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "cpp": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "ts": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "java": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    }
+  ]
+}

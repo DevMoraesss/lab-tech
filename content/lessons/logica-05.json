@@ -1,0 +1,885 @@
+{
+  "id": "logica-05",
+  "trackCode": "LOG",
+  "trackName": "Lógica de programação",
+  "order": 5,
+  "title": "Decisões: como o programa escolhe um caminho?",
+  "subtitle": "Siga a idade de quem compra um ingresso de cinema por se, senão se e senão.",
+  "legend": {
+    "request": "valor (dado)",
+    "response": "resultado"
+  },
+  "scene": {
+    "width": 680,
+    "height": 430,
+    "nodes": [
+      {
+        "id": "entrada",
+        "name": "Entrada: idade",
+        "x": 80,
+        "y": 250,
+        "height": 18,
+        "colors": {
+          "top": "#DCD3F3",
+          "left": "#B9ABE3",
+          "right": "#9A89D0"
+        }
+      },
+      {
+        "id": "d1",
+        "name": "Se: idade < 12?",
+        "x": 230,
+        "y": 165,
+        "height": 30,
+        "colors": {
+          "top": "#F8D2BC",
+          "left": "#EFAE88",
+          "right": "#DA8E62"
+        }
+      },
+      {
+        "id": "crianca",
+        "name": "Saída: meia (criança)",
+        "x": 400,
+        "y": 70,
+        "height": 22,
+        "colors": {
+          "top": "#D6EBC9",
+          "left": "#9FCB98",
+          "right": "#6FA872"
+        }
+      },
+      {
+        "id": "d2",
+        "name": "Senão se: idade >= 60?",
+        "x": 380,
+        "y": 265,
+        "height": 30,
+        "colors": {
+          "top": "#F8D2BC",
+          "left": "#EFAE88",
+          "right": "#DA8E62"
+        }
+      },
+      {
+        "id": "idoso",
+        "name": "Saída: meia (idoso)",
+        "x": 580,
+        "y": 170,
+        "height": 22,
+        "colors": {
+          "top": "#D6EBC9",
+          "left": "#9FCB98",
+          "right": "#6FA872"
+        }
+      },
+      {
+        "id": "inteira",
+        "name": "Senão: inteira",
+        "x": 580,
+        "y": 345,
+        "height": 22,
+        "colors": {
+          "top": "#CFE0F3",
+          "left": "#9DBFE4",
+          "right": "#7AA3D2"
+        }
+      }
+    ],
+    "links": [
+      [
+        "entrada",
+        "d1"
+      ],
+      [
+        "d1",
+        "crianca"
+      ],
+      [
+        "d1",
+        "d2"
+      ],
+      [
+        "d2",
+        "idoso"
+      ],
+      [
+        "d2",
+        "inteira"
+      ]
+    ]
+  },
+  "code": {
+    "pseudo": [
+      "leia idade",
+      "se idade < 12 entao",
+      "  preco ← \"meia (criança)\"",
+      "senao se idade >= 60 entao",
+      "  preco ← \"meia (idoso)\"",
+      "senao",
+      "  preco ← \"inteira\"",
+      "fimse",
+      "escreva preco"
+    ],
+    "cs": [
+      "int idade = int.Parse(Console.ReadLine());",
+      "string preco;",
+      "if (idade < 12)",
+      "    preco = \"meia (criança)\";",
+      "else if (idade >= 60)",
+      "    preco = \"meia (idoso)\";",
+      "else",
+      "    preco = \"inteira\";",
+      "Console.WriteLine(preco);"
+    ],
+    "py": [
+      "idade = int(input())",
+      "if idade < 12:",
+      "    preco = \"meia (criança)\"",
+      "elif idade >= 60:",
+      "    preco = \"meia (idoso)\"",
+      "else:",
+      "    preco = \"inteira\"",
+      "print(preco)"
+    ],
+    "cpp": [
+      "#include <iostream>",
+      "#include <string>",
+      "using namespace std;",
+      "",
+      "int main() {",
+      "    int idade;",
+      "    cin >> idade;",
+      "    string preco;",
+      "    if (idade < 12)",
+      "        preco = \"meia (criança)\";",
+      "    else if (idade >= 60)",
+      "        preco = \"meia (idoso)\";",
+      "    else",
+      "        preco = \"inteira\";",
+      "    cout << preco << endl;",
+      "    return 0;",
+      "}"
+    ],
+    "ts": [
+      "import * as readline from \"node:readline/promises\";",
+      "",
+      "async function main() {",
+      "  const rl = readline.createInterface({ input: process.stdin, output: process.stdout });",
+      "  const idade = Number(await rl.question(\"Idade: \"));",
+      "  let preco: string;",
+      "  if (idade < 12) {",
+      "    preco = \"meia (criança)\";",
+      "  } else if (idade >= 60) {",
+      "    preco = \"meia (idoso)\";",
+      "  } else {",
+      "    preco = \"inteira\";",
+      "  }",
+      "  console.log(preco);",
+      "  rl.close();",
+      "}",
+      "main();"
+    ],
+    "java": [
+      "import java.util.Scanner;",
+      "",
+      "public class Main {",
+      "    public static void main(String[] args) {",
+      "        int idade = new Scanner(System.in).nextInt();",
+      "        String preco;",
+      "        if (idade < 12) {",
+      "            preco = \"meia (criança)\";",
+      "        } else if (idade >= 60) {",
+      "            preco = \"meia (idoso)\";",
+      "        } else {",
+      "            preco = \"inteira\";",
+      "        }",
+      "        System.out.println(preco);",
+      "    }",
+      "}"
+    ]
+  },
+  "steps": [
+    {
+      "short": "Decisão",
+      "title": "Decidir: o programa escolhe um caminho",
+      "tag": "COMEÇO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "entrada",
+        "d1",
+        "crianca",
+        "d2",
+        "idoso",
+        "inteira"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "idade",
+          "value": "—"
+        },
+        {
+          "label": "pergunta",
+          "value": "—"
+        },
+        {
+          "label": "resposta",
+          "value": "—"
+        },
+        {
+          "label": "preço",
+          "value": "—"
+        }
+      ],
+      "text": "Na lição 1 você viu um se com dois caminhos. Agora vamos a um caso com três: o preço do ingresso de cinema. Crianças (menos de 12 anos) e idosos (60 ou mais) pagam meia; os outros pagam inteira.",
+      "analogy": "O atendente da bilheteria fazendo perguntas em ordem até saber qual ingresso vender.",
+      "keyIdea": "se / senão se / senão: o programa testa as condições em ordem e segue pela primeira verdadeira.",
+      "terms": [
+        {
+          "en": "if / else if / else",
+          "pt": "se / senão se / senão"
+        },
+        {
+          "en": "condition",
+          "pt": "condição"
+        }
+      ],
+      "quiz": {
+        "question": "Quantos caminhos diferentes este programa pode seguir?",
+        "answer": "Três: meia (criança), meia (idoso) ou inteira."
+      },
+      "debug": {
+        "symptom": "Você não sabe por qual caminho o programa passou.",
+        "howToInvestigate": "Coloque um Console.WriteLine no começo de cada caminho, ou um breakpoint. O que aparecer mostra a rota real."
+      },
+      "highlight": {
+        "pseudo": [],
+        "cs": [],
+        "py": [],
+        "cpp": [],
+        "ts": [],
+        "java": []
+      }
+    },
+    {
+      "short": "Entrada",
+      "title": "A idade chega: 70",
+      "tag": "ENTRADA",
+      "kind": "req",
+      "path": [
+        "entrada",
+        "d1"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "idade = 70",
+        "x": 20,
+        "y": 50,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "idade",
+          "value": "70"
+        },
+        {
+          "label": "pergunta",
+          "value": "—"
+        },
+        {
+          "label": "resposta",
+          "value": "—"
+        },
+        {
+          "label": "preço",
+          "value": "—"
+        }
+      ],
+      "text": "A pessoa informa a idade: 70. O valor fica guardado na variável idade e segue para a primeira pergunta.",
+      "analogy": "O cliente entrega o documento na bilheteria.",
+      "keyIdea": "Decisões trabalham sobre dados: sem a idade, não há o que decidir.",
+      "terms": [
+        {
+          "en": "input",
+          "pt": "entrada"
+        },
+        {
+          "en": "int.Parse",
+          "pt": "converte texto em número"
+        }
+      ],
+      "quiz": {
+        "question": "Por que usamos int.Parse na leitura da idade?",
+        "answer": "Porque o teclado entrega texto, e para comparar com 12 e 60 precisamos de um número (lição 3)."
+      },
+      "debug": {
+        "symptom": "O programa quebra quando a idade fica em branco.",
+        "howToInvestigate": "Entrada vazia não vira número. Valide antes com int.TryParse e peça de novo."
+      },
+      "highlight": {
+        "pseudo": [
+          1
+        ],
+        "cs": [
+          1
+        ],
+        "py": [
+          1
+        ],
+        "cpp": [
+          6,
+          7,
+          8
+        ],
+        "ts": [
+          5,
+          6
+        ],
+        "java": [
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "short": "Pergunta 1",
+      "title": "Primeira pergunta: idade < 12?",
+      "tag": "DECISÃO",
+      "kind": "req",
+      "path": [
+        "d1",
+        "d2"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "70 < 12 → falso",
+        "x": 20,
+        "y": 50,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "idade",
+          "value": "70"
+        },
+        {
+          "label": "pergunta",
+          "value": "idade < 12"
+        },
+        {
+          "label": "resposta",
+          "value": "falso"
+        },
+        {
+          "label": "preço",
+          "value": "—"
+        }
+      ],
+      "text": "O programa testa a primeira condição: 70 é menor que 12? Falso. Então ele pula o bloco da criança e vai para a próxima pergunta, o senão se.",
+      "analogy": "“É criança?” Não. Próxima pergunta.",
+      "keyIdea": "Se a condição é falsa, o bloco dela é pulado inteiro.",
+      "terms": [
+        {
+          "en": "else if",
+          "pt": "senão se"
+        },
+        {
+          "en": "skip",
+          "pt": "pular"
+        }
+      ],
+      "quiz": {
+        "question": "Se a idade fosse 12, a primeira condição seria verdadeira?",
+        "answer": "Não: 12 < 12 é falso. Quem tem exatamente 12 anos já não paga meia de criança."
+      },
+      "debug": {
+        "symptom": "Uma criança de 12 anos paga inteira, e você não sabe se isso está certo.",
+        "howToInvestigate": "Volte à regra (passo Entender do método): é “menos de 12” ou “até 12”? A diferença é < ou <=."
+      },
+      "highlight": {
+        "pseudo": [
+          2,
+          4
+        ],
+        "cs": [
+          3,
+          5
+        ],
+        "py": [
+          2,
+          4
+        ],
+        "cpp": [
+          9,
+          11
+        ],
+        "ts": [
+          7,
+          9
+        ],
+        "java": [
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "short": "Pergunta 2",
+      "title": "Segunda pergunta: idade >= 60?",
+      "tag": "SAÍDA",
+      "kind": "res",
+      "path": [
+        "d2",
+        "idoso"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "70 >= 60 → verdadeiro",
+        "x": 440,
+        "y": 250,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "idade",
+          "value": "70"
+        },
+        {
+          "label": "pergunta",
+          "value": "idade >= 60"
+        },
+        {
+          "label": "resposta",
+          "value": "verdadeiro"
+        },
+        {
+          "label": "preço",
+          "value": "meia (idoso)"
+        }
+      ],
+      "text": "70 é maior ou igual a 60? Verdadeiro. O programa entra nesse bloco, guarda \"meia (idoso)\" e pula todo o resto: o senão final nem é olhado.",
+      "analogy": "Achou a resposta, parou de perguntar.",
+      "keyIdea": "Na primeira condição verdadeira, o programa executa aquele bloco e sai da estrutura inteira.",
+      "terms": [
+        {
+          "en": "true",
+          "pt": "verdadeiro"
+        },
+        {
+          "en": "block",
+          "pt": "bloco"
+        }
+      ],
+      "quiz": {
+        "question": "Depois de achar “meia (idoso)”, o programa ainda testa o senão?",
+        "answer": "Não. Só um bloco roda; os outros são pulados."
+      },
+      "debug": {
+        "symptom": "Aparecem dois preços para a mesma pessoa.",
+        "howToInvestigate": "Provavelmente são dois se separados em vez de se / senão se. Com dois se, as duas perguntas rodam sempre."
+      },
+      "highlight": {
+        "pseudo": [
+          4,
+          5
+        ],
+        "cs": [
+          5,
+          6
+        ],
+        "py": [
+          4,
+          5
+        ],
+        "cpp": [
+          11,
+          12
+        ],
+        "ts": [
+          9,
+          10
+        ],
+        "java": [
+          9,
+          10
+        ]
+      }
+    },
+    {
+      "short": "Criança",
+      "title": "Testando outra entrada: idade 8",
+      "tag": "TESTE",
+      "kind": "res",
+      "path": [
+        "entrada",
+        "d1",
+        "crianca"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "8 < 12 → verdadeiro → meia",
+        "x": 20,
+        "y": 50,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "idade",
+          "value": "8"
+        },
+        {
+          "label": "pergunta",
+          "value": "idade < 12"
+        },
+        {
+          "label": "resposta",
+          "value": "verdadeiro"
+        },
+        {
+          "label": "preço",
+          "value": "meia (criança)"
+        }
+      ],
+      "text": "Mesmo programa, idade 8. Agora a primeira condição já é verdadeira: o programa entra no bloco da criança e nem chega a perguntar sobre os 60.",
+      "analogy": "“É criança?” Sim. Meia-entrada, próximo da fila.",
+      "keyIdea": "Teste cada caminho com pelo menos uma entrada: aqui, 8, 70 e 30.",
+      "terms": [
+        {
+          "en": "test case",
+          "pt": "caso de teste"
+        },
+        {
+          "en": "path",
+          "pt": "caminho"
+        }
+      ],
+      "quiz": {
+        "question": "Que idade você usaria para testar o caminho “inteira”?",
+        "answer": "Qualquer uma de 12 a 59, como 30. Vale também testar os limites: 12 e 59."
+      },
+      "debug": {
+        "symptom": "Um caminho nunca é executado em nenhum teste.",
+        "howToInvestigate": "Talvez uma condição anterior sempre o “engula”. Confira a ordem das perguntas (passo 7)."
+      },
+      "highlight": {
+        "pseudo": [
+          2,
+          3
+        ],
+        "cs": [
+          3,
+          4
+        ],
+        "py": [
+          2,
+          3
+        ],
+        "cpp": [
+          9,
+          10
+        ],
+        "ts": [
+          7,
+          8
+        ],
+        "java": [
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "short": "Senão",
+      "title": "O senão: quando nada combina",
+      "tag": "SAÍDA",
+      "kind": "res",
+      "path": [
+        "entrada",
+        "d1",
+        "d2",
+        "inteira"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "30: falso, falso → inteira",
+        "x": 20,
+        "y": 50,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "idade",
+          "value": "30"
+        },
+        {
+          "label": "pergunta",
+          "value": "nenhuma"
+        },
+        {
+          "label": "resposta",
+          "value": "falso"
+        },
+        {
+          "label": "preço",
+          "value": "inteira"
+        }
+      ],
+      "text": "Com idade 30, as duas perguntas dão falso. Sobra o senão: o caso padrão, que roda quando nenhuma condição foi verdadeira. Ele não tem pergunta; é o “para todo o resto”.",
+      "analogy": "Não é criança nem idoso? Então é inteira.",
+      "keyIdea": "O senão garante que sempre exista uma resposta.",
+      "terms": [
+        {
+          "en": "else",
+          "pt": "senão"
+        },
+        {
+          "en": "default",
+          "pt": "padrão"
+        }
+      ],
+      "quiz": {
+        "question": "O que aconteceria sem o senão, com idade 30?",
+        "answer": "Nenhum preço seria escolhido. Em C#, preco ficaria sem valor e o código nem compilaria na linha que o mostra."
+      },
+      "debug": {
+        "symptom": "Erro em C#: “Uso de variável local não atribuída” em preco.",
+        "howToInvestigate": "Existe um caminho em que preco não recebe valor. Normalmente falta o senão."
+      },
+      "highlight": {
+        "pseudo": [
+          6,
+          7
+        ],
+        "cs": [
+          7,
+          8
+        ],
+        "py": [
+          6,
+          7
+        ],
+        "cpp": [
+          13,
+          14
+        ],
+        "ts": [
+          11,
+          12
+        ],
+        "java": [
+          11,
+          12
+        ]
+      }
+    },
+    {
+      "short": "Ordem",
+      "title": "A ordem das perguntas importa",
+      "tag": "ERRO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "d1",
+        "d2"
+      ],
+      "bubble": {
+        "text": "se idade >= 12 vier primeiro, o idoso paga inteira",
+        "x": 20,
+        "y": 50,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "idade",
+          "value": "70"
+        },
+        {
+          "label": "pergunta",
+          "value": "ordem errada"
+        },
+        {
+          "label": "resposta",
+          "value": "—"
+        },
+        {
+          "label": "preço",
+          "value": "inteira ✗"
+        }
+      ],
+      "text": "Se a primeira pergunta fosse “idade >= 12 → inteira”, um idoso de 70 entraria nela, porque 70 é maior que 12, e nunca chegaria à pergunta dos 60. As condições são testadas de cima para baixo.",
+      "analogy": "Se a bilheteria pergunta primeiro “é adulto?”, o idoso responde que sim e paga inteira.",
+      "keyIdea": "Coloque primeiro os casos mais específicos e deixe o caso geral para o senão.",
+      "terms": [
+        {
+          "en": "order",
+          "pt": "ordem"
+        },
+        {
+          "en": "specific",
+          "pt": "específico"
+        }
+      ],
+      "quiz": {
+        "question": "Por que o caso “inteira” ficou no senão, e não numa pergunta?",
+        "answer": "Porque ele é o caso geral: tudo o que sobra depois dos casos especiais."
+      },
+      "debug": {
+        "symptom": "Um caso especial nunca acontece.",
+        "howToInvestigate": "Uma condição mais ampla acima dele está pegando tudo antes. Leia as condições de cima para baixo com o valor do teste."
+      },
+      "highlight": {
+        "pseudo": [
+          2,
+          4
+        ],
+        "cs": [
+          3,
+          5
+        ],
+        "py": [
+          2,
+          4
+        ],
+        "cpp": [
+          9,
+          11
+        ],
+        "ts": [
+          7,
+          9
+        ],
+        "java": [
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "short": "Resumo",
+      "title": "Resumo: decisões bem escritas",
+      "tag": "RESUMO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "entrada",
+        "d1",
+        "crianca",
+        "d2",
+        "idoso",
+        "inteira"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "idade",
+          "value": "—"
+        },
+        {
+          "label": "pergunta",
+          "value": "—"
+        },
+        {
+          "label": "resposta",
+          "value": "—"
+        },
+        {
+          "label": "preço",
+          "value": "—"
+        }
+      ],
+      "text": "Decisões seguem sempre o mesmo padrão: perguntas em ordem, só a primeira verdadeira executa, e o senão cobre o resto. Você também pode colocar um se dentro de outro (decisão aninhada): “se é meia, e se é estudante, pedir a carteirinha”.",
+      "analogy": "Uma árvore de perguntas: cada resposta leva a um galho.",
+      "keyIdea": "Ordem certa + uma única saída + senão para o resto = decisão bem escrita.",
+      "terms": [
+        {
+          "en": "nested",
+          "pt": "aninhado (um dentro do outro)"
+        },
+        {
+          "en": "branch",
+          "pt": "ramo"
+        }
+      ],
+      "quiz": {
+        "question": "Escreva em pseudocódigo: nota >= 9 → \"A\"; nota >= 7 → \"B\"; senão → \"C\".",
+        "answer": "se nota >= 9 então \"A\" / senão se nota >= 7 então \"B\" / senão \"C\". Repare que o 9 vem antes do 7."
+      },
+      "debug": {
+        "symptom": "Um se tem tantos senão se que ficou impossível de ler.",
+        "howToInvestigate": "Quebre em funções com bons nomes (lição 7) ou reveja a regra: às vezes dá para simplificar as condições."
+      },
+      "highlight": {
+        "pseudo": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "cs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "py": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cpp": [
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "ts": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "java": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      }
+    }
+  ]
+}

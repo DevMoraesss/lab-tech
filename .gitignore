@@ -1,0 +1,23 @@
+# Dependências e saídas de build (em qualquer pasta do monorepo)
+node_modules/
+dist/
+out-tsc/
+tmp/
+coverage/
+.angular/
+.sass-cache/
+__screenshots__/
+*.log
+
+# Segredos: nunca commitar
+.env
+.env.*
+!.env.example
+
+# Editores e sistema
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.history/
+.DS_Store
+Thumbs.db

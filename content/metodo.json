@@ -1,0 +1,133 @@
+{
+  "steps": [
+    {
+      "name": "Entender",
+      "what": "O que entra, o que deve sair e qual é o problema de verdade."
+    },
+    {
+      "name": "Quebrar",
+      "what": "Dividir em partes pequenas que você consegue resolver uma de cada vez."
+    },
+    {
+      "name": "Planejar",
+      "what": "Escrever os passos em português antes de escrever código."
+    },
+    {
+      "name": "Fazer",
+      "what": "Implementar o menor pedaço que funciona e rodar logo."
+    },
+    {
+      "name": "Verificar",
+      "what": "Testar com exemplos normais, com os limites e com entradas erradas."
+    },
+    {
+      "name": "Melhorar",
+      "what": "Deixar o código claro e registrar o que você aprendeu."
+    }
+  ],
+  "modes": {
+    "criar": {
+      "label": "Criar algo novo",
+      "hint": "uma tela, uma função, um produto",
+      "example": "botão “Favoritar lição”",
+      "q": [
+        "Quem vai usar e o que essa pessoa precisa resolver?",
+        "Quais são as partes: telas, dados, regras?",
+        "Por onde o dado vai passar, do clique até ser salvo?",
+        "Qual é a menor versão que já funciona?",
+        "Funciona no caso normal e também no estranho?",
+        "Outra pessoa entenderia esse código amanhã?"
+      ],
+      "ex": [
+        "O aluno quer achar depressa as lições que vai rever. Entra: um clique. Sai: a lição aparece em “Favoritas”.",
+        "Três partes: o botão na tela, guardar o favorito, a lista de favoritas.",
+        "Ao clicar → se não é favorita, salvar; se já é, remover → trocar o ícone.",
+        "Começar só pelo botão trocando de ícone. Depois salvar. Depois a lista.",
+        "Clicar duas vezes volta ao normal? Recarregar a página mantém? Lista vazia mostra uma mensagem?",
+        "Nomes claros (alternarFavorito), sem código repetido, uma nota do que aprendeu."
+      ]
+    },
+    "alterar": {
+      "label": "Alterar algo que existe",
+      "hint": "mudar uma regra, um campo, um fluxo",
+      "example": "nota mínima da prova de 6 para 7",
+      "q": [
+        "Onde esse comportamento acontece no código?",
+        "O que muda e o que não pode quebrar?",
+        "Qual é a menor mudança possível?",
+        "Os testes passavam antes de você mexer?",
+        "Algo que funcionava parou de funcionar?",
+        "A mensagem do commit explica o porquê?"
+      ],
+      "ex": [
+        "Ler antes de mexer: buscar no projeto por “notaMinima” e por “6” para achar onde a regra vive.",
+        "Muda: a regra de aprovação. Não pode quebrar: o histórico das provas antigas.",
+        "Trocar em um lugar só (uma constante), em vez de editar arquivo por arquivo.",
+        "Rodar os testes antes (tudo passando?), fazer a mudança, rodar de novo.",
+        "Testar 6,9 (reprova), 7 (passa) e 10. Os limites são onde os bugs moram.",
+        "Se o número estava espalhado, centralizar. No commit: “aprovação passa a exigir 7”."
+      ]
+    },
+    "debugar": {
+      "label": "Debugar um erro",
+      "hint": "algo não funciona como deveria",
+      "example": "o total do carrinho aparece como “NaN”",
+      "q": [
+        "Consigo fazer o erro acontecer de novo, sempre?",
+        "Em que parte do caminho do dado ele estraga?",
+        "Qual é a minha hipótese da causa?",
+        "Que experimento confirma ou descarta a hipótese?",
+        "Corrigi a causa ou só escondi o sintoma?",
+        "Que teste impede esse erro de voltar?"
+      ],
+      "ex": [
+        "Reproduzir: adicionar dois itens sempre mostra NaN? Anotar o passo a passo exato.",
+        "Seguir o dado: preço vem da API → vira número → soma → aparece na tela. Onde estraga?",
+        "Hipótese: o preço chega como texto “19,90” e a conversão para número dá NaN.",
+        "Um experimento por vez: console.log do preço logo antes da soma.",
+        "Confirmado: converter trocando a vírgula por ponto e testar de novo com vários itens.",
+        "Criar um teste com preço “19,90”. Anotar: “vírgula decimal quebra a conversão”."
+      ]
+    }
+  },
+  "followTheData": [
+    {
+      "q": "De onde vem?",
+      "d": "Um clique, um formulário, uma API, um arquivo, o banco."
+    },
+    {
+      "q": "Por onde passa?",
+      "d": "Quais funções, serviços ou máquinas ele atravessa."
+    },
+    {
+      "q": "O que muda nele?",
+      "d": "Onde é convertido, validado, somado, cortado."
+    },
+    {
+      "q": "Para onde vai?",
+      "d": "Tela, banco, outro sistema, a resposta de uma API."
+    }
+  ],
+  "goldenRules": [
+    {
+      "t": "Leia a mensagem de erro inteira.",
+      "d": "Ela quase sempre diz o arquivo, a linha e o motivo."
+    },
+    {
+      "t": "Uma mudança por vez.",
+      "d": "Mudou três coisas e funcionou? Você não sabe qual resolveu."
+    },
+    {
+      "t": "Rode cedo, rode sempre.",
+      "d": "Poucas linhas novas entre um teste e outro = erro fácil de achar."
+    },
+    {
+      "t": "Travou? Volte ao passo 1.",
+      "d": "Quase todo bloqueio é algo que não ficou entendido no começo."
+    },
+    {
+      "t": "Explique em voz alta.",
+      "d": "Se não consegue explicar o que o código faz, ainda não entendeu."
+    }
+  ]
+}

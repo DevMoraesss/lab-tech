@@ -1,0 +1,805 @@
+{
+  "id": "logica-06",
+  "trackCode": "LOG",
+  "trackName": "Lógica de programação",
+  "order": 6,
+  "title": "Repetição: como repetir sem copiar código?",
+  "subtitle": "Siga um laço volta por volta enquanto ele soma de 1 até 3.",
+  "legend": {
+    "request": "valor (dado)",
+    "response": "resultado"
+  },
+  "scene": {
+    "width": 680,
+    "height": 430,
+    "nodes": [
+      {
+        "id": "inicio",
+        "name": "Início: soma ← 0, i ← 1",
+        "x": 115,
+        "y": 330,
+        "height": 18,
+        "colors": {
+          "top": "#DCD3F3",
+          "left": "#B9ABE3",
+          "right": "#9A89D0"
+        }
+      },
+      {
+        "id": "condicao",
+        "name": "Condição: i <= 3?",
+        "x": 250,
+        "y": 230,
+        "height": 30,
+        "colors": {
+          "top": "#F8D2BC",
+          "left": "#EFAE88",
+          "right": "#DA8E62"
+        }
+      },
+      {
+        "id": "corpo",
+        "name": "Corpo: soma ← soma + i",
+        "x": 450,
+        "y": 120,
+        "height": 30,
+        "colors": {
+          "top": "#F8E3A6",
+          "left": "#EBC764",
+          "right": "#D2A93C"
+        }
+      },
+      {
+        "id": "incremento",
+        "name": "Avança: i ← i + 1",
+        "x": 460,
+        "y": 330,
+        "height": 26,
+        "colors": {
+          "top": "#CFE0F3",
+          "left": "#9DBFE4",
+          "right": "#7AA3D2"
+        }
+      },
+      {
+        "id": "saida",
+        "name": "Saída: escreva soma",
+        "x": 110,
+        "y": 100,
+        "height": 22,
+        "colors": {
+          "top": "#D6EBC9",
+          "left": "#9FCB98",
+          "right": "#6FA872"
+        }
+      }
+    ],
+    "links": [
+      [
+        "inicio",
+        "condicao"
+      ],
+      [
+        "condicao",
+        "corpo"
+      ],
+      [
+        "corpo",
+        "incremento"
+      ],
+      [
+        "incremento",
+        "condicao"
+      ],
+      [
+        "condicao",
+        "saida"
+      ]
+    ]
+  },
+  "code": {
+    "pseudo": [
+      "soma ← 0",
+      "para i de 1 ate 3 faca",
+      "  soma ← soma + i",
+      "fimpara",
+      "escreva soma          // 6"
+    ],
+    "cs": [
+      "int soma = 0;",
+      "for (int i = 1; i <= 3; i++)",
+      "{",
+      "    soma = soma + i;",
+      "}",
+      "Console.WriteLine(soma);   // 6"
+    ],
+    "py": [
+      "soma = 0",
+      "for i in range(1, 4):      # 1, 2, 3 (o 4 fica de fora)",
+      "    soma = soma + i",
+      "print(soma)                # 6"
+    ],
+    "cpp": [
+      "#include <iostream>",
+      "using namespace std;",
+      "",
+      "int main() {",
+      "    int soma = 0;",
+      "    for (int i = 1; i <= 3; i++) {",
+      "        soma = soma + i;",
+      "    }",
+      "    cout << soma << endl;   // 6",
+      "    return 0;",
+      "}"
+    ],
+    "ts": [
+      "let soma = 0;",
+      "for (let i = 1; i <= 3; i++) {",
+      "  soma = soma + i;",
+      "}",
+      "console.log(soma);   // 6"
+    ],
+    "java": [
+      "public class Main {",
+      "    public static void main(String[] args) {",
+      "        int soma = 0;",
+      "        for (int i = 1; i <= 3; i++) {",
+      "            soma = soma + i;",
+      "        }",
+      "        System.out.println(soma);   // 6",
+      "    }",
+      "}"
+    ]
+  },
+  "steps": [
+    {
+      "short": "Repetir",
+      "title": "Repetir sem copiar e colar",
+      "tag": "COMEÇO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "inicio",
+        "condicao",
+        "corpo",
+        "incremento",
+        "saida"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "i",
+          "value": "—"
+        },
+        {
+          "label": "soma",
+          "value": "—"
+        },
+        {
+          "label": "condição",
+          "value": "—"
+        },
+        {
+          "label": "voltas",
+          "value": "—"
+        }
+      ],
+      "text": "Imagine somar os números de 1 até 3. Daria para escrever três linhas iguais, mas e se fossem 1.000? Um laço (loop) repete um bloco de código enquanto uma condição for verdadeira. Vamos seguir o laço volta por volta.",
+      "analogy": "Dar voltas numa pista: a cada volta você confere se já completou o número combinado.",
+      "keyIdea": "Laço = condição + corpo que se repete + algo que muda a cada volta.",
+      "terms": [
+        {
+          "en": "loop",
+          "pt": "laço (repetição)"
+        },
+        {
+          "en": "iteration",
+          "pt": "volta (iteração)"
+        }
+      ],
+      "quiz": {
+        "question": "Por que não copiar a mesma linha várias vezes?",
+        "answer": "Porque fica enorme, difícil de mudar e não funciona quando você não sabe de antemão quantas vezes repetir."
+      },
+      "debug": {
+        "symptom": "Você copiou e colou a mesma linha 10 vezes e precisa mudar todas.",
+        "howToInvestigate": "Sinal de que é hora de um laço: a parte que se repete vira o corpo, e o que muda vira a variável de controle."
+      },
+      "highlight": {
+        "pseudo": [],
+        "cs": [],
+        "py": [],
+        "cpp": [],
+        "ts": [],
+        "java": []
+      }
+    },
+    {
+      "short": "Preparar",
+      "title": "Preparar: soma ← 0 e i ← 1",
+      "tag": "INÍCIO",
+      "kind": "req",
+      "path": [
+        "inicio",
+        "condicao"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "soma = 0  ·  i = 1",
+        "x": 200,
+        "y": 28,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "i",
+          "value": "1"
+        },
+        {
+          "label": "soma",
+          "value": "0"
+        },
+        {
+          "label": "condição",
+          "value": "—"
+        },
+        {
+          "label": "voltas",
+          "value": "0"
+        }
+      ],
+      "text": "Antes da primeira volta, preparamos duas variáveis: soma começa em 0 (valor inicial, lição 2) e i começa em 1. O i é o contador: ele diz em que volta estamos.",
+      "analogy": "Zerar o cronômetro e ir para a linha de largada.",
+      "keyIdea": "Todo laço precisa de um ponto de partida bem definido.",
+      "terms": [
+        {
+          "en": "counter",
+          "pt": "contador"
+        },
+        {
+          "en": "initialize",
+          "pt": "inicializar"
+        }
+      ],
+      "quiz": {
+        "question": "O que aconteceria se soma começasse em 10?",
+        "answer": "O resultado final seria 16 em vez de 6: o 10 inicial seria somado junto."
+      },
+      "debug": {
+        "symptom": "O total sai sempre um pouco maior (ou menor) que o certo.",
+        "howToInvestigate": "Confira o valor inicial das variáveis antes do laço. É um erro muito comum."
+      },
+      "highlight": {
+        "pseudo": [
+          1,
+          2
+        ],
+        "cs": [
+          1,
+          2
+        ],
+        "py": [
+          1,
+          2
+        ],
+        "cpp": [
+          5,
+          6
+        ],
+        "ts": [
+          1,
+          2
+        ],
+        "java": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "short": "Volta 1",
+      "title": "Volta 1: testar e executar o corpo",
+      "tag": "CONDIÇÃO",
+      "kind": "req",
+      "path": [
+        "condicao",
+        "corpo"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "1 <= 3 ✓ → soma = 0 + 1 = 1",
+        "x": 200,
+        "y": 28,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "i",
+          "value": "1"
+        },
+        {
+          "label": "soma",
+          "value": "1"
+        },
+        {
+          "label": "condição",
+          "value": "1 <= 3 ✓"
+        },
+        {
+          "label": "voltas",
+          "value": "1"
+        }
+      ],
+      "text": "Antes de cada volta, a condição é testada: 1 <= 3? Verdadeiro. Então o corpo roda: soma ← soma + i, ou seja, 0 + 1 = 1.",
+      "analogy": "Antes de cada volta, o juiz confere se a corrida ainda não acabou.",
+      "keyIdea": "A condição é testada ANTES de cada volta.",
+      "terms": [
+        {
+          "en": "condition",
+          "pt": "condição"
+        },
+        {
+          "en": "body",
+          "pt": "corpo do laço"
+        }
+      ],
+      "quiz": {
+        "question": "Se a condição já começasse falsa (por exemplo, com i = 5), quantas vezes o corpo rodaria?",
+        "answer": "Nenhuma. O teste vem antes, então o corpo nem começa."
+      },
+      "debug": {
+        "symptom": "O laço não roda nenhuma vez.",
+        "howToInvestigate": "Teste a condição com os valores iniciais. Se ela já começa falsa, o problema está no valor inicial ou na comparação."
+      },
+      "highlight": {
+        "pseudo": [
+          2,
+          3
+        ],
+        "cs": [
+          2,
+          4
+        ],
+        "py": [
+          2,
+          3
+        ],
+        "cpp": [
+          6,
+          7
+        ],
+        "ts": [
+          2,
+          3
+        ],
+        "java": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "short": "i + 1",
+      "title": "Avançar o contador: i ← i + 1",
+      "tag": "INCREMENTO",
+      "kind": "req",
+      "path": [
+        "corpo",
+        "incremento",
+        "condicao"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "i = 1 + 1 = 2 → volta ao teste",
+        "x": 200,
+        "y": 28,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "i",
+          "value": "2"
+        },
+        {
+          "label": "soma",
+          "value": "1"
+        },
+        {
+          "label": "condição",
+          "value": "—"
+        },
+        {
+          "label": "voltas",
+          "value": "1"
+        }
+      ],
+      "text": "No fim da volta, o contador avança: i passa de 1 para 2. Em C#, isso é o i++ dentro do for. Depois o fluxo volta para a condição; é por isso que o desenho é um círculo.",
+      "analogy": "Cruzar a linha e marcar mais uma volta no placar.",
+      "keyIdea": "Algo precisa mudar a cada volta, senão a condição nunca fica falsa.",
+      "terms": [
+        {
+          "en": "increment (i++)",
+          "pt": "incrementar (somar 1)"
+        },
+        {
+          "en": "for",
+          "pt": "para"
+        }
+      ],
+      "quiz": {
+        "question": "Em C#, o que i++ faz?",
+        "answer": "Soma 1 em i. É um atalho para i = i + 1."
+      },
+      "debug": {
+        "symptom": "O laço pula números (1, 3, 5...).",
+        "howToInvestigate": "O contador está aumentando duas vezes: no for e também dentro do corpo. Procure todos os lugares que mudam i."
+      },
+      "highlight": {
+        "pseudo": [
+          4
+        ],
+        "cs": [
+          2
+        ],
+        "py": [
+          2
+        ],
+        "cpp": [
+          6,
+          8
+        ],
+        "ts": [
+          2,
+          4
+        ],
+        "java": [
+          4,
+          6
+        ]
+      }
+    },
+    {
+      "short": "Voltas 2 e 3",
+      "title": "Voltas 2 e 3: o mesmo ciclo",
+      "tag": "REPETIÇÃO",
+      "kind": "req",
+      "path": [
+        "condicao",
+        "corpo",
+        "incremento",
+        "condicao"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "soma: 1 + 2 = 3 → 3 + 3 = 6",
+        "x": 200,
+        "y": 28,
+        "bg": "#FBE3D2"
+      },
+      "metrics": [
+        {
+          "label": "i",
+          "value": "4"
+        },
+        {
+          "label": "soma",
+          "value": "6"
+        },
+        {
+          "label": "condição",
+          "value": "3 <= 3 ✓"
+        },
+        {
+          "label": "voltas",
+          "value": "3"
+        }
+      ],
+      "text": "O ciclo se repete igual. 2 <= 3? Sim: soma = 1 + 2 = 3, i = 3. 3 <= 3? Sim: soma = 3 + 3 = 6, i = 4. O código é o mesmo; só os valores das variáveis mudam.",
+      "analogy": "Cada volta na pista é igual; só o placar muda.",
+      "keyIdea": "O corpo é sempre o mesmo código; o que muda são os valores.",
+      "terms": [
+        {
+          "en": "accumulator",
+          "pt": "acumulador (soma que vai crescendo)"
+        },
+        {
+          "en": "trace",
+          "pt": "rastrear valores"
+        }
+      ],
+      "quiz": {
+        "question": "Depois de cada volta, quanto valem i e soma?",
+        "answer": "Volta 1: i = 2, soma = 1. Volta 2: i = 3, soma = 3. Volta 3: i = 4, soma = 6."
+      },
+      "debug": {
+        "symptom": "O resultado final está errado, mas cada linha parece certa.",
+        "howToInvestigate": "Faça a tabela de valores volta por volta (teste de mesa), no papel ou com breakpoint, e veja em que volta o valor desvia."
+      },
+      "highlight": {
+        "pseudo": [
+          2,
+          3,
+          4
+        ],
+        "cs": [
+          2,
+          4
+        ],
+        "py": [
+          2,
+          3
+        ],
+        "cpp": [
+          6,
+          7,
+          8
+        ],
+        "ts": [
+          2,
+          3,
+          4
+        ],
+        "java": [
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "short": "Sair",
+      "title": "Parar: a condição ficou falsa",
+      "tag": "SAÍDA",
+      "kind": "res",
+      "path": [
+        "condicao",
+        "saida"
+      ],
+      "focus": [],
+      "bubble": {
+        "text": "4 <= 3 ✗ → sai · escreva 6",
+        "x": 200,
+        "y": 28,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "i",
+          "value": "4"
+        },
+        {
+          "label": "soma",
+          "value": "6"
+        },
+        {
+          "label": "condição",
+          "value": "4 <= 3 ✗"
+        },
+        {
+          "label": "voltas",
+          "value": "—"
+        }
+      ],
+      "text": "Agora i vale 4. 4 <= 3? Falso. O laço termina e o programa segue para a linha de baixo, que mostra 6. Repare: depois do laço, i vale 4, e não 3.",
+      "analogy": "Completou as voltas, sai da pista.",
+      "keyIdea": "O laço termina quando a condição fica falsa, e o programa continua depois dele.",
+      "terms": [
+        {
+          "en": "exit",
+          "pt": "sair"
+        },
+        {
+          "en": "after the loop",
+          "pt": "depois do laço"
+        }
+      ],
+      "quiz": {
+        "question": "Quantas vezes a condição foi testada no total?",
+        "answer": "Quatro: três vezes verdadeira (uma por volta) e uma vez falsa (para sair)."
+      },
+      "debug": {
+        "symptom": "O laço roda uma vez a mais ou a menos.",
+        "howToInvestigate": "Erro clássico de “um a mais” (off-by-one): confira se a condição usa < ou <= e com que valor i começa."
+      },
+      "highlight": {
+        "pseudo": [
+          5
+        ],
+        "cs": [
+          6
+        ],
+        "py": [
+          4
+        ],
+        "cpp": [
+          9
+        ],
+        "ts": [
+          5
+        ],
+        "java": [
+          7
+        ]
+      }
+    },
+    {
+      "short": "Infinito",
+      "title": "Cuidado: o laço infinito",
+      "tag": "ERRO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "condicao",
+        "corpo"
+      ],
+      "bubble": {
+        "text": "sem i++ → 1 <= 3 para sempre",
+        "x": 200,
+        "y": 28,
+        "bg": "#E3F1DA"
+      },
+      "metrics": [
+        {
+          "label": "i",
+          "value": "1"
+        },
+        {
+          "label": "soma",
+          "value": "∞"
+        },
+        {
+          "label": "condição",
+          "value": "1 <= 3 ✓ sempre"
+        },
+        {
+          "label": "voltas",
+          "value": "∞"
+        }
+      ],
+      "text": "Se você esquecer de avançar o contador, i fica em 1 para sempre, a condição nunca fica falsa e o programa trava repetindo o corpo sem parar. É o laço infinito que apareceu na lição de Fundamentos.",
+      "analogy": "Uma corrida em que ninguém conta as voltas: ela nunca acaba.",
+      "keyIdea": "Pergunte sempre: o que neste laço faz a condição ficar falsa um dia?",
+      "terms": [
+        {
+          "en": "infinite loop",
+          "pt": "laço infinito"
+        },
+        {
+          "en": "hang",
+          "pt": "travar"
+        }
+      ],
+      "quiz": {
+        "question": "Por que o laço sem i++ nunca termina?",
+        "answer": "Porque i nunca muda, então 1 <= 3 é sempre verdadeiro."
+      },
+      "debug": {
+        "symptom": "O programa trava e a CPU vai a 100%.",
+        "howToInvestigate": "Provável laço infinito. Pare o programa (Ctrl+C no terminal), coloque um breakpoint dentro do laço e veja qual variável não está mudando."
+      },
+      "highlight": {
+        "pseudo": [
+          2,
+          3
+        ],
+        "cs": [
+          2
+        ],
+        "py": [
+          2,
+          3
+        ],
+        "cpp": [
+          6,
+          7
+        ],
+        "ts": [
+          2,
+          3
+        ],
+        "java": [
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "short": "Resumo",
+      "title": "Para ou enquanto?",
+      "tag": "RESUMO",
+      "kind": null,
+      "path": [],
+      "focus": [
+        "inicio",
+        "condicao",
+        "corpo",
+        "incremento",
+        "saida"
+      ],
+      "bubble": null,
+      "metrics": [
+        {
+          "label": "i",
+          "value": "—"
+        },
+        {
+          "label": "soma",
+          "value": "—"
+        },
+        {
+          "label": "condição",
+          "value": "—"
+        },
+        {
+          "label": "voltas",
+          "value": "—"
+        }
+      ],
+      "text": "Use para (for) quando você sabe quantas voltas vai dar: de 1 até 3, cada item de uma lista. Use enquanto (while) quando depende de algo que acontece no caminho: repetir até a senha estar certa. Nos dois: início, condição, corpo e algo que muda.",
+      "analogy": "Para: “dar 10 voltas”. Enquanto: “correr até cansar”.",
+      "keyIdea": "Todo laço tem quatro partes: início, condição, corpo e mudança.",
+      "terms": [
+        {
+          "en": "while",
+          "pt": "enquanto"
+        },
+        {
+          "en": "for",
+          "pt": "para"
+        }
+      ],
+      "quiz": {
+        "question": "Para pedir um número até o usuário digitar um positivo, você usaria para ou enquanto?",
+        "answer": "Enquanto: você não sabe quantas tentativas ele vai precisar."
+      },
+      "debug": {
+        "symptom": "Você não sabe se usa for ou while.",
+        "howToInvestigate": "Pergunte: eu sei quantas voltas vou dar antes de começar? Sim → for. Não → while."
+      },
+      "highlight": {
+        "pseudo": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "cs": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "py": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "cpp": [
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "ts": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "java": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      }
+    }
+  ]
+}

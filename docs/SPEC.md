@@ -1,0 +1,121 @@
+# Lab Tech: especificação do sistema
+
+> Nome provisório: **Lab Tech**. Plataforma aberta e gratuita para aprender tecnologia do zero, com cenas 3D isométricas que mostram **como os dados vão e voltam** dentro de um código, um sistema ou uma rede.
+
+## 1. Produto
+
+**Para quem:** pessoas que não sabem nada de programação e querem chegar a um emprego em TI (frontend, backend, DevOps, AppSec, dados).
+
+**Princípios:**
+1. O usuário não sabe nada. Tudo é explicado na primeira vez.
+2. **Ver antes de ler**: cada conceito tem uma cena animada passo a passo.
+3. **Pense como dev**: o mesmo método de 6 passos (Entender → Quebrar → Planejar → Fazer → Verificar → Melhorar) aparece em toda a plataforma, com quadros "Se quebrar aqui" que ensinam a debugar.
+4. **Várias linguagens**: todo código aparece em pseudocódigo, C#, Python, C++, TypeScript e Java.
+5. **Lembrar, não só ver**: teste "sem olhar" a cada passo e revisões espaçadas (aba Provas).
+6. Prática no VS Code do próprio aluno por enquanto. Prática dentro da plataforma (Laboratório) fica para o futuro.
+
+**Navegação principal:** Aprender · Prática · Laboratório · Resumos · Provas.
+Nesta fase, só **Aprender** e **Provas** funcionam. As outras abas aparecem com o selo "em breve".
+
+## 2. Telas (já desenhadas no canvas de design)
+
+| Rota | Tela | Fonte do conteúdo |
+|---|---|---|
+| `/` | Início: hero, faixa "Pense como dev", trilhas em 5 etapas + "Sempre junto", "Como cada lição funciona" | `content/tracks.json` |
+| `/metodo` | Pense como dev: abas Criar / Alterar / Debugar, 6 passos com pergunta e exemplo resolvido, "Siga o dado", regras de ouro | `content/metodo.json` |
+| `/ambiente` | Preparar o ambiente: escolha de sistema (Windows/macOS/Linux) × ferramenta (Base, Python, C#/.NET, Node/TS, Java, C/C++), passos com comandos, primeiro programa, "do código até a CPU", erros comuns | `content/ambiente.json` |
+| `/trilhas/:trackCode` | Lista de lições de uma trilha (simples, a desenhar no mesmo estilo dos cards) | `tracks.json` + `lessons/index.json` |
+| `/licao/:id` | Lição (motor único, ver `docs/CONTEUDO.md`) | `content/lessons/<id>.json` |
+| `/provas` | Revisões do dia (perguntas dos quizzes das lições estudadas, em D+1, D+3, D+7 e D+30) | progresso do usuário |
+| `/entrar`, `/criar-conta`, `/conta` | Fase 4 (ver `docs/AUTH-SEGURANCA.md`) | API |
+
+## 3. Arquitetura
+
+```
+/                       monorepo
+├─ apps/web             Angular (standalone components, signals, SSR/prerender)  → deploy Vercel
+├─ apps/api             Node + TypeScript (framework e banco a decidir)          → Fase 4
+├─ content/             JSON do conteúdo + schema (fonte da verdade do conteúdo)
+├─ docs/                esta especificação
+└─ CLAUDE.md            regras para o Claude Code
+```
+
+- **Fases 1 a 3 não têm backend.** O site é estático/prerenderizado e o progresso fica no `localStorage`. Assim dá para lançar rápido e o conteúdo vem primeiro.
+- **Fase 4** adiciona a API em **Node + TypeScript** (decisão de 08/12/2026), com banco e login. Onde hospedar a API (a Railway, que já é usada nos outros projetos, ou outra) se decide junto com o banco.
+- **Mesmo domínio para o front e a API:** o front chama `/api/*` e a Vercel faz *rewrite* para a API. Assim os cookies de sessão são da mesma origem (mais seguro e sem CORS). Detalhes em `AUTH-SEGURANCA.md`.
+- **Banco:** a decidir antes da Fase 4, com migrations versionadas no repositório.
+
+### Frontend: componentes principais
+
+| Componente | Papel |
+|---|---|
+| `AppShellComponent` | Cabeçalho (logo, abas, busca, tema), layout responsivo |
+| `TrackStagesComponent` | Etapas e cards de trilha (Início) |
+| `LessonPlayerComponent` | Motor da lição: recebe um `Lesson` e controla o passo atual |
+| `IsoSceneComponent` | Cena em **SVG** com `viewBox="0 0 680 430"` (escala sozinha no celular): plano em losango com grade, `IsoBlock` por nó, linhas, pacote, balão |
+| `IsoBlockComponent` | Cubo isométrico: 3 polígonos (topo, esquerda, direita) + rótulo |
+| `PacketAnimator` (serviço/signal) | `requestAnimationFrame`, posição por distância no `path`, pausa/repete, respeita `prefers-reduced-motion` |
+| `CodePanelComponent` | Abas das 6 linguagens, linhas numeradas, destaque, rodapé "Como rodar" (a linguagem escolhida fica salva para todas as lições) |
+| `StepperComponent`, `StepExplainComponent`, `QuizCardComponent`, `DebugCardComponent`, `MetricsRowComponent` | Partes da lição |
+| `MethodPageComponent`, `EnvironmentPageComponent` | Telas especiais |
+| `ProgressStore` | Signals + `localStorage` (Fase 3) e sincronização com a API (Fase 4) |
+
+**Atalhos de teclado na lição:** ← → mudam o passo, `R` repete, `Espaço` pausa. Mas só quando o foco não está num campo de texto.
+
+## 4. Design system (tirado das telas)
+
+**Cores**
+| Token | Valor | Uso |
+|---|---|---|
+| `--ground` | `#F3EEE4` | fundo da página |
+| `--surface` | `#FBF8F2` | cards, painéis |
+| `--scene` | `#F7F2E8` / plano `#EFE8DA`, grade `#DDD3C1` | cena |
+| `--ink` | `#1E1C19` | texto, bordas (2px), sombra dura |
+| `--muted` | `#4A463F` / `#5E5A53` | texto secundário |
+| `--req` | `#E8935A` | pacote de pedido/dado |
+| `--res` | `#6DBB7F` | pacote de resposta/resultado |
+| `--ok` | `#9FCB98` / `#D6EBC9` | botão principal, ativo |
+| `--warn-bg` | `#FBE9E7` | quadro "Se quebrar aqui" |
+| `--code-bg` | `#1E1C19`, linha ativa `#3A4F3C` com barra `#9FCB98` | painel de código |
+| tons de trilha | `#F6D98B` amarelo, `#DCD3F3` lilás, `#B9D3EE` azul, `#F4C3A6` pêssego, `#F2B8B5` rosa, `#C8E6E0` verde-água, `#E5DDCB` areia | selos, etapas |
+
+**Tipografia:** *Space Grotesk* (títulos), *Inter* (texto), *JetBrains Mono* (rótulos, selos, código, botões).
+**Forma:** bordas de 2px na cor `--ink`, raio de 10/12/16px, sombra dura `3px 3px 0 var(--ink)` no elemento ativo, alvos de toque com pelo menos 44px.
+**Acessibilidade:** contraste mínimo 4.5:1, `aria-label` nos botões só com ícone, abas com `role="tab"`, tudo usável por teclado, `prefers-reduced-motion`.
+**Tema escuro:** o botão já existe no cabeçalho. Defina os tokens escuros na Fase 6.
+
+## 5. Fases (uma fase por sessão do Claude Code; cada fase termina com tudo verde)
+
+### Fase 0: fundação
+- Monorepo, Angular em `apps/web`, scripts `dev`, `build`, `test`, `lint`, `content:check`.
+- CI no GitHub Actions: lint + testes + build + `content:check`.
+- **Pronto quando:** `npm run build` e `npm test` passam no CI; o README explica como rodar.
+
+### Fase 1: base visual e Início
+- Tokens do design system, `AppShell`, rota `/` lendo `tracks.json`, `/metodo`, `/ambiente`.
+- **Pronto quando:** as três telas ficam iguais ao canvas no desktop e funcionam em 375px de largura.
+
+### Fase 2: motor de lição
+- `LessonPlayer` + `IsoScene` + `CodePanel` lendo `content/lessons/*.json`, rota `/licao/:id`, `/trilhas/:code`.
+- `content:check` valida: schema, `path`/`focus`/`links` apontando para nós existentes, `highlight` dentro do número de linhas, mesmo nº de passos em todos os campos.
+- Testes: animação (posição do pacote em t = 0, 0,5 e 1), troca de passo, troca de linguagem, reduced motion.
+- **Pronto quando:** as 10 lições abrem, animam e navegam por teclado, e a linguagem escolhida persiste.
+
+### Fase 3: progresso e Provas (sem login)
+- `ProgressStore` no `localStorage`: último passo por lição, lições concluídas, linguagem e sistema preferidos.
+- Provas: cada quiz respondido entra numa fila de revisão (D+1, D+3, D+7, D+30). O aluno marca "lembrei" ou "não lembrei" (não lembrei = volta para D+1).
+- **Pronto quando:** recarregar a página mantém o progresso; a tela `/provas` mostra as revisões do dia.
+
+### Fase 4: backend + login (ver `AUTH-SEGURANCA.md`)
+- API em Node + TypeScript (banco, ORM e biblioteca de login a decidir), com login por e-mail e senha, Google e GitHub.
+- Sincronização do progresso: ao entrar, o progresso do `localStorage` é **mesclado** com o da conta (fica o mais avançado de cada lição).
+- **Pronto quando:** os fluxos de cadastro, confirmação de e-mail, login, logout, esqueci a senha, Google e GitHub têm testes de integração passando, e o checklist de segurança está todo marcado.
+
+### Fase 5: segurança extra e LGPD
+- Passkeys, 2FA por app autenticador, exportar dados (JSON), excluir conta, página de privacidade.
+
+### Fase 6: qualidade
+- SEO (prerender de todas as lições, `title`/`description` por lição, sitemap), tema escuro, auditoria de acessibilidade, botão "reportar erro neste passo" (abre uma issue no GitHub com o id da lição e do passo).
+
+### Futuro: Laboratório
+- Exercícios rodando dentro da plataforma: JS/TS no navegador; outras linguagens exigem um executor isolado (sandbox). Planejar à parte, porque rodar código de terceiros é a parte mais sensível do sistema.
