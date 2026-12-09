@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import ambienteJson from '@content/ambiente.json';
 import type { EnvironmentContent, OsKey, ToolKey } from '@content/schema/environment';
+import { ProgressStore } from '../../shared/progress/progress-store';
 
 // O JSON tem pares [chave, rótulo]; o TypeScript lê como string[][], por isso a conversão.
 const content = ambienteJson as EnvironmentContent;
@@ -18,8 +19,10 @@ export class EnvironmentPage {
   protected readonly osList = content.os;
   protected readonly toolList = content.tools;
 
-  // A escolha começa em Windows + Base, como no canvas. Salvar a preferência é da Fase 3.
-  protected readonly os = signal<OsKey>('win');
+  private readonly progress = inject(ProgressStore);
+
+  // Começa em Windows + Base, como no canvas. O sistema escolhido fica salvo no navegador e volta na próxima visita.
+  protected readonly os = computed<OsKey>(() => this.progress.os() ?? 'win');
   protected readonly tool = signal<ToolKey>('base');
 
   protected readonly title = computed(() => `${this.labelOf(this.toolList, this.tool())} no ${this.labelOf(this.osList, this.os())}`);
@@ -32,6 +35,10 @@ export class EnvironmentPage {
   );
   protected readonly pipelineInfo = computed(() => content.pipeline[this.tool()]);
   protected readonly trouble = computed(() => content.troubleshooting[this.tool()]);
+
+  protected chooseOs(os: OsKey): void {
+    this.progress.setOs(os);
+  }
 
   private labelOf<K extends string>(list: [K, string][], key: K): string {
     return list.find(([k]) => k === key)?.[1] ?? key;
