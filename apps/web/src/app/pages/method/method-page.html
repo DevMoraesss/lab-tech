@@ -1,0 +1,75 @@
+<div class="page">
+  <span class="pill" style="background: var(--pink)">O mesmo roteiro em toda a plataforma</span>
+  <h1 class="page-title">Pense como dev</h1>
+  <p class="lead">
+    Quem programa há anos não sabe tudo de cabeça. A diferença é que segue sempre o mesmo roteiro, seja para criar algo
+    novo, mudar algo que já existe ou caçar um erro. São 6 passos. Toda lição, prática e prova daqui usa esses mesmos 6.
+  </p>
+
+  <div class="modes" role="tablist" aria-label="Tipo de tarefa">
+    @for (m of modes; track m.key; let i = $index) {
+      <button
+        #tab
+        class="choice mode"
+        type="button"
+        role="tab"
+        [id]="'aba-' + m.key"
+        aria-controls="painel-metodo"
+        [attr.aria-selected]="i === selected()"
+        [tabIndex]="i === selected() ? 0 : -1"
+        (click)="selected.set(i)"
+        (keydown)="onTabKeydown($event)"
+      >
+        <strong>{{ m.label }}</strong>
+        <span>{{ m.hint }}</span>
+      </button>
+    }
+  </div>
+
+  <section class="example" id="painel-metodo" role="tabpanel" [attr.aria-labelledby]="'aba-' + mode().key">
+    <header class="example__head">
+      <h2>Exemplo resolvido: {{ mode().example }}</h2>
+      <span class="mono-hint">leia de cima para baixo, da esquerda para a direita</span>
+    </header>
+    <ol class="steps">
+      @for (step of steps(); track step.name; let i = $index) {
+        <li class="step">
+          <div class="step__title">
+            <span class="step-number" [style.background]="step.color">{{ i + 1 }}</span>
+            <h3>{{ step.name }}</h3>
+          </div>
+          <p class="step__what">{{ step.what }}</p>
+          <p class="step__question" [style.background]="step.color">Pergunte: {{ step.question }}</p>
+          <p class="step__example"><span class="mono-label">No exemplo</span> · {{ step.example }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <div class="extras">
+    <section class="follow" aria-labelledby="siga-titulo">
+      <h2 id="siga-titulo">Siga o dado</h2>
+      <p>
+        A pergunta que toda animação desta plataforma treina. Em qualquer código, sistema ou rede, faça estas quatro
+        perguntas e você saberá onde olhar:
+      </p>
+      <ul class="follow__grid">
+        @for (item of followTheData; track item.q) {
+          <li>
+            <strong>{{ item.q }}</strong>
+            <span>{{ item.d }}</span>
+          </li>
+        }
+      </ul>
+    </section>
+
+    <section class="rules card" aria-labelledby="regras-titulo">
+      <h2 id="regras-titulo">Regras de ouro</h2>
+      <ul>
+        @for (rule of goldenRules; track rule.t) {
+          <li><strong>{{ rule.t }}</strong> {{ rule.d }}</li>
+        }
+      </ul>
+    </section>
+  </div>
+</div>
