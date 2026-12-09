@@ -1,1 +1,258 @@
-/* You can add global styles to this file, and also import other style files */
+// Tokens do design system (docs/SPEC.md §4) e estilos compartilhados pelas telas.
+
+:root {
+  --ground: #f3eee4;
+  --surface: #fbf8f2;
+  --scene: #f7f2e8;
+  --scene-plane: #efe8da;
+  --scene-grid: #ddd3c1;
+  --ink: #1e1c19;
+  --muted: #4a463f;
+  --muted-2: #5e5a53;
+  --req: #e8935a;
+  --res: #6dbb7f;
+  --ok: #9fcb98;
+  --ok-soft: #d6ebc9;
+  --ok-ink: #3b6e44; // texto verde: o --ok como texto não passa do contraste 4.5:1
+  --warn-bg: #fbe9e7;
+  --code-bg: #1e1c19;
+  --code-active: #3a4f3c;
+
+  --yellow: #f6d98b;
+  --lilac: #dcd3f3;
+  --blue: #b9d3ee;
+  --peach: #f4c3a6;
+  --pink: #f2b8b5;
+  --teal: #c8e6e0;
+  --sand: #e5ddcb;
+
+  --font-title: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-text: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --border: 2px solid var(--ink);
+  --radius-sm: 10px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow: 3px 3px 0 var(--ink);
+  --touch: 44px;
+  --page-max: 1300px;
+  --page-pad: clamp(16px, 4vw, 40px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+p,
+ol,
+ul,
+figure {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+code {
+  font-family: var(--font-mono);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Página e títulos
+
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 40px var(--page-pad) 80px;
+}
+
+.page-title {
+  margin: 16px 0 14px;
+  font-size: clamp(36px, 6vw, 56px);
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: clamp(16px, 1.6vw, 19px);
+  line-height: 1.6;
+}
+
+.pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border: var(--border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mono-hint {
+  color: var(--muted-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.card {
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+// Botões
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--touch);
+  padding: 0 16px;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ground);
+  }
+}
+
+.btn--primary {
+  background: var(--ok);
+  box-shadow: var(--shadow);
+
+  &:hover {
+    background: var(--ok);
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+}
+
+// Escolha entre opções (abas do método, sistema e ferramenta do ambiente)
+
+.choice {
+  min-height: var(--touch);
+  padding: 8px 16px;
+  border: var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+
+  &[aria-pressed='true'],
+  &[aria-selected='true'] {
+    background: var(--choice-active, var(--yellow));
+    box-shadow: var(--shadow);
+  }
+}
+
+// Bloco de código e de terminal
+
+.code-block {
+  margin: 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  background: var(--code-bg);
+  color: var(--ground);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.65;
+
+  .prompt {
+    color: var(--ok);
+    user-select: none;
+  }
+
+  .output {
+    color: var(--yellow);
+  }
+}
+
+// Números redondos dos passos
+
+.step-number {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: var(--border);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
