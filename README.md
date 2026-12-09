@@ -15,7 +15,7 @@ docs/       especificação
 tools/      scripts do repositório (ex.: content-check)
 ```
 
-A API (Node + TypeScript) entra em `apps/api` na Fase 4.
+A API (NestJS + Prisma, com login pela Better Auth) entra em `apps/api` na Fase 4.
 
 ## Como rodar
 

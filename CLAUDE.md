@@ -5,7 +5,7 @@ Leia antes de qualquer tarefa: `docs/SPEC.md` (produto, arquitetura, fases), `do
 
 ## Stack
 - `apps/web`: Angular (versão estável mais recente), standalone components, signals, SSR/prerender, deploy na Vercel.
-- `apps/api` (Fase 4+): **Node + TypeScript** (decidido em 08/12/2026). Framework, banco, ORM e biblioteca de login ainda serão decididos antes da Fase 4. O `docs/AUTH-SEGURANCA.md` ainda descreve .NET e será reescrito antes dela.
+- `apps/api` (Fase 4+): **NestJS + Prisma**, login pela **Better Auth**, Postgres na **Railway** (decidido em 09/12/2026). As regras de login e segurança estão em `docs/AUTH-SEGURANCA.md`.
 - `content/`: JSON do conteúdo (fonte da verdade). Schema em `content/schema/lesson.ts`.
 
 ## Regras
@@ -18,6 +18,7 @@ Leia antes de qualquer tarefa: `docs/SPEC.md` (produto, arquitetura, fases), `do
 - Segurança: nada de token no `localStorage`; segredos só em variáveis de ambiente; nunca commitar `.env`; nunca concatenar SQL.
 - Antes de instalar uma dependência nova, diga por que ela é necessária.
 - Antes de qualquer ação destrutiva (apagar arquivos, reescrever histórico, rodar migração em produção), pergunte.
+- **Migrations do Prisma, quem roda é o Juan** (`npx prisma migrate dev`). Antes, mostre o SQL esperado; depois, confira se não veio mudança que não é da task.
 - Commits pequenos, no padrão Conventional Commits (`feat:`, `fix:`, `docs:`...).
 
 ## Comandos (rodar na raiz; Node 22, ver `.nvmrc`)
@@ -25,7 +26,7 @@ Leia antes de qualquer tarefa: `docs/SPEC.md` (produto, arquitetura, fases), `do
 - `npm run dev`: site local em `http://localhost:4300`
 - `npm test` / `npm run lint` / `npm run build`: testes (Vitest), lint (ESLint) e build estático (`apps/web/dist/web/browser`)
 - `npm run content:check`: valida o conteúdo (JSON, índice, trilhas e cada lição: campos e tipos, nós da cena, caminhos do pacote, balões e linhas destacadas)
-- API local (Fase 4+): comando definido quando a API existir
+- API local (Fase 4+): comando definido no passo 2 da Fase 4
 
 ## Máquina local
 - O site sobe na porta **4300**. A 4200 é usada por outro projeto: não usar.
