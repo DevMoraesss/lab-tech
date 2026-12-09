@@ -448,8 +448,8 @@
         "answer": "Duas: a multiplicação e a soma. Só então o 70 é guardado."
       },
       "debug": {
-        "symptom": "Erro em C# ao escrever if (total = 70).",
-        "howToInvestigate": "= guarda e == compara. Dentro de um se você quer perguntar, então use ==."
+        "symptom": "Escrever = no lugar de == dentro do se: if (total = 70).",
+        "howToInvestigate": "= guarda e == compara. Dentro de um se você quer perguntar, então use ==. C#, Java e Python recusam esse código, e o TypeScript também, porque aqui total é const. Em C++ passa sem erro: total vira 70 e o se sempre entra, o que é pior."
       },
       "highlight": {
         "pseudo": [

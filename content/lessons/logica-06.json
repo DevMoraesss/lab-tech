@@ -414,7 +414,7 @@
           "value": "1"
         }
       ],
-      "text": "No fim da volta, o contador avança: i passa de 1 para 2. Em C#, isso é o i++ dentro do for. Depois o fluxo volta para a condição; é por isso que o desenho é um círculo.",
+      "text": "No fim da volta, o contador avança: i passa de 1 para 2. Em C#, Java, C++ e TypeScript, isso é o i++ do for; no Python, o range avança o i sozinho. Depois o fluxo volta para a condição; é por isso que o desenho é um círculo.",
       "analogy": "Cruzar a linha e marcar mais uma volta no placar.",
       "keyIdea": "Algo precisa mudar a cada volta, senão a condição nunca fica falsa.",
       "terms": [
@@ -428,8 +428,8 @@
         }
       ],
       "quiz": {
-        "question": "Em C#, o que i++ faz?",
-        "answer": "Soma 1 em i. É um atalho para i = i + 1."
+        "question": "O que i++ faz?",
+        "answer": "Soma 1 em i. É um atalho para i = i + 1. Python não tem i++: lá se escreve i += 1."
       },
       "debug": {
         "symptom": "O laço pula números (1, 3, 5...).",

@@ -259,7 +259,7 @@
           "value": "—"
         }
       ],
-      "text": "A seta ← (em C#, o sinal =) quer dizer “guarde isto aqui”. O computador reserva uma gaveta chamada nome e coloca dentro o texto \"Ana\". Ler em voz alta ajuda: “nome recebe Ana”.",
+      "text": "A seta ← (no código, o sinal =) quer dizer “guarde isto aqui”. O computador reserva uma gaveta chamada nome e coloca dentro o texto \"Ana\". Ler em voz alta ajuda: “nome recebe Ana”.",
       "analogy": "Escrever a etiqueta numa gaveta vazia e colocar algo dentro.",
       "keyIdea": "Em programação, = não quer dizer “igual”: quer dizer “recebe”. O valor da direita vai para a variável da esquerda.",
       "terms": [
@@ -350,10 +350,10 @@
       ],
       "quiz": {
         "question": "O que aconteceria se você somasse pontos sem antes dizer que pontos começa em 0?",
-        "answer": "O computador não saberia de onde partir. Em C# o programa nem compila: ele avisa que a variável não recebeu valor."
+        "answer": "O computador não saberia de onde partir. Em C#, Java e TypeScript, o aviso vem antes de rodar; em Python, dá erro ao rodar. Em C++ não há aviso: a gaveta começa com um valor qualquer, e o resultado pode até sair certo por sorte."
       },
       "debug": {
-        "symptom": "Erro em C#: “Uso de variável local não atribuída”.",
+        "symptom": "Erro dizendo que a variável é usada antes de receber valor (no C#: “Uso de variável local não atribuída”). No C++ não aparece erro: o valor sai errado, ou certo por acaso.",
         "howToInvestigate": "Você leu a gaveta antes de colocar algo nela. Dê um valor inicial na mesma linha em que cria a variável."
       },
       "highlight": {
@@ -489,7 +489,7 @@
           "value": "—"
         }
       ],
-      "text": "Mais 5 pontos: o computador lê 10, soma 5 e guarda 15. O 10 some, porque uma gaveta guarda um valor de cada vez. Em C#, pontos += 5 é um atalho para pontos = pontos + 5.",
+      "text": "Mais 5 pontos: o computador lê 10, soma 5 e guarda 15. O 10 some, porque uma gaveta guarda um valor de cada vez. Nas 5 linguagens, pontos += 5 é um atalho para pontos = pontos + 5.",
       "analogy": "Apagar o número do placar e escrever o novo por cima.",
       "keyIdea": "Guardar um valor novo apaga o anterior. A variável só lembra o último.",
       "terms": [
@@ -641,7 +641,7 @@
           "value": "Ana fez 15 pontos"
         }
       ],
-      "text": "Você escolhe o nome da gaveta, então escolha bem: pontos diz o que guarda, p não diz nada. Em C#, o nome começa com letra e não tem espaços nem símbolos; evite acentos. Para juntar palavras, use pontosDoJogador (camelCase).",
+      "text": "Você escolhe o nome da gaveta, então escolha bem: pontos diz o que guarda, p não diz nada. Nas 5 linguagens, o nome começa com letra e não tem espaços nem símbolos (o _ pode); evite acentos. Para juntar palavras, use pontosDoJogador (camelCase). Em Python, o costume é pontos_do_jogador (snake_case).",
       "analogy": "Potes com etiqueta “açúcar” e “sal” evitam um bolo salgado.",
       "keyIdea": "Um bom nome diz o que a variável guarda. Você vai ler o código muito mais vezes do que escrevê-lo.",
       "terms": [
@@ -723,7 +723,7 @@
       ],
       "text": "Criar (com nome) → guardar um valor inicial → ler, calcular e guardar de novo → usar. Toda variável de todo programa passa por esse ciclo.",
       "analogy": "A gaveta: etiquetar, guardar, trocar o conteúdo, consultar.",
-      "keyIdea": "← (ou = em C#) guarda. Usar o nome lê. Só guardar muda o valor.",
+      "keyIdea": "← (ou = no código) guarda. Usar o nome lê. Só guardar muda o valor.",
       "terms": [
         {
           "en": "lifecycle",

@@ -68,7 +68,7 @@ describe('ReviewsPage', () => {
     expect(text('.feedback')).toBe('Lembrei: a pergunta volta em 2 dias.');
 
     expect([text('.review__top .mono-label'), text('.review__stage')]).toEqual(['Pergunta 2 de 2', 'revisão D+3']);
-    expect(text('.review h2')).toBe('Por que usamos int.Parse na leitura da idade?');
+    expect(text('.review h2')).toBe('Por que a idade lida do teclado é convertida em número?');
     await click('Mostrar resposta');
     await click('Não lembrei');
     expect(saved()['logica-05#2']).toMatchObject({ stage: 0, due: '2026-12-10' });
