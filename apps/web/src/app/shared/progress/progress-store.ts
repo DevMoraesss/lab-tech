@@ -45,13 +45,19 @@ export class ProgressStore {
   readonly next = computed(() => nextReview(this.data(), this.today()));
 
   constructor() {
-    afterNextRender(() => this.load());
+    afterNextRender(() => {
+      this.load();
+      // Outra aba do site gravou progresso: atualiza esta também (ex.: revisões feitas na aba Provas).
+      window.addEventListener('storage', (event) => {
+        if (event.key === STORAGE_KEY || event.key === null) this.load();
+      });
+    });
   }
 
   /** Lê de novo o que está salvo e o dia de hoje (a aba Provas chama ao abrir, para valer a data atual). */
   load(): void {
     this.today.set(dayKey(this.now()));
-    this.data.set(readSaved());
+    this.data.set(readSaved() ?? this.data());
     this.loaded.set(true);
   }
 
@@ -84,19 +90,22 @@ export class ProgressStore {
 
   private change(update: (data: ProgressData) => ProgressData): void {
     if (!this.loaded()) this.load(); // clique antes de o salvo entrar: lê primeiro, para não apagar nada
-    const before = this.data();
+    // Parte do que está salvo agora, e não da cópia desta aba: com duas abas abertas, uma não apaga a outra.
+    const before = readSaved() ?? this.data();
     const after = update(before);
-    if (after === before) return;
-    this.data.set(after);
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(after));
-    } catch {
-      // Navegador sem armazenamento (ex.: bloqueado): o progresso vale só até fechar a página.
+    if (after !== before) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(after));
+      } catch {
+        // Navegador sem armazenamento (ex.: bloqueado): o progresso vale só até fechar a página.
+      }
     }
+    this.data.set(after);
   }
 }
 
-function readSaved(): ProgressData {
+/** O progresso salvo, ou null quando não há armazenamento (no build, sem navegador, ou bloqueado). */
+function readSaved(): ProgressData | null {
   try {
     const data = parseProgress(localStorage.getItem(STORAGE_KEY));
     const oldLang = localStorage.getItem(OLD_LANG_KEY) as CodeLang | null;
@@ -109,6 +118,6 @@ function readSaved(): ProgressData {
     }
     return data;
   } catch {
-    return emptyProgress(); // no build (sem navegador) ou com o armazenamento bloqueado
+    return null;
   }
 }

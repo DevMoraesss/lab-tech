@@ -141,6 +141,17 @@ describe('ProgressStore', () => {
     expect(store().due().map((item) => item.step)).toEqual([3]);
   });
 
+  it('com duas abas abertas, a gravação de uma não apaga a da outra', () => {
+    const lessonTab = store();
+    const reviewsTab = store(); // as duas abas leram o progresso ao abrir
+    reviewsTab.addReview('logica-05', 3);
+    lessonTab.visit('logica-05', 6, 8); // a aba da lição não sabia da revisão nova
+
+    const saved = JSON.parse(localStorage.getItem('labtech.progress')!);
+    expect(Object.keys(saved.reviews)).toEqual(['logica-05#3']);
+    expect(saved.lessons['logica-05'].step).toBe(6);
+  });
+
   it('traz a linguagem salva pela Fase 2 e apaga a chave antiga', () => {
     localStorage.setItem('labtech.codeLang', 'java');
     expect(store().lang()).toBe('java');
