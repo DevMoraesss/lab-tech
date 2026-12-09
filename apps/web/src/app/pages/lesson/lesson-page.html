@@ -1,0 +1,36 @@
+@if (lesson(); as l) {
+  <div class="lesson-page">
+    <app-lesson-player
+      class="lesson-page__player"
+      [lesson]="l"
+      [trackSize]="trackLessons().length"
+      [nextLesson]="nextLesson()"
+      [trackLink]="trackLink()"
+    />
+
+    <nav class="card track-list" [attr.aria-label]="'Lições da trilha ' + l.trackName">
+      <div class="track-list__head">
+        <a class="track-list__name" [routerLink]="trackLink()">{{ l.trackCode }} · {{ l.trackName }}</a>
+        <span class="mono-hint">{{ trackLessons().length === 1 ? '1 lição' : trackLessons().length + ' lições' }}</span>
+      </div>
+      <ol class="track-list__items">
+        @for (entry of trackLessons(); track entry.id) {
+          <li>
+            <a
+              class="track-list__item"
+              [routerLink]="['/licao', entry.id]"
+              [class.is-current]="entry.id === l.id"
+              [attr.aria-current]="entry.id === l.id ? 'page' : null"
+            >
+              <span class="track-list__number">{{ entry.number }}</span>
+              <span>{{ entry.shortTitle }}</span>
+            </a>
+          </li>
+        }
+      </ol>
+      <a class="track-list__back" routerLink="/" fragment="trilhas">← todas as trilhas</a>
+    </nav>
+  </div>
+} @else {
+  <app-not-found-page />
+}

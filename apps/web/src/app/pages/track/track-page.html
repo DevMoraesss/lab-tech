@@ -1,0 +1,42 @@
+@if (info(); as i) {
+  <div class="page">
+    <a class="back" routerLink="/" fragment="trilhas">← todas as trilhas</a>
+
+    <p class="stage">
+      <span class="stage__tag" [style.background]="i.stage.color">{{ i.stage.tag }}</span>
+      {{ i.stage.name }}
+    </p>
+    <h1 class="page-title">
+      <span class="code">{{ i.track.code }}</span>
+      {{ i.track.title }}
+    </h1>
+    <p class="lead">{{ i.track.description }}</p>
+    <p class="status" [class.is-open]="status()?.open">{{ status()?.label }}</p>
+
+    @if (i.track.route; as route) {
+      <a class="card open-route" [routerLink]="route">
+        <span class="mono-label">Tela interativa</span>
+        <span class="open-route__title">Abrir {{ i.track.title }} →</span>
+      </a>
+    } @else if (lessons().length > 0) {
+      <ol class="lessons">
+        @for (entry of lessons(); track entry.id) {
+          <li>
+            <a class="lesson-card" [routerLink]="['/licao', entry.id]">
+              <span class="mono-label">Lição {{ entry.number }}</span>
+              <h2>{{ entry.shortTitle }}</h2>
+              <p>{{ entry.title }}</p>
+            </a>
+          </li>
+        }
+      </ol>
+    } @else {
+      <div class="card empty">
+        <p>As lições desta trilha ainda estão sendo escritas.</p>
+        <a class="btn" routerLink="/" fragment="trilhas">Ver as trilhas abertas</a>
+      </div>
+    }
+  </div>
+} @else {
+  <app-not-found-page />
+}

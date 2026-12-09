@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { lessonResolver, lessonTitle, trackTitle } from './shared/route-resolvers';
 
 export const routes: Routes = [
   {
@@ -15,6 +16,17 @@ export const routes: Routes = [
     path: 'ambiente',
     title: 'Preparar o ambiente · Lab Tech',
     loadComponent: () => import('./pages/environment/environment-page').then((m) => m.EnvironmentPage),
+  },
+  {
+    path: 'trilhas/:code',
+    title: trackTitle,
+    loadComponent: () => import('./pages/track/track-page').then((m) => m.TrackPage),
+  },
+  {
+    path: 'licao/:id',
+    title: lessonTitle,
+    resolve: { lesson: lessonResolver },
+    loadComponent: () => import('./pages/lesson/lesson-page').then((m) => m.LessonPage),
   },
   {
     path: '**',
