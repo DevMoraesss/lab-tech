@@ -63,6 +63,13 @@
   }
 }
 
+.mine {
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .lessons {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -95,6 +102,22 @@
     color: var(--muted);
     font-size: 14px;
     line-height: 1.45;
+  }
+}
+
+.lesson-card__status {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 2px 10px;
+  border: var(--border);
+  border-radius: 999px;
+  background: var(--yellow);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+
+  &.is-done {
+    background: var(--ok-soft);
   }
 }
 

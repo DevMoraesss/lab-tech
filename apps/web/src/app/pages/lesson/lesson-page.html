@@ -11,7 +11,7 @@
     <nav class="card track-list" [attr.aria-label]="'Lições da trilha ' + l.trackName">
       <div class="track-list__head">
         <a class="track-list__name" [routerLink]="trackLink()">{{ l.trackCode }} · {{ l.trackName }}</a>
-        <span class="mono-hint">{{ trackLessons().length === 1 ? '1 lição' : trackLessons().length + ' lições' }}</span>
+        <span class="mono-hint">{{ count().short }}<span class="visually-hidden">{{ count().hidden }}</span></span>
       </div>
       <ol class="track-list__items">
         @for (entry of trackLessons(); track entry.id) {
@@ -23,7 +23,11 @@
               [attr.aria-current]="entry.id === l.id ? 'page' : null"
             >
               <span class="track-list__number">{{ entry.number }}</span>
-              <span>{{ entry.shortTitle }}</span>
+              <span class="track-list__title">{{ entry.shortTitle }}</span>
+              @if (entry.done) {
+                <span class="track-list__done" aria-hidden="true">✓</span>
+                <span class="visually-hidden"> (concluída)</span>
+              }
             </a>
           </li>
         }

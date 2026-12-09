@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { Lesson } from '@content/schema/lesson';
 import { lessonsOfTrack } from '../../shared/lessons';
+import { ProgressStore } from '../../shared/progress/progress-store';
 import { NotFoundPage } from '../not-found/not-found-page';
 import { LessonPlayer } from './lesson-player/lesson-player';
 
@@ -16,11 +17,25 @@ import { LessonPlayer } from './lesson-player/lesson-player';
 export class LessonPage {
   readonly lesson = input<Lesson | null>(null); // vem do resolver da rota (null = id que não existe)
 
+  private readonly progress = inject(ProgressStore);
+
   protected readonly trackLessons = computed(() => {
     const lesson = this.lesson();
+    const saved = this.progress.lessons();
     return lesson
-      ? lessonsOfTrack(lesson.trackCode).map((entry) => ({ ...entry, number: String(entry.order).padStart(2, '0') }))
+      ? lessonsOfTrack(lesson.trackCode).map((entry) => ({
+          ...entry,
+          number: String(entry.order).padStart(2, '0'),
+          done: saved[entry.id]?.done ?? false,
+        }))
       : [];
+  });
+
+  // "3/8" (concluídas/total) depois que o progresso salvo entra; antes disso, "8 lições", como no HTML do build.
+  protected readonly count = computed(() => {
+    const total = this.trackLessons().length;
+    if (this.progress.loaded()) return { short: `${this.trackLessons().filter((e) => e.done).length}/${total}`, hidden: ' lições concluídas' };
+    return { short: total === 1 ? '1 lição' : `${total} lições`, hidden: '' };
   });
 
   protected readonly nextLesson = computed(

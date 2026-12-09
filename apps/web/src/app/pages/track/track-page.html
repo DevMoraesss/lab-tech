@@ -12,6 +12,9 @@
     </h1>
     <p class="lead">{{ i.track.description }}</p>
     <p class="status" [class.is-open]="status()?.open">{{ status()?.label }}</p>
+    @if (mine(); as mine) {
+      <p class="mine">{{ mine }}</p>
+    }
 
     @if (i.track.route; as route) {
       <a class="card open-route" [routerLink]="route">
@@ -26,6 +29,14 @@
               <span class="mono-label">Lição {{ entry.number }}</span>
               <h2>{{ entry.shortTitle }}</h2>
               <p>{{ entry.title }}</p>
+              @if (entry.status; as status) {
+                <span class="lesson-card__status" [class.is-done]="status.done">
+                  @if (status.done) {
+                    <span aria-hidden="true">✓ </span>
+                  }
+                  {{ status.label }}
+                </span>
+              }
             </a>
           </li>
         }

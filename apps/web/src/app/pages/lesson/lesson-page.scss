@@ -86,6 +86,12 @@
   white-space: nowrap;
 }
 
+.track-list__done {
+  margin-left: auto;
+  color: var(--ok-ink);
+  font-weight: 700;
+}
+
 .track-list__number {
   padding-top: 1px;
   font-family: var(--font-mono);

@@ -198,6 +198,12 @@ export function resumeIndex(progress: LessonProgress | undefined, total: number)
   return Math.min(Math.max(progress.step - 1, 0), total - 1);
 }
 
+/** Selo de uma lição na trilha: "Concluída" ou "Parou no passo 3 de 8" (null = ainda não aberta). */
+export function lessonStatus(progress: LessonProgress | undefined): { label: string; done: boolean } | null {
+  if (!progress) return null;
+  return progress.done ? { label: 'Concluída', done: true } : { label: `Parou no passo ${progress.step} de ${progress.total}`, done: false };
+}
+
 /** O que o teste rápido diz depois de mostrar a resposta. */
 export function reviewNote(item: ReviewItem, today: string): string {
   if (item.due === null) return 'Você já domina esta pergunta: ela saiu das revisões.';
