@@ -78,7 +78,7 @@ describe('LessonPlayer', () => {
     expect(text('.line__text')).toBe('idade = int(input())');
     expect(python.getAttribute('aria-selected')).toBe('true');
     expect(text('.run')).toBe('python3 main.py   (Windows: py main.py)');
-    expect(localStorage.getItem('labtech.codeLang')).toBe('py');
+    expect(JSON.parse(localStorage.getItem('labtech.progress')!).lang).toBe('py');
 
     // Outra lição aberta depois (novo app, mesma escolha salva no navegador) já começa em Python.
     TestBed.resetTestingModule();
