@@ -1,0 +1,285 @@
+:host {
+  display: block;
+}
+
+// Coluna principal (cena, código, stepper) e painel do passo ao lado; abaixo de 900px, um embaixo do outro.
+.player {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  gap: 20px;
+  align-items: start;
+}
+
+.player__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+// ---------- Cabeçalho, métricas e cena ----------
+
+.lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.lesson__head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.lesson__titles {
+  display: grid;
+  gap: 6px;
+
+  h1 {
+    font-size: clamp(24px, 2.4vw, 30px);
+  }
+}
+
+.lesson__subtitle {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+}
+
+.chip {
+  padding: 6px 10px;
+  border: var(--border);
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chip--level {
+  background: var(--yellow);
+}
+
+.chip--steps {
+  background: var(--lilac);
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+}
+
+.metric {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 12px;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  font-family: var(--font-mono);
+
+  dt {
+    color: var(--muted-2);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    font-weight: 700;
+  }
+}
+
+.scene-frame {
+  position: relative;
+  border: var(--border);
+  border-radius: 14px;
+  background: var(--scene);
+}
+
+.scene-controls {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+}
+
+.scene-btn {
+  min-height: var(--touch);
+  padding: 0 14px;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ground);
+  }
+}
+
+.scene-legend {
+  position: absolute;
+  bottom: 12px;
+  left: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+
+  span {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border: var(--border);
+  border-radius: 50%;
+}
+
+.dot--req {
+  background: var(--req);
+}
+
+.dot--res {
+  background: var(--res);
+}
+
+// ---------- Stepper ----------
+
+.stepper {
+  display: grid;
+  gap: 10px;
+  padding: 14px 18px;
+}
+
+.stepper__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stepper__list {
+  display: grid;
+  grid-template-columns: repeat(var(--steps, 8), minmax(0, 1fr));
+  gap: 6px;
+}
+
+.stepper__btn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  min-height: var(--touch);
+  padding: 6px 2px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+
+  &:hover .stepper__dot {
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+}
+
+.stepper__dot {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: var(--border);
+  border-radius: 50%;
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.stepper__label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.stepper__btn.is-done .stepper__dot {
+  background: var(--ok-soft);
+}
+
+.stepper__btn.is-current {
+  .stepper__dot {
+    background: var(--ok);
+  }
+
+  .stepper__label {
+    font-weight: 700;
+  }
+}
+
+// ---------- Telas menores ----------
+
+@media (max-width: 900px) {
+  .player {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .lesson {
+    padding: 16px;
+  }
+
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  // No celular a cena fica pequena: botões e legenda saem de cima dela.
+  .scene-frame {
+    display: grid;
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .scene-controls,
+  .scene-legend {
+    position: static;
+  }
+
+  .scene-controls {
+    justify-content: flex-end;
+  }
+
+  .stepper {
+    padding: 14px;
+  }
+
+  .stepper__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 10px;
+  }
+}

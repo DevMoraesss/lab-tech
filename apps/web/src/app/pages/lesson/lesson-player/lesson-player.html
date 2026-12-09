@@ -1,0 +1,84 @@
+@let l = lesson();
+@let s = step();
+
+<div class="player">
+  <div class="player__main">
+    <section class="card lesson" aria-labelledby="lesson-title">
+      <header class="lesson__head">
+        <div class="lesson__titles">
+          <p class="mono-hint">{{ l.trackCode }} · {{ l.trackName }} / Lição {{ l.order }} de {{ trackSize() }}</p>
+          <h1 id="lesson-title">{{ l.title }}</h1>
+          <p class="lesson__subtitle">{{ l.subtitle }}</p>
+        </div>
+        <div class="chips">
+          <span class="chip chip--level">{{ l.level }}</span>
+          <span class="chip chip--steps">{{ total() }} passos</span>
+        </div>
+      </header>
+
+      <dl class="metrics">
+        @for (metric of s.metrics; track $index) {
+          <div class="metric">
+            <dt>{{ metric.label }}</dt>
+            <dd>{{ metric.value }}</dd>
+          </div>
+        }
+      </dl>
+
+      <div class="scene-frame">
+        @if (s.path.length > 0 && !animator.reducedMotion()) {
+          <div class="scene-controls">
+            <button type="button" class="scene-btn" (click)="animator.toggle()">
+              {{ animator.playing() ? 'Pausar' : 'Continuar' }}
+            </button>
+            <button type="button" class="scene-btn" (click)="animator.restart()">Repetir</button>
+          </div>
+        }
+        <app-iso-scene [lesson]="l" [step]="s" [progress]="animator.progress()" />
+        <p class="scene-legend">
+          <span><i class="dot dot--req"></i>{{ l.legend.request }}</span>
+          <span><i class="dot dot--res"></i>{{ l.legend.response }}</span>
+        </p>
+      </div>
+
+      @if (l.code; as code) {
+        <app-code-panel [code]="code" [highlight]="s.highlight" />
+      }
+    </section>
+
+    <nav class="card stepper" aria-label="Passos da lição">
+      <div class="stepper__head">
+        <span class="mono-label">Nesta lição</span>
+        <span class="mono-hint">Passo {{ index() + 1 }} de {{ total() }}</span>
+      </div>
+      <ol class="stepper__list" [style.--steps]="total()">
+        @for (item of l.steps; track $index) {
+          <li>
+            <button
+              type="button"
+              class="stepper__btn"
+              [class.is-current]="$index === index()"
+              [class.is-done]="$index < index()"
+              [attr.aria-current]="$index === index() ? 'step' : null"
+              (click)="goTo($index)"
+            >
+              <span class="stepper__dot"><span class="visually-hidden">Passo </span>{{ $index + 1 }}</span>
+              <span class="stepper__label">{{ item.short }}</span>
+            </button>
+          </li>
+        }
+      </ol>
+    </nav>
+  </div>
+
+  <app-step-panel
+    class="player__side"
+    [step]="s"
+    [stepIndex]="index()"
+    [total]="total()"
+    [nextStep]="nextStep()"
+    [nextLesson]="nextLesson()"
+    [trackLink]="trackLink()"
+    (go)="goTo($event)"
+  />
+</div>

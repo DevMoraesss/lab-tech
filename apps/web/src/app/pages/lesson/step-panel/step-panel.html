@@ -1,0 +1,69 @@
+<section class="card explain" aria-labelledby="step-title">
+  <div class="explain__head">
+    <span class="mono-label">Passo {{ stepIndex() + 1 }} / {{ total() }}</span>
+    <span class="tag" [style.background]="tagColor()">{{ step().tag }}</span>
+  </div>
+  <h2 id="step-title">{{ step().title }}</h2>
+  <p class="visually-hidden" aria-live="polite">Passo {{ stepIndex() + 1 }} de {{ total() }}: {{ step().title }}</p>
+  <p class="explain__text">{{ step().text }}</p>
+
+  <div class="box box--analogy">
+    <span class="box__label">Analogia</span>
+    <p>{{ step().analogy }}</p>
+  </div>
+  <div class="box box--idea">
+    <span class="box__label">Ideia-chave</span>
+    <p>{{ step().keyIdea }}</p>
+  </div>
+
+  <div class="terms">
+    <span class="terms__title">Vocabulário · EN → PT</span>
+    <dl>
+      @for (term of step().terms; track term.en) {
+        <div class="term">
+          <dt lang="en">{{ term.en }}</dt>
+          <dd>{{ term.pt }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+
+  <div class="explain__nav">
+    <button type="button" class="btn nav-btn" (click)="go.emit(stepIndex() - 1)" [disabled]="stepIndex() === 0">← Voltar</button>
+    @if (nextStep(); as next) {
+      <button type="button" class="btn btn--primary nav-btn nav-btn--next" (click)="go.emit(stepIndex() + 1)">
+        Próximo: {{ next.short }} →
+      </button>
+    } @else if (nextLesson(); as nextEntry) {
+      <a class="btn btn--primary nav-btn nav-btn--next" [routerLink]="['/licao', nextEntry.id]">Próxima lição →</a>
+    } @else {
+      <a class="btn btn--primary nav-btn nav-btn--next" [routerLink]="trackLink()">Voltar à trilha →</a>
+    }
+  </div>
+</section>
+
+<section class="card quiz" aria-labelledby="quiz-title">
+  <h2 id="quiz-title" class="mono-label">Teste rápido · sem olhar</h2>
+  <p class="quiz__question">{{ step().quiz.question }}</p>
+  @if (revealed()) {
+    <p class="quiz__answer">{{ step().quiz.answer }}</p>
+  }
+  <button type="button" class="btn quiz__btn" [attr.aria-expanded]="revealed()" (click)="revealed.set(!revealed())">
+    {{ revealed() ? 'Esconder resposta' : 'Mostrar resposta' }}
+  </button>
+</section>
+
+<section class="card debug" aria-labelledby="debug-title">
+  <div class="debug__head">
+    <h2 id="debug-title" class="mono-label">Pense como dev · Se quebrar aqui</h2>
+    <a routerLink="/metodo">método →</a>
+  </div>
+  <div class="debug__item">
+    <h3 class="debug__label">Sintoma</h3>
+    <p class="debug__symptom">{{ step().debug.symptom }}</p>
+  </div>
+  <div class="debug__item">
+    <h3 class="debug__label">Como investigar</h3>
+    <p>{{ step().debug.howToInvestigate }}</p>
+  </div>
+</section>
