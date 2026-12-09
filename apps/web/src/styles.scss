@@ -26,6 +26,22 @@
   --teal: #c8e6e0;
   --sand: #e5ddcb;
 
+  // Cores da tela de lição, tiradas do canvas (cena, painel lateral e código).
+  --paper: #ffffff;
+  --scene-shadow: #d9cfbc;
+  --scene-line: #a79c88; // linha da cena fora do caminho do passo e números de linha do código
+  --rule: #cfc5b2; // linhas tracejadas e texto do código fora do destaque
+  --req-soft: #fbe3d2;
+  --res-soft: #e3f1da;
+  --blue-soft: #cfe0f3;
+  --err-soft: #f6cfcb;
+  --analogy-bg: #fff6dc;
+  --analogy-ink: #6b5414;
+  --idea-bg: #ece6f8;
+  --idea-ink: #4b3f7a;
+  --warn-ink: #8a2f26;
+  --code-rule: #3a3631;
+
   --font-title: 'Space Grotesk Variable', system-ui, sans-serif;
   --font-text: 'Inter Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;

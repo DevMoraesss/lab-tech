@@ -1,0 +1,109 @@
+:host {
+  display: block;
+}
+
+.scene {
+  display: block;
+  width: 100%;
+  max-width: 680px; // tamanho do canvas; em telas menores encolhe junto
+  height: auto;
+  margin: 0 auto;
+}
+
+.plane-shadow {
+  fill: var(--scene-shadow);
+}
+
+.plane {
+  fill: var(--scene-plane);
+}
+
+.plane-border {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.grid {
+  stroke: var(--scene-grid);
+  stroke-width: 1;
+}
+
+.link {
+  stroke-width: 4;
+}
+
+.link--off {
+  stroke: var(--scene-line);
+  stroke-dasharray: 10 8;
+}
+
+.link--all {
+  stroke: var(--ink);
+}
+
+.link--req {
+  stroke: var(--req);
+}
+
+.link--res {
+  stroke: var(--res);
+}
+
+.block polygon {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.label {
+  rect {
+    fill: var(--scene-plane);
+    stroke: var(--ink);
+    stroke-width: 2;
+  }
+
+  text {
+    fill: var(--ink);
+    font: 700 12px var(--font-mono);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  &.is-active rect {
+    fill: var(--paper);
+  }
+}
+
+.bubble__shadow {
+  fill: var(--ink);
+}
+
+.bubble__box {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.bubble__label {
+  fill: var(--muted-2);
+  font: 700 11px var(--font-mono);
+}
+
+.bubble__text {
+  fill: var(--ink);
+  font: 700 13px var(--font-mono);
+}
+
+.packet {
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.packet--req {
+  fill: var(--req);
+}
+
+.packet--res {
+  fill: var(--res);
+}

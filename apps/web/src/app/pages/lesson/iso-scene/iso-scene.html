@@ -1,0 +1,67 @@
+<svg class="scene" [attr.viewBox]="viewBox()" role="img" [attr.aria-label]="description()">
+  @let p = plane();
+  <g [attr.transform]="p.transform">
+    <rect
+      class="plane-shadow"
+      [attr.x]="-p.half"
+      [attr.y]="-p.half + p.shadowOffset"
+      [attr.width]="p.half * 2"
+      [attr.height]="p.half * 2"
+      [attr.rx]="p.radius"
+    />
+    <rect class="plane" [attr.x]="-p.half" [attr.y]="-p.half" [attr.width]="p.half * 2" [attr.height]="p.half * 2" [attr.rx]="p.radius" />
+    @for (line of p.grid; track $index) {
+      <line class="grid" [attr.x1]="line.x1" [attr.y1]="line.y1" [attr.x2]="line.x2" [attr.y2]="line.y2" vector-effect="non-scaling-stroke" />
+    }
+    <rect
+      class="plane-border"
+      [attr.x]="-p.half"
+      [attr.y]="-p.half"
+      [attr.width]="p.half * 2"
+      [attr.height]="p.half * 2"
+      [attr.rx]="p.radius"
+      vector-effect="non-scaling-stroke"
+    />
+  </g>
+
+  @for (line of lines(); track $index) {
+    <line
+      [class]="'link link--' + line.state"
+      [attr.x1]="line.from.x"
+      [attr.y1]="line.from.y"
+      [attr.x2]="line.to.x"
+      [attr.y2]="line.to.y"
+    />
+  }
+
+  @for (block of blocks(); track block.id) {
+    <g class="block">
+      <polygon [attr.points]="block.top" [attr.fill]="block.colors.top" />
+      <polygon [attr.points]="block.left" [attr.fill]="block.colors.left" />
+      <polygon [attr.points]="block.right" [attr.fill]="block.colors.right" />
+    </g>
+  }
+
+  @for (block of blocks(); track block.id) {
+    <g class="label" [class.is-active]="block.active">
+      <rect [attr.x]="block.label.x" [attr.y]="block.label.y" [attr.width]="block.label.width" [attr.height]="block.label.height" rx="8" />
+      <text [attr.x]="block.label.textX" [attr.y]="block.label.textY">{{ block.name }}</text>
+    </g>
+  }
+
+  @if (bubble(); as b) {
+    <g class="bubble" [attr.transform]="'translate(' + b.x + ' ' + b.y + ')'">
+      <rect class="bubble__shadow" x="4" y="4" [attr.width]="b.width - 2" [attr.height]="b.height - 2" rx="10" />
+      <rect class="bubble__box" x="1" y="1" [attr.width]="b.width - 2" [attr.height]="b.height - 2" rx="10" />
+      <text class="bubble__label" x="12" y="21">DENTRO DO PACOTE</text>
+      <rect [attr.fill]="b.bg" x="12" [attr.y]="b.textBox.y" [attr.width]="b.width - 24" [attr.height]="b.textBox.height" rx="6" />
+      @for (line of b.lines; track $index) {
+        <text class="bubble__text" x="18" [attr.y]="line.y">{{ line.text }}</text>
+      }
+    </g>
+  }
+
+  @if (packet(); as pk) {
+    <circle [class]="'packet packet--' + pk.kind" [attr.cx]="pk.x" [attr.cy]="pk.y" r="9.5" />
+  }
+</svg>
