@@ -1,4 +1,14 @@
-import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, viewChild } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  Injector,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  viewChild,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
@@ -31,6 +41,23 @@ export class AppShell {
   protected readonly dueCount = computed(() => (this.progress.loaded() ? this.progress.due().length : 0));
 
   private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
+  private readonly tabs = viewChild.required<ElementRef<HTMLElement>>('tabs');
+  private readonly injector = inject(Injector);
+
+  constructor() {
+    // No celular a faixa de abas rola para o lado: a cada página nova, rola até a aba ativa (ex.: Provas).
+    effect(() => {
+      this.onReviews();
+      afterNextRender(
+        () => {
+          const nav = this.tabs().nativeElement;
+          const active = nav.querySelector<HTMLElement>('.tab.is-active');
+          if (active && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = active.offsetLeft - 8;
+        },
+        { injector: this.injector },
+      );
+    });
+  }
 
   // Um href="#conteudo" voltaria para a página inicial por causa do <base href="/">.
   // Por isso o link de pular move o foco direto para o <main>.

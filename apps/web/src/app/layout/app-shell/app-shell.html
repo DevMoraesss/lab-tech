@@ -13,7 +13,7 @@
       <span>Lab Tech</span>
     </a>
 
-    <nav class="tabs" aria-label="Seções">
+    <nav class="tabs" aria-label="Seções" #tabs>
       <a class="tab" routerLink="/" [class.is-active]="!onReviews()">Aprender</a>
       @for (tab of soonTabs; track tab) {
         <span class="tab tab--soon" aria-disabled="true" title="Em breve">
