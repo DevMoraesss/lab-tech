@@ -195,7 +195,7 @@
           "value": "—"
         }
       ],
-      "text": "O computador precisa saber que tipo de coisa está em cada gaveta: um número inteiro, um número com casas decimais, um texto ou um sim/não. O tipo decide quanto espaço reservar e o que dá para fazer com o valor.",
+      "text": "O computador precisa saber que tipo de coisa está em cada gaveta: um número inteiro, um número com casas decimais, um texto ou um sim/não. O tipo decide quanto espaço reservar e o que dá para fazer com o valor. Os nomes mudam um pouco entre as linguagens: esta lição usa os do C# e do C++ (int, double, string, bool). Java escreve String e boolean; Python usa int, float, str e bool; TypeScript usa number, string e boolean.",
       "analogy": "Na cozinha, você não guarda sopa num saco de papel: cada coisa tem o recipiente certo.",
       "keyIdea": "Tipo = a espécie de valor que a variável guarda e as operações que valem para ele.",
       "terms": [
@@ -259,7 +259,7 @@
           "value": "—"
         }
       ],
-      "text": "int guarda números inteiros, sem casas decimais: idade, quantidade, ano. double guarda números com casas decimais: altura, preço, temperatura. No código C#, a casa decimal usa ponto: 1.75.",
+      "text": "int guarda números inteiros, sem casas decimais: idade, quantidade, ano. double guarda números com casas decimais: altura, preço, temperatura. No código, a casa decimal usa ponto, e não vírgula: 1.75.",
       "analogy": "Contar pessoas (inteiro) é diferente de medir a altura delas (decimal).",
       "keyIdea": "Inteiro para contar, decimal para medir.",
       "terms": [
@@ -277,8 +277,8 @@
         "answer": "Quantidade: int (não existe meio aluno). Média: double (pode ser 7.5)."
       },
       "debug": {
-        "symptom": "Em C#, 7 / 2 dá 3, e não 3.5.",
-        "howToInvestigate": "Dividir dois inteiros dá um inteiro: a parte decimal é cortada. Use pelo menos um decimal: 7.0 / 2 dá 3.5."
+        "symptom": "7 / 2 dá 3, e não 3.5 (em C#, Java e C++).",
+        "howToInvestigate": "Nessas linguagens, dividir dois inteiros dá um inteiro: a parte decimal é cortada. Use pelo menos um decimal: 7.0 / 2 dá 3.5. Em Python e TypeScript, 7 / 2 já dá 3.5."
       },
       "highlight": {
         "pseudo": [
@@ -434,7 +434,7 @@
       },
       "debug": {
         "symptom": "Uma condição nunca entra no se.",
-        "howToInvestigate": "Mostre o valor da condição antes do se (Console.WriteLine). Se sempre aparece False, o erro está na comparação, não no se."
+        "howToInvestigate": "Escreva na tela o valor da condição antes do se (Console.WriteLine, print, console.log…). Se sempre aparece falso (False, false ou 0, conforme a linguagem), o erro está na comparação, não no se."
       },
       "highlight": {
         "pseudo": [
@@ -581,8 +581,8 @@
         }
       ],
       "quiz": {
-        "question": "Quanto dá 10 + \"5\" em C#?",
-        "answer": "\"105\". Quando um dos lados é texto, o C# transforma o outro em texto e junta."
+        "question": "Quanto dá 10 + \"5\"?",
+        "answer": "\"105\" em C#, Java e TypeScript: quando um dos lados é texto, o outro vira texto e os dois se juntam. Em Python dá erro (TypeError), e em C++ o resultado não é nem 15 nem \"105\". Por isso, converta antes de somar."
       },
       "debug": {
         "symptom": "A conta dá certo às vezes e errado em outras.",
@@ -611,7 +611,7 @@
     },
     {
       "short": "Erro",
-      "title": "Tipo errado: o C# não deixa",
+      "title": "Tipo errado: o aviso antes de rodar",
       "tag": "ERRO",
       "kind": null,
       "path": [],
@@ -642,9 +642,9 @@
           "value": "erro de tipo"
         }
       ],
-      "text": "Tentar guardar o texto \"vinte\" na gaveta idade, que é int, dá erro antes mesmo de o programa rodar. O C# confere os tipos ao compilar. É um aviso amigo, que evita bugs depois.",
+      "text": "Tentar guardar o texto \"vinte\" na gaveta idade, que é int, dá erro antes mesmo de o programa rodar em C#, Java, C++ e TypeScript: elas conferem os tipos antes. É um aviso amigo, que evita bugs depois. Python aceita e só reclama ao rodar, quando uma conta usa o texto.",
       "analogy": "Tentar pôr sopa no saco de papel: alguém te impede antes de derramar.",
-      "keyIdea": "Em C#, cada variável tem um tipo fixo. O compilador avisa quando você mistura.",
+      "keyIdea": "Em C#, Java, C++ e TypeScript, cada variável tem um tipo fixo, e o aviso vem antes de rodar. Em Python, o tipo vem do valor guardado.",
       "terms": [
         {
           "en": "compile",
@@ -660,7 +660,7 @@
         "answer": "Porque você corrige na hora, em vez de um usuário encontrar o problema depois."
       },
       "debug": {
-        "symptom": "Erro: “Não é possível converter implicitamente tipo 'string' em 'int'”.",
+        "symptom": "Erro dizendo que o texto não cabe numa variável de número (no C#: “Não é possível converter implicitamente tipo 'string' em 'int'”).",
         "howToInvestigate": "Leia a mensagem inteira: ela diz o tipo que chegou (string) e o que era esperado (int). Converta o valor ou corrija o tipo da variável."
       },
       "highlight": {
@@ -695,7 +695,7 @@
       ],
       "focus": [],
       "bubble": {
-        "text": "int.Parse(\"10\") → 10",
+        "text": "\"10\" (texto) → 10 (número)",
         "x": 230,
         "y": 200,
         "bg": "#FBE3D2"
@@ -718,7 +718,7 @@
           "value": "10 (int)"
         }
       ],
-      "text": "Quando um número chega como texto (do teclado, de um formulário, de um arquivo), você converte antes de usar. int.Parse(\"10\") lê o texto e devolve o número 10, agora pronto para somar.",
+      "text": "Quando um número chega como texto (do teclado, de um formulário, de um arquivo), você converte antes de usar: int.Parse(\"10\") no C#, int(\"10\") no Python, Number(\"10\") no TypeScript, Integer.parseInt(\"10\") no Java, stoi(\"10\") no C++. Todos leem o texto e devolvem o número 10, pronto para somar.",
       "analogy": "Tirar o conteúdo do envelope para poder usá-lo.",
       "keyIdea": "A entrada do usuário quase sempre chega como texto. Converta antes de calcular.",
       "terms": [
@@ -732,12 +732,12 @@
         }
       ],
       "quiz": {
-        "question": "O que acontece com int.Parse(\"dez\")?",
-        "answer": "Dá erro ao rodar (FormatException): “dez” não está escrito com algarismos. Por isso existe int.TryParse, que testa antes de converter."
+        "question": "O que acontece ao converter o texto \"dez\" em número?",
+        "answer": "Dá erro ao rodar, porque “dez” não está escrito com algarismos (FormatException no C#, ValueError no Python, NumberFormatException no Java, invalid_argument no C++). Em TypeScript não dá erro: vira NaN, “não é um número”. Por isso, teste antes de converter (no C#, int.TryParse)."
       },
       "debug": {
-        "symptom": "O programa quebra com FormatException.",
-        "howToInvestigate": "O texto não era um número válido (vazio, com letras ou com vírgula no lugar errado). Use int.TryParse e trate o caso inválido."
+        "symptom": "O programa quebra ao converter um texto em número.",
+        "howToInvestigate": "O texto não era um número válido (vazio, com letras ou com vírgula no lugar errado). Teste antes de converter (int.TryParse no C#; try/except no Python) e trate o caso inválido."
       },
       "highlight": {
         "pseudo": [

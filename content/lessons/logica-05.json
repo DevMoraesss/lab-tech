@@ -253,7 +253,7 @@
       },
       "debug": {
         "symptom": "Você não sabe por qual caminho o programa passou.",
-        "howToInvestigate": "Coloque um Console.WriteLine no começo de cada caminho, ou um breakpoint. O que aparecer mostra a rota real."
+        "howToInvestigate": "Escreva algo na tela no começo de cada caminho (Console.WriteLine, print, console.log…), ou use um breakpoint. O que aparecer mostra a rota real."
       },
       "highlight": {
         "pseudo": [],
@@ -307,17 +307,17 @@
           "pt": "entrada"
         },
         {
-          "en": "int.Parse",
-          "pt": "converte texto em número"
+          "en": "parse",
+          "pt": "ler texto como número"
         }
       ],
       "quiz": {
-        "question": "Por que usamos int.Parse na leitura da idade?",
+        "question": "Por que a idade lida do teclado é convertida em número?",
         "answer": "Porque o teclado entrega texto, e para comparar com 12 e 60 precisamos de um número (lição 3)."
       },
       "debug": {
-        "symptom": "O programa quebra quando a idade fica em branco.",
-        "howToInvestigate": "Entrada vazia não vira número. Valide antes com int.TryParse e peça de novo."
+        "symptom": "A idade vem em branco ou com letras, e o programa quebra ou segue com uma idade errada.",
+        "howToInvestigate": "Texto vazio ou com letras não vira número. Conforme a linguagem, o programa quebra ou segue com uma idade errada (0 ou NaN). Teste antes de converter (no C#, int.TryParse) e peça de novo."
       },
       "highlight": {
         "pseudo": [
@@ -642,10 +642,10 @@
       ],
       "quiz": {
         "question": "O que aconteceria sem o senão, com idade 30?",
-        "answer": "Nenhum preço seria escolhido. Em C#, preco ficaria sem valor e o código nem compilaria na linha que o mostra."
+        "answer": "Nenhum preço seria escolhido. Em C#, Java e TypeScript, o código nem compila: preco poderia ficar sem valor. Em Python, dá erro ao rodar (NameError); em C++, aparece um texto vazio."
       },
       "debug": {
-        "symptom": "Erro em C#: “Uso de variável local não atribuída” em preco.",
+        "symptom": "Erro dizendo que preco pode ser usada sem valor (no C#: “Uso de variável local não atribuída”).",
         "howToInvestigate": "Existe um caminho em que preco não recebe valor. Normalmente falta o senão."
       },
       "highlight": {
