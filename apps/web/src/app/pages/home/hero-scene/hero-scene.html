@@ -1,0 +1,23 @@
+<figure class="scene">
+  <svg
+    viewBox="0 0 680 410"
+    role="img"
+    aria-label="Um pacote laranja, a requisição, sai do bloco lilás e chega ao bloco verde; a resposta volta em verde."
+  >
+    <polygon class="plane" [attr.points]="plane" />
+    @for (line of grid; track $index) {
+      <line class="grid" [attr.x1]="line[0][0]" [attr.y1]="line[0][1]" [attr.x2]="line[1][0]" [attr.y2]="line[1][1]" />
+    }
+    @for (block of blocks; track $index) {
+      <polygon [attr.points]="block.left" [attr.fill]="block.colors.left" />
+      <polygon [attr.points]="block.right" [attr.fill]="block.colors.right" />
+      <polygon [attr.points]="block.top" [attr.fill]="block.colors.top" />
+    }
+    <circle class="packet packet--req" cx="200" cy="200" r="13" />
+    <circle class="packet packet--res" cx="200" cy="200" r="13" />
+  </svg>
+  <figcaption class="legend">
+    <span><i class="dot dot--req"></i> requisição</span>
+    <span><i class="dot dot--res"></i> resposta</span>
+  </figcaption>
+</figure>

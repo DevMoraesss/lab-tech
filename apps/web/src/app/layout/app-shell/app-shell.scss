@@ -88,7 +88,7 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  width: 260px;
+  width: 320px;
   height: var(--touch);
   padding: 0 12px;
   border: var(--border);
@@ -145,6 +145,11 @@ main:focus {
     grid-row: 2;
     grid-column: 1 / -1;
     overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tab {
+    padding: 0 12px;
   }
 
   .search {

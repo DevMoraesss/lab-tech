@@ -1,0 +1,132 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+
+  h1 {
+    margin: 16px 0;
+    font-size: clamp(32px, 3.6vw, 52px);
+    letter-spacing: -0.02em;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.method {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 24px;
+  align-items: center;
+  margin-top: 48px;
+  padding: 24px 28px;
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--warn-bg);
+
+  h2 {
+    margin: 10px 0 8px;
+    font-size: 30px;
+  }
+
+  p {
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+}
+
+.method__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+
+  li {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+
+  span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+  }
+
+  strong {
+    font-family: var(--font-title);
+    font-size: 17px;
+  }
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 56px 0 22px;
+
+  h2 {
+    font-size: clamp(24px, 3vw, 30px);
+  }
+
+  p {
+    max-width: 62ch;
+    color: var(--muted);
+    font-size: 15px;
+  }
+}
+
+.section-head--stack {
+  flex-direction: column;
+}
+
+.cycle {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+
+  li {
+    padding: 14px;
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+
+  h3 {
+    margin: 6px 0;
+    font-size: 18px;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .hero,
+  .method {
+    grid-template-columns: 1fr;
+  }
+
+  .cycle {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .method__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cycle {
+    grid-template-columns: 1fr;
+  }
+}

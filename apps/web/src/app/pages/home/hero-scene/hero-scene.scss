@@ -1,0 +1,118 @@
+.scene {
+  padding: 12px 16px 14px;
+  border: var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--scene);
+
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  polygon {
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+}
+
+.plane {
+  fill: var(--scene-plane);
+}
+
+.grid {
+  stroke: var(--scene-grid);
+  stroke-width: 1;
+}
+
+.packet {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+// O pacote vai do bloco lilás (200, 200) ao verde (480, 150) e a resposta volta.
+.packet--req {
+  fill: var(--req);
+  animation: request 5s ease-in-out infinite;
+}
+
+.packet--res {
+  fill: var(--res);
+  opacity: 0;
+  animation: response 5s ease-in-out infinite;
+}
+
+@keyframes request {
+  0%,
+  10% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+
+  45% {
+    transform: translate(280px, -50px);
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    transform: translate(280px, -50px);
+    opacity: 0;
+  }
+}
+
+@keyframes response {
+  0%,
+  50% {
+    transform: translate(280px, -50px);
+    opacity: 0;
+  }
+
+  55% {
+    transform: translate(280px, -50px);
+    opacity: 1;
+  }
+
+  90% {
+    transform: translate(0, 0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+}
+
+// Sem animação: fica a imagem parada do canvas, com o pacote sobre o bloco lilás.
+@media (prefers-reduced-motion: reduce) {
+  .packet {
+    animation: none;
+  }
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  vertical-align: -1px;
+}
+
+.dot--req {
+  background: var(--req);
+}
+
+.dot--res {
+  background: var(--res);
+}
