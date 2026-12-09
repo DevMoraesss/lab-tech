@@ -220,6 +220,13 @@ code {
   font-family: var(--font-mono);
   font-size: 14px;
   line-height: 1.65;
+  scrollbar-color: var(--muted-2) var(--code-bg);
+
+  .line {
+    display: block;
+    min-height: 1.65em;
+    white-space: pre;
+  }
 
   .prompt {
     color: var(--ok);

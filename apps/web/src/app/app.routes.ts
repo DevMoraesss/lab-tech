@@ -12,6 +12,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/method/method-page').then((m) => m.MethodPage),
   },
   {
+    path: 'ambiente',
+    title: 'Preparar o ambiente · Lab Tech',
+    loadComponent: () => import('./pages/environment/environment-page').then((m) => m.EnvironmentPage),
+  },
+  {
     path: '**',
     title: 'Página não encontrada · Lab Tech',
     loadComponent: () => import('./pages/not-found/not-found-page').then((m) => m.NotFoundPage),
