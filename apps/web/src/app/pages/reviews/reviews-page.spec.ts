@@ -26,11 +26,13 @@ async function render() {
   });
   const fixture = TestBed.createComponent(ReviewsPage);
   const page = fixture.nativeElement as HTMLElement;
-  // Espera o progresso salvo entrar e o JSON das lições (import dinâmico) chegar.
+  // Espera o progresso salvo entrar e o JSON das lições (import dinâmico) chegar: até não haver nada
+  // "carregando" (aria-busy) na tela, com limite de 2 s para o teste não ficar preso.
   const settle = async () => {
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 100; i++) {
       await fixture.whenStable();
-      await new Promise((resolve) => setTimeout(resolve));
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      if (i > 1 && !page.querySelector('[aria-busy="true"]')) return;
     }
   };
   await settle();
