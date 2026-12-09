@@ -5,6 +5,7 @@
   "order": 3,
   "title": "Tipos de dados: por que “10” + “5” dá “105”?",
   "subtitle": "Siga quatro tipos de valor e veja o que muda quando o computador junta ou soma.",
+  "level": "Iniciante",
   "legend": {
     "request": "valor (dado)",
     "response": "resultado"
@@ -107,7 +108,7 @@
       "bool maiorDeIdade = true;",
       "Console.WriteLine(\"10\" + \"5\");  // 105",
       "Console.WriteLine(10 + 5);      // 15",
-      "idade = \"vinte\";                // erro!",
+      "// idade = \"vinte\";             // erro!",
       "int n = int.Parse(\"10\");        // 10"
     ],
     "py": [
@@ -144,7 +145,7 @@
       "let maiorDeIdade: boolean = true;",
       "console.log(\"10\" + \"5\");      // 105",
       "console.log(10 + 5);          // 15",
-      "idade = \"vinte\";              // erro: o TypeScript avisa",
+      "// idade = \"vinte\";           // erro: o TypeScript avisa",
       "const n = Number(\"10\");       // 10"
     ],
     "java": [

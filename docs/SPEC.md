@@ -51,12 +51,11 @@ Nesta fase, só **Aprender** e **Provas** funcionam. As outras abas aparecem com
 |---|---|
 | `AppShellComponent` | Cabeçalho (logo, abas, busca, tema), layout responsivo |
 | `TrackStagesComponent` | Etapas e cards de trilha (Início) |
-| `LessonPlayerComponent` | Motor da lição: recebe um `Lesson` e controla o passo atual |
-| `IsoSceneComponent` | Cena em **SVG** com `viewBox="0 0 680 430"` (escala sozinha no celular): plano em losango com grade, `IsoBlock` por nó, linhas, pacote, balão |
-| `IsoBlockComponent` | Cubo isométrico: 3 polígonos (topo, esquerda, direita) + rótulo |
+| `LessonPlayer` | Motor da lição: recebe um `Lesson` e controla o passo atual; desenha cabeçalho, métricas, stepper e atalhos de teclado |
+| `IsoScene` | Cena em **SVG** com `viewBox="0 0 680 430"` (escala sozinha no celular): plano em losango com grade, blocos isométricos (3 polígonos + rótulo), linhas, pacote, balão. A geometria fica em `scene-geometry.ts` (funções puras, testadas) |
 | `PacketAnimator` (serviço/signal) | `requestAnimationFrame`, posição por distância no `path`, pausa/repete, respeita `prefers-reduced-motion` |
-| `CodePanelComponent` | Abas das 6 linguagens, linhas numeradas, destaque, rodapé "Como rodar" (a linguagem escolhida fica salva para todas as lições) |
-| `StepperComponent`, `StepExplainComponent`, `QuizCardComponent`, `DebugCardComponent`, `MetricsRowComponent` | Partes da lição |
+| `CodePanel` + `CodeLangStore` | Abas das 6 linguagens, linhas numeradas, destaque, rodapé "Como rodar" (comandos de `ambiente.json`); a linguagem escolhida fica salva para todas as lições |
+| `StepPanel` | Painel ao lado da cena: explicação do passo, analogia, ideia-chave, vocabulário, Voltar/Próximo, teste rápido e "Se quebrar aqui" |
 | `MethodPageComponent`, `EnvironmentPageComponent` | Telas especiais |
 | `ProgressStore` | Signals + `localStorage` (Fase 3) e sincronização com a API (Fase 4) |
 

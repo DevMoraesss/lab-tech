@@ -5,6 +5,7 @@
   "order": 2,
   "title": "Variáveis: onde o programa guarda as coisas?",
   "subtitle": "Siga o placar de um jogo: criar, guardar, somar e mostrar.",
+  "level": "Iniciante",
   "legend": {
     "request": "valor (dado)",
     "response": "resultado"

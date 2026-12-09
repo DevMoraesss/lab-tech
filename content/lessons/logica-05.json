@@ -5,6 +5,7 @@
   "order": 5,
   "title": "Decisões: como o programa escolhe um caminho?",
   "subtitle": "Siga a idade de quem compra um ingresso de cinema por se, senão se e senão.",
+  "level": "Iniciante",
   "legend": {
     "request": "valor (dado)",
     "response": "resultado"

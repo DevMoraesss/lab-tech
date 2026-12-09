@@ -5,6 +5,7 @@
   "order": 7,
   "title": "Funções: como reaproveitar um pedaço de código?",
   "subtitle": "Siga duas notas entrando numa função e a média voltando pelo return.",
+  "level": "Iniciante",
   "legend": {
     "request": "valor (dado)",
     "response": "resultado"

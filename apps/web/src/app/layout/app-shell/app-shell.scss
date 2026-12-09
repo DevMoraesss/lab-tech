@@ -50,6 +50,7 @@
 }
 
 .tabs {
+  position: relative; // o texto escondido "(em breve)" é absolute: assim ele fica dentro da faixa que rola
   display: flex;
   gap: 6px;
 }

@@ -5,6 +5,7 @@
   "order": 1,
   "title": "O que é um algoritmo?",
   "subtitle": "Siga duas notas por um algoritmo que decide se o aluno passou, no fluxo e no código.",
+  "level": "Iniciante",
   "legend": {
     "request": "valor (dado)",
     "response": "resultado"

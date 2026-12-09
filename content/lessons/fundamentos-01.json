@@ -5,6 +5,7 @@
   "order": 1,
   "title": "O que acontece quando você aperta uma tecla?",
   "subtitle": "Siga a letra A do teclado até o arquivo salvo.",
+  "level": "Iniciante",
   "legend": {
     "request": "instrução ou dado",
     "response": "resultado"

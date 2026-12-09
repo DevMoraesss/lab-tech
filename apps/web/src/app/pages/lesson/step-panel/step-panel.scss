@@ -1,0 +1,207 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.explain {
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+
+  h2 {
+    font-size: 24px;
+    line-height: 1.2;
+  }
+}
+
+.explain__head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tag {
+  padding: 4px 9px;
+  border: var(--border);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.explain__text {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.box {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: var(--border);
+  border-radius: var(--radius);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.box__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.box--analogy {
+  background: var(--analogy-bg);
+
+  .box__label {
+    color: var(--analogy-ink);
+  }
+}
+
+.box--idea {
+  background: var(--idea-bg);
+  font-weight: 600;
+
+  .box__label {
+    color: var(--idea-ink);
+  }
+}
+
+.terms {
+  display: grid;
+  gap: 6px;
+
+  dl {
+    margin: 0;
+  }
+}
+
+.terms__title {
+  color: var(--muted-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.term {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1.5px dashed var(--rule);
+  font-size: 14px;
+
+  dt {
+    font-family: var(--font-mono);
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--muted);
+    text-align: right;
+  }
+}
+
+.explain__nav {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-btn {
+  flex: 1;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-weight: 700;
+  text-align: center;
+
+  &:disabled {
+    color: var(--muted-2);
+    cursor: default;
+    opacity: 0.6;
+  }
+}
+
+.nav-btn--next {
+  flex: 1.6;
+  background: var(--ok);
+}
+
+// ---------- Teste rápido e "se quebrar aqui" ----------
+
+.quiz,
+.debug {
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px;
+
+  h2 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+  }
+}
+
+.quiz__question {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.quiz__answer {
+  padding: 10px 12px;
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--res-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.quiz__btn {
+  justify-self: start;
+  background: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.debug {
+  background: var(--warn-bg);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.debug__item {
+  display: grid;
+  gap: 3px;
+}
+
+.debug__head {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+
+  a {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+  }
+}
+
+.debug__label {
+  color: var(--warn-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.debug__symptom {
+  font-weight: 600;
+}

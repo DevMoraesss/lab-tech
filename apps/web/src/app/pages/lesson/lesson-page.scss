@@ -1,0 +1,108 @@
+:host {
+  display: block;
+}
+
+// Como no canvas: lista da trilha à esquerda, lição no meio e painel do passo à direita.
+// Abaixo de 1280px a lista desce para depois da lição.
+.lesson-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'player'
+    'list';
+  gap: 20px;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 20px clamp(12px, 2vw, 20px) 60px;
+}
+
+.lesson-page__player {
+  grid-area: player;
+}
+
+.track-list {
+  grid-area: list;
+  display: grid;
+  gap: 6px;
+  align-self: start;
+  padding: 16px;
+}
+
+@media (min-width: 1280px) {
+  .lesson-page {
+    grid-template-columns: 260px minmax(0, 1fr);
+    grid-template-areas: 'list player';
+  }
+}
+
+.track-list__head {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  font-family: var(--font-mono);
+}
+
+.track-list__name {
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.track-list__items {
+  display: grid;
+  gap: 6px;
+}
+
+.track-list__item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 9px 10px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.35;
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--rule);
+  }
+
+  &.is-current {
+    border-color: var(--ink);
+    background: var(--ok-soft);
+  }
+}
+
+.track-list__head .mono-hint {
+  flex: none;
+  white-space: nowrap;
+}
+
+.track-list__number {
+  padding-top: 1px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.track-list__back {
+  margin-top: 10px;
+  padding: 10px;
+  border-top: 2px dashed var(--rule);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--ink);
+  }
+}
