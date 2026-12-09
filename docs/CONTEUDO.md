@@ -45,6 +45,7 @@ O conteúdo da plataforma **não fica no código nem no banco**. Ele fica em arq
 4. Se tiver código, escreva as 6 versões e preencha `highlight` de cada passo.
 5. Adicione o id em `content/lessons/index.json` (com `title` igual ao da lição e um `shortTitle`) e em `lessons` da trilha em `content/tracks.json`.
 6. Rode `npm run content:check` (valida o JSON contra o schema e confere ids de nós, caminhos e linhas destacadas).
+7. Pronto: a página `/licao/<id>` e a lista da trilha saem sozinhas do `index.json` no build. Não precisa mexer em rota nem em componente.
 
 ## Regras pedagógicas (valem para todo conteúdo)
 
