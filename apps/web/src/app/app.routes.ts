@@ -29,6 +29,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/lesson/lesson-page').then((m) => m.LessonPage),
   },
   {
+    path: 'provas',
+    title: 'Provas · Lab Tech',
+    loadComponent: () => import('./pages/reviews/reviews-page').then((m) => m.ReviewsPage),
+  },
+  {
     path: '**',
     title: 'Página não encontrada · Lab Tech',
     loadComponent: () => import('./pages/not-found/not-found-page').then((m) => m.NotFoundPage),
