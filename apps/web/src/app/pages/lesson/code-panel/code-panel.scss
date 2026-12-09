@@ -1,0 +1,127 @@
+:host {
+  display: block;
+}
+
+.panel {
+  overflow: hidden;
+  border: var(--border);
+  border-radius: 14px;
+  background: var(--code-bg);
+  color: var(--rule);
+  font-family: var(--font-mono);
+}
+
+.panel__bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  padding: 8px;
+  border-bottom: 2px solid var(--code-rule);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tab {
+  min-height: var(--touch);
+  padding: 0 14px;
+  border: 2px solid var(--muted-2);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ground);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--rule);
+  }
+
+  &[aria-selected='true'] {
+    border-color: var(--yellow);
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  &:focus-visible {
+    outline-color: var(--yellow);
+  }
+}
+
+.hint {
+  margin-left: auto;
+  padding-right: 6px;
+  font-size: 12px;
+}
+
+.lines {
+  padding: 10px 0;
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.7;
+  scrollbar-color: var(--muted-2) var(--code-bg);
+
+  &:focus-visible {
+    outline-color: var(--yellow);
+    outline-offset: -3px;
+  }
+}
+
+.line {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  min-width: 100%;
+  padding: 0 14px 0 10px;
+  border-left: 4px solid transparent;
+
+  &.is-active {
+    border-left-color: var(--ok);
+    background: var(--code-active);
+
+    .line__text {
+      color: var(--paper);
+    }
+  }
+}
+
+.line__number {
+  flex: none;
+  width: 18px;
+  color: var(--scene-line);
+  text-align: right;
+  user-select: none;
+}
+
+.line__text {
+  min-height: 1.7em;
+  white-space: pre;
+}
+
+.panel__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-top: 2px solid var(--code-rule);
+  font-size: 12px;
+
+  a {
+    color: var(--ok);
+
+    &:focus-visible {
+      outline-color: var(--yellow);
+    }
+  }
+}
+
+.run {
+  color: var(--yellow);
+}

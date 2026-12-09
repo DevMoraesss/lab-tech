@@ -1,0 +1,40 @@
+<div class="panel">
+  <div class="panel__bar">
+    <div class="tabs" role="tablist" aria-label="Linguagem do código">
+      @for (item of langs(); track item[0]) {
+        <button
+          #tab
+          type="button"
+          role="tab"
+          class="tab"
+          [id]="'code-tab-' + item[0]"
+          aria-controls="code-lines"
+          [attr.aria-selected]="item[0] === lang()"
+          [attr.tabindex]="item[0] === lang() ? 0 : -1"
+          (click)="choose(item[0])"
+          (keydown)="onTabKeydown($event)"
+        >
+          {{ item[1] }}
+        </button>
+      }
+    </div>
+    <span class="hint">linha destacada = rodando agora</span>
+  </div>
+
+  <div class="lines" id="code-lines" role="tabpanel" [attr.aria-labelledby]="'code-tab-' + lang()" tabindex="0">
+    @for (line of lines(); track line.number) {
+      <div class="line" [class.is-active]="line.active">
+        <span class="line__number" aria-hidden="true">{{ line.number }}</span>
+        @if (line.active) {
+          <span class="visually-hidden">linha destacada: </span>
+        }
+        <code class="line__text">{{ line.text }}</code>
+      </div>
+    }
+  </div>
+
+  <div class="panel__foot">
+    <span>Como rodar: <span class="run">{{ runHint() }}</span></span>
+    <a routerLink="/ambiente">Preparar o ambiente →</a>
+  </div>
+</div>
