@@ -6,7 +6,7 @@ O conteúdo da plataforma **não fica no código nem no banco**. Ele fica em arq
 
 | Arquivo | O que tem |
 |---|---|
-| `content/tracks.json` | As 5 etapas + bloco "Sempre junto", com as 31 trilhas (código, título, descrição, cor e ids das lições já prontas). Também traz os 6 passos do método e o ciclo de cada lição. |
+| `content/tracks.json` | As 5 etapas + bloco "Sempre junto", com as 31 trilhas (código, título, descrição, cor e ids das lições já prontas). Também traz os 6 passos do método e o ciclo de cada lição. Campos opcionais da trilha: `complete: true` (selo "trilha completa") e `route` (tela especial no lugar das lições, ex.: `"/ambiente"`). Formato em `content/schema/tracks.ts`. |
 | `content/lessons/index.json` | Lista de todas as lições (id, trilha, ordem, título). |
 | `content/lessons/<id>.json` | Uma lição completa. Formato em `content/schema/lesson.ts`. |
 | `content/metodo.json` | A tela "Pense como dev": 6 passos, modos Criar/Alterar/Debugar com perguntas e exemplos resolvidos, "Siga o dado" e regras de ouro. |

@@ -1,0 +1,64 @@
+<div class="page">
+  <section class="hero">
+    <div>
+      <span class="pill" style="background: var(--yellow)">Do zero · sem pressupostos</span>
+      <h1>Veja a informação se mover.<br />Depois, entenda o porquê.</h1>
+      <p class="lead">
+        Cada lição mostra, passo a passo e em 3D, como os dados vão e voltam dentro de um código, de um sistema ou de
+        uma rede. Você não precisa saber nada antes: a gente começa do começo.
+      </p>
+      <p class="actions">
+        <a class="btn btn--primary" [routerLink]="startLink">Começar pelo começo →</a>
+        <a class="btn" routerLink="/" fragment="trilhas">Escolher uma trilha</a>
+      </p>
+    </div>
+    <app-hero-scene />
+  </section>
+
+  <section class="method" aria-labelledby="metodo-titulo">
+    <div>
+      <span class="mono-label">Em todas as trilhas</span>
+      <h2 id="metodo-titulo">Pense como dev</h2>
+      <p>
+        Um roteiro de 6 passos para criar, alterar ou debugar qualquer coisa. Você vai praticar esse roteiro em toda
+        lição, até virar hábito.
+      </p>
+      <a class="btn" routerLink="/metodo">Ver o método →</a>
+    </div>
+    <ol class="method__steps">
+      @for (step of method; track step.name; let i = $index) {
+        <li [style.background]="step.color">
+          <span>0{{ i + 1 }}</span>
+          <strong>{{ step.name }}</strong>
+        </li>
+      }
+    </ol>
+  </section>
+
+  <section id="trilhas" aria-labelledby="trilhas-titulo">
+    <header class="section-head">
+      <h2 id="trilhas-titulo">Trilhas, na ordem recomendada</h2>
+      <span class="mono-hint">cada etapa usa o que você aprendeu na anterior</span>
+    </header>
+    <app-track-stages [stages]="stages" />
+  </section>
+
+  <section aria-labelledby="ciclo-titulo">
+    <header class="section-head section-head--stack">
+      <h2 id="ciclo-titulo">Como cada lição funciona</h2>
+      <p>
+        O mesmo ciclo em todas as trilhas, para você saber sempre o que vem a seguir: ver antes de ler, uma ideia por
+        vez, praticar e depois lembrar sem olhar.
+      </p>
+    </header>
+    <ol class="cycle">
+      @for (item of cycle; track item.tag) {
+        <li [style.background]="item.color">
+          <span class="mono-label">{{ item.tag }}</span>
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+</div>

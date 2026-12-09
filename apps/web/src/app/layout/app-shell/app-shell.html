@@ -1,0 +1,51 @@
+<a class="skip-link" href="#conteudo" (click)="skipToContent($event)">Pular para o conteúdo</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" routerLink="/">
+      <svg class="brand__logo" viewBox="0 0 32 32" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+          <path d="M16 4 28 10 16 16 4 10Z" fill="#d6ebc9" />
+          <path d="M4 10 16 16v12L4 22Z" fill="#9fcb98" />
+          <path d="M28 10 16 16v12l12-6Z" fill="#6fa872" />
+        </g>
+      </svg>
+      <span>Lab Tech</span>
+    </a>
+
+    <nav class="tabs" aria-label="Seções">
+      <a class="tab is-active" routerLink="/">Aprender</a>
+      @for (tab of soonTabs; track tab) {
+        <span class="tab tab--soon" aria-disabled="true" title="Em breve">
+          {{ tab }}<span class="visually-hidden"> (em breve)</span>
+        </span>
+      }
+    </nav>
+
+    <div class="tools">
+      <label class="search" title="Busca: em breve">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span class="visually-hidden">Buscar lições e conceitos (em breve)</span>
+        <input type="search" placeholder="Buscar lições e conceitos…" disabled />
+      </label>
+      <button class="icon-btn" type="button" disabled aria-label="Tema escuro (em breve)" title="Tema escuro: em breve">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo" #main tabindex="-1">
+  <router-outlet />
+</main>

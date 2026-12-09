@@ -20,7 +20,8 @@
           "title": "Preparar o ambiente",
           "description": "Instale Python, C#, Node/TypeScript, Java e C/C++ no Windows, macOS ou Linux.",
           "color": null,
-          "lessons": []
+          "lessons": [],
+          "route": "/ambiente"
         },
         {
           "code": "CLI",
@@ -56,6 +57,7 @@
           "title": "Lógica de programação",
           "description": "Algoritmos, variáveis, decisões, repetições e fluxo, em 6 linguagens.",
           "color": null,
+          "complete": true,
           "lessons": [
             "logica-01",
             "logica-02",

@@ -1,0 +1,34 @@
+@for (stage of view(); track stage.tag; let i = $index) {
+  <section class="stage" [attr.aria-labelledby]="'etapa-' + i">
+    <header class="stage__head">
+      <span class="stage__tag" [style.background]="stage.color">{{ stage.tag }}</span>
+      <h3 [id]="'etapa-' + i">{{ stage.name }}</h3>
+      <p>{{ stage.description }}</p>
+    </header>
+
+    <ul class="tracks">
+      @for (track of stage.tracks; track track.code) {
+        <li>
+          <ng-template #body>
+            <span class="track__top">
+              <span class="track__code">{{ track.code }}</span>
+              <span class="track__status" [class.is-open]="track.status.open">{{ track.status.label }}</span>
+            </span>
+            <h4>{{ track.title }}</h4>
+            <p>{{ track.description }}</p>
+          </ng-template>
+
+          @if (track.status.link; as link) {
+            <a class="track track--link" [routerLink]="link">
+              <ng-container [ngTemplateOutlet]="body" />
+            </a>
+          } @else {
+            <div class="track">
+              <ng-container [ngTemplateOutlet]="body" />
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  </section>
+}

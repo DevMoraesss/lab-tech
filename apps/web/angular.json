@@ -30,7 +30,12 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"],
+            "styles": [
+              "@fontsource-variable/space-grotesk/index.css",
+              "@fontsource-variable/inter/index.css",
+              "@fontsource-variable/jetbrains-mono/index.css",
+              "src/styles.scss"
+            ],
             "server": "src/main.server.ts",
             "outputMode": "static",
             "security": {

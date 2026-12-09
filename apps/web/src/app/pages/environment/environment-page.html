@@ -1,0 +1,124 @@
+<div class="page">
+  <span class="pill" style="background: var(--teal)">Env · antes de escrever código</span>
+  <h1 class="page-title">Preparar o ambiente</h1>
+  <p class="lead">
+    Para programar você precisa de três coisas: um editor (onde escreve), um terminal (onde dá comandos) e a ferramenta
+    da linguagem, que transforma seu texto em algo que a CPU executa. Escolha seu sistema e a linguagem: os comandos
+    abaixo mudam sozinhos.
+  </p>
+
+  <div class="pickers">
+    <div>
+      <span class="mono-label picker-label" id="rotulo-sistema">1 · Seu sistema</span>
+      <div class="options" role="group" aria-labelledby="rotulo-sistema">
+        @for (item of osList; track item[0]) {
+          <button
+            type="button"
+            class="choice choice--os"
+            [attr.aria-pressed]="item[0] === os()"
+            (click)="os.set(item[0])"
+          >
+            {{ item[1] }}
+          </button>
+        }
+      </div>
+    </div>
+    <div>
+      <span class="mono-label picker-label" id="rotulo-ferramenta">2 · O que instalar</span>
+      <div class="options" role="group" aria-labelledby="rotulo-ferramenta">
+        @for (item of toolList; track item[0]) {
+          <button
+            type="button"
+            class="choice choice--tool"
+            [attr.aria-pressed]="item[0] === tool()"
+            (click)="tool.set(item[0])"
+          >
+            {{ item[1] }}
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <section class="install card" aria-labelledby="titulo-instalar">
+      <header class="install__head">
+        <h2 id="titulo-instalar">{{ title() }}</h2>
+        <span class="mono-hint">{{ stepCount() }} · digite no terminal</span>
+      </header>
+
+      <ol class="install__steps">
+        @for (step of steps(); track $index; let i = $index) {
+          <li>
+            <span class="step-number" style="background: var(--yellow)">{{ i + 1 }}</span>
+            <div class="install__body">
+              <h3>{{ step.t }}</h3>
+              @if (step.cmds.length) {
+                <div class="code-block">
+                  @for (cmd of step.cmds; track $index) {
+                    <code class="line"><span class="prompt" aria-hidden="true">$ </span>{{ cmd }}</code>
+                  }
+                </div>
+              }
+              @if (step.note) {
+                <p class="note">{{ step.note }}</p>
+              }
+            </div>
+          </li>
+        }
+      </ol>
+
+      <div class="hello">
+        <h3 class="mono-label">Teste: seu primeiro programa</h3>
+        <p>
+          Crie o arquivo <code>{{ hello().file }}</code> no VS Code com o conteúdo abaixo e rode no terminal, na mesma
+          pasta:
+        </p>
+        <div class="code-block">
+          @for (line of hello().code; track $index) {
+            <code class="line">{{ line }}</code>
+          }
+        </div>
+        <div class="code-block">
+          @for (cmd of run(); track $index) {
+            <code class="line"><span class="prompt" aria-hidden="true">$ </span>{{ cmd }}</code>
+          }
+        </div>
+        <p class="note">{{ hello().note }}</p>
+      </div>
+    </section>
+
+    <div class="side">
+      <section class="pipeline card" aria-labelledby="titulo-cpu">
+        <header class="pipeline__head">
+          <h2 id="titulo-cpu" class="mono-label">Do seu código até a CPU</h2>
+          <span class="kind">{{ pipelineInfo().kind }}</span>
+        </header>
+        <ol class="pipeline__steps">
+          @for (step of pipeline(); track $index) {
+            <li [style.background]="step.color">
+              <strong>{{ step.name }}</strong>
+              @if (step.what) {
+                <span>{{ step.what }}</span>
+              }
+            </li>
+          }
+        </ol>
+        <p>{{ pipelineInfo().theory }}</p>
+        <p class="typing"><strong>Tipagem:</strong> {{ pipelineInfo().typing }}</p>
+      </section>
+
+      <section class="trouble" aria-labelledby="titulo-quebrar">
+        <h2 id="titulo-quebrar" class="mono-label">Pense como dev · Se quebrar aqui</h2>
+        <dl>
+          @for (item of trouble(); track item[0]) {
+            <div>
+              <dt>{{ item[0] }}</dt>
+              <dd>{{ item[1] }}</dd>
+            </div>
+          }
+        </dl>
+      </section>
+    </div>
+  </div>
+</div>
