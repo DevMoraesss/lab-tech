@@ -21,10 +21,18 @@ export class StepPanel {
   readonly nextStep = input<Step | null>(null);
   readonly nextLesson = input<LessonIndexEntry | null>(null); // no último passo, o botão leva à próxima lição
   readonly trackLink = input.required<string>();
+  readonly reviewNote = input<string | null>(null); // quando a pergunta volta na aba Provas
   readonly go = output<number>(); // pede para ir a outro passo (Voltar/Próximo)
+  readonly quizRevealed = output(); // abriu a resposta: a pergunta entra na fila de revisões
 
   protected readonly tagColor = computed(() => stepTagColor(this.step().tag, this.step().kind));
 
   // A resposta do teste rápido fica escondida a cada passo novo.
   protected readonly revealed = linkedSignal(() => (this.step(), false));
+
+  protected toggleAnswer(): void {
+    const show = !this.revealed();
+    this.revealed.set(show);
+    if (show) this.quizRevealed.emit();
+  }
 }

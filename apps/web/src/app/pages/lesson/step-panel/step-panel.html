@@ -48,9 +48,14 @@
   @if (revealed()) {
     <p class="quiz__answer">{{ step().quiz.answer }}</p>
   }
-  <button type="button" class="btn quiz__btn" [attr.aria-expanded]="revealed()" (click)="revealed.set(!revealed())">
+  <button type="button" class="btn quiz__btn" [attr.aria-expanded]="revealed()" (click)="toggleAnswer()">
     {{ revealed() ? 'Esconder resposta' : 'Mostrar resposta' }}
   </button>
+  <div role="status">
+    @if (revealed() && reviewNote()) {
+      <p class="quiz__note">{{ reviewNote() }}</p>
+    }
+  </div>
 </section>
 
 <section class="card debug" aria-labelledby="debug-title">

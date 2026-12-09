@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import logica05 from '@content/lessons/logica-05.json';
 import type { Lesson } from '@content/schema/lesson';
+import { NOW } from '../../../shared/progress/progress-store';
 import { LessonPlayer } from './lesson-player';
 
 // O import de JSON vê os pares de scene.links como listas; o formato é garantido pelo content:check.
@@ -12,7 +13,10 @@ async function render(reducedMotion = false) {
   vi.stubGlobal('requestAnimationFrame', () => 0);
   vi.stubGlobal('cancelAnimationFrame', () => undefined);
   vi.stubGlobal('matchMedia', () => ({ matches: reducedMotion, addEventListener: () => undefined }));
-  TestBed.configureTestingModule({ imports: [LessonPlayer], providers: [provideRouter([])] });
+  TestBed.configureTestingModule({
+    imports: [LessonPlayer],
+    providers: [provideRouter([]), { provide: NOW, useValue: () => new Date(2026, 11, 9, 10) }],
+  });
   const fixture = TestBed.createComponent(LessonPlayer);
   fixture.componentRef.setInput('lesson', lesson);
   fixture.componentRef.setInput('trackSize', 8);
@@ -84,6 +88,34 @@ describe('LessonPlayer', () => {
     TestBed.resetTestingModule();
     const again = await render();
     expect(again.text('.line__text')).toBe('idade = int(input())');
+  });
+
+  it('reabre no passo onde o aluno parou e guarda cada passo novo', async () => {
+    const saved = { version: 1, lang: null, os: null, lessons: { 'logica-05': { step: 4, total: 8, done: false } }, reviews: {} };
+    localStorage.setItem('labtech.progress', JSON.stringify(saved));
+    const { text, press } = await render();
+    expect(text('.explain h2')).toBe('Segunda pergunta: idade >= 60?');
+
+    await press('ArrowRight');
+    expect(JSON.parse(localStorage.getItem('labtech.progress')!).lessons['logica-05']).toEqual({ step: 5, total: 8, done: false });
+  });
+
+  it('lição já concluída reabre no passo 1', async () => {
+    const saved = { version: 1, lang: null, os: null, lessons: { 'logica-05': { step: 6, total: 8, done: true } }, reviews: {} };
+    localStorage.setItem('labtech.progress', JSON.stringify(saved));
+    const { text } = await render();
+    expect(text('.explain h2')).toBe('Decidir: o programa escolhe um caminho');
+  });
+
+  it('mostrar a resposta põe a pergunta na fila de revisões de amanhã e avisa', async () => {
+    const { fixture, page, text } = await render();
+    expect(text('.quiz__note')).toBeUndefined();
+    (page.querySelector('.quiz__btn') as HTMLButtonElement).click();
+    await fixture.whenStable();
+
+    expect(text('.quiz__note')).toBe('Está nas suas revisões: volta amanhã, na aba Provas.');
+    const review = JSON.parse(localStorage.getItem('labtech.progress')!).reviews['logica-05#1'];
+    expect(review).toEqual({ lessonId: 'logica-05', step: 1, stage: 0, due: '2026-12-10', since: '2026-12-09' });
   });
 
   it('com "reduzir movimento", o pacote fica parado no destino e não há Pausar/Repetir', async () => {
