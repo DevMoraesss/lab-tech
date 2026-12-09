@@ -54,10 +54,11 @@ Nesta fase, só **Aprender** e **Provas** funcionam. As outras abas aparecem com
 | `LessonPlayer` | Motor da lição: recebe um `Lesson` e controla o passo atual; desenha cabeçalho, métricas, stepper e atalhos de teclado |
 | `IsoScene` | Cena em **SVG** com `viewBox="0 0 680 430"` (escala sozinha no celular): plano em losango com grade, blocos isométricos (3 polígonos + rótulo), linhas, pacote, balão. A geometria fica em `scene-geometry.ts` (funções puras, testadas) |
 | `PacketAnimator` (serviço/signal) | `requestAnimationFrame`, posição por distância no `path`, pausa/repete, respeita `prefers-reduced-motion` |
-| `CodePanel` + `CodeLangStore` | Abas das 6 linguagens, linhas numeradas, destaque, rodapé "Como rodar" (comandos de `ambiente.json`); a linguagem escolhida fica salva para todas as lições |
+| `CodePanel` | Abas das 6 linguagens, linhas numeradas, destaque, rodapé "Como rodar" (comandos de `ambiente.json`); a linguagem escolhida fica salva (`ProgressStore`) para todas as lições |
 | `StepPanel` | Painel ao lado da cena: explicação do passo, analogia, ideia-chave, vocabulário, Voltar/Próximo, teste rápido e "Se quebrar aqui" |
 | `MethodPageComponent`, `EnvironmentPageComponent` | Telas especiais |
-| `ProgressStore` | Signals + `localStorage` (Fase 3) e sincronização com a API (Fase 4) |
+| `ProgressStore` | Signals + `localStorage` numa chave só (`labtech.progress`, com número de versão): onde o aluno parou em cada lição, lições concluídas, fila de revisões, linguagem e sistema. As contas (dias, D+1 → D+30, leitura do salvo) ficam em `progress.ts`, funções puras testadas. Sincronização com a API na Fase 4 |
+| `ReviewsPage` | `/provas`: as perguntas vencidas, uma por vez, com "Lembrei" e "Não lembrei", e a fila por etapa |
 
 **Atalhos de teclado na lição:** ← → mudam o passo, `R` repete, `Espaço` pausa. Mas só quando o foco não está num campo de texto.
 
@@ -103,6 +104,11 @@ Nesta fase, só **Aprender** e **Provas** funcionam. As outras abas aparecem com
 ### Fase 3: progresso e Provas (sem login)
 - `ProgressStore` no `localStorage`: último passo por lição, lições concluídas, linguagem e sistema preferidos.
 - Provas: cada quiz respondido entra numa fila de revisão (D+1, D+3, D+7, D+30). O aluno marca "lembrei" ou "não lembrei" (não lembrei = volta para D+1).
+- Regras decididas em 09/12/2026:
+  - "Respondido" = o aluno clicou em "Mostrar resposta" no teste rápido. A pergunta entra para amanhã (D+1); abrir de novo não muda a data.
+  - "Lembrei" sobe uma etapa. A próxima revisão fica à mesma distância do calendário original (D+1 → D+3 = 2 dias, D+3 → D+7 = 4, D+7 → D+30 = 23), contada do dia da revisão, para quem revisa atrasado não receber a próxima já vencida. Depois da D+30, a pergunta fica dominada e sai da fila.
+  - Lição concluída = o aluno chegou ao último passo. A lição reabre no passo onde parou; se já foi concluída, reabre no passo 1.
+  - O HTML do build sai sem progresso; o salvo entra logo depois que a página carrega.
 - **Pronto quando:** recarregar a página mantém o progresso; a tela `/provas` mostra as revisões do dia.
 
 ### Fase 4: backend + login (ver `AUTH-SEGURANCA.md`)

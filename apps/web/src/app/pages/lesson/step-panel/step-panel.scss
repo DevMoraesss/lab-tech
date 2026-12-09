@@ -170,6 +170,13 @@
   font-weight: 700;
 }
 
+.quiz__note {
+  color: var(--ok-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
 .debug {
   background: var(--warn-bg);
   font-size: 14px;

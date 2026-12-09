@@ -3,7 +3,7 @@ import { RouterLink } from '@angular/router';
 import ambienteJson from '@content/ambiente.json';
 import type { EnvironmentContent, ToolKey } from '@content/schema/environment';
 import type { CodeLang } from '@content/schema/lesson';
-import { CodeLangStore } from '../../../shared/code-lang-store';
+import { ProgressStore } from '../../../shared/progress/progress-store';
 
 const environment = ambienteJson as EnvironmentContent;
 
@@ -41,7 +41,7 @@ export class CodePanel {
   readonly code = input.required<Partial<Record<CodeLang, string[]>>>();
   readonly highlight = input.required<Partial<Record<CodeLang, number[]>>>();
 
-  private readonly store = inject(CodeLangStore);
+  private readonly store = inject(ProgressStore);
   private readonly tabs = viewChildren<ElementRef<HTMLButtonElement>>('tab');
 
   protected readonly langs = computed(() => LANG_LABELS.filter(([key]) => this.code()[key]));
@@ -60,7 +60,7 @@ export class CodePanel {
   protected readonly runHint = computed(() => runHint(this.lang()));
 
   protected choose(lang: CodeLang): void {
-    this.store.choose(lang);
+    this.store.setLang(lang);
   }
 
   // Teclado nas abas, igual ao da tela do método: ← → andam (dando a volta), Home e End vão às pontas.

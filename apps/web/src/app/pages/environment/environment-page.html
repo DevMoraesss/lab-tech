@@ -16,7 +16,7 @@
             type="button"
             class="choice choice--os"
             [attr.aria-pressed]="item[0] === os()"
-            (click)="os.set(item[0])"
+            (click)="chooseOs(item[0])"
           >
             {{ item[1] }}
           </button>

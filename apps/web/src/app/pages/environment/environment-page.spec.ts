@@ -6,6 +6,8 @@ import { EnvironmentPage } from './environment-page';
 const content = ambienteJson as EnvironmentContent;
 
 describe('EnvironmentPage', () => {
+  afterEach(() => localStorage.clear());
+
   async function render() {
     const fixture = TestBed.createComponent(EnvironmentPage);
     await fixture.whenStable();
@@ -24,6 +26,17 @@ describe('EnvironmentPage', () => {
     expect(text('.install__head h2')).toBe('Base: VS Code + Git no Windows');
     expect(text('.install__head .mono-hint')).toBe('3 passos · digite no terminal');
     expect(text('.install__steps')).toContain('winget install Git.Git');
+  });
+
+  it('lembra o sistema escolhido na próxima visita', async () => {
+    const first = await render();
+    first.button('Linux (Ubuntu/Debian)').click();
+    await first.fixture.whenStable();
+
+    TestBed.resetTestingModule();
+    const again = await render();
+    expect(again.button('Linux (Ubuntu/Debian)').getAttribute('aria-pressed')).toBe('true');
+    expect(again.text('.install__head h2')).toBe('Base: VS Code + Git no Linux (Ubuntu/Debian)');
   });
 
   it('troca os comandos ao escolher macOS e Python', async () => {

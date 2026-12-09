@@ -13,13 +13,19 @@
       <span>Lab Tech</span>
     </a>
 
-    <nav class="tabs" aria-label="Seções">
-      <a class="tab is-active" routerLink="/">Aprender</a>
+    <nav class="tabs" aria-label="Seções" #tabs>
+      <a class="tab" routerLink="/" [class.is-active]="!onReviews()">Aprender</a>
       @for (tab of soonTabs; track tab) {
         <span class="tab tab--soon" aria-disabled="true" title="Em breve">
           {{ tab }}<span class="visually-hidden"> (em breve)</span>
         </span>
       }
+      <a class="tab" routerLink="/provas" [class.is-active]="onReviews()" [attr.aria-current]="onReviews() ? 'page' : null">
+        Provas
+        @if (dueCount() > 0) {
+          <span class="tab__badge">{{ dueCount() }}<span class="visually-hidden"> para revisar hoje</span></span>
+        }
+      </a>
     </nav>
 
     <div class="tools">

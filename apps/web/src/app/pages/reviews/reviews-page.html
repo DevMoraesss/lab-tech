@@ -1,0 +1,93 @@
+<div class="page">
+  <p class="mono-label">Provas · revisão espaçada</p>
+  <h1 class="page-title">Revisões do dia</h1>
+  <p class="lead">
+    As perguntas do teste rápido que você abriu nas lições voltam aqui em D+1, D+3, D+7 e D+30. Responda de cabeça
+    antes de mostrar a resposta.
+  </p>
+
+  <div class="grid">
+    <div>
+      @if (!store.loaded()) {
+        <div class="card state" aria-busy="true">
+          <p>Carregando suas revisões…</p>
+        </div>
+      } @else if (current(); as c) {
+        <section class="card review" aria-labelledby="review-question">
+          <div class="review__top">
+            <span class="mono-label">Pergunta {{ answered() + 1 }} de {{ sessionTotal() }}</span>
+            <span class="review__stage">revisão {{ c.stage }}</span>
+          </div>
+          <div class="review__bar" aria-hidden="true">
+            <span [style.width.%]="(answered() / sessionTotal()) * 100"></span>
+          </div>
+          <p class="review__from">
+            <a [routerLink]="['/licao', c.item.lessonId]">
+              {{ c.entry?.trackCode }} · Lição {{ c.number }} · {{ c.entry?.shortTitle }}
+            </a>
+            <span class="mono-hint">passo {{ c.item.step }}</span>
+          </p>
+
+          @if (c.quiz; as quiz) {
+            <h2 id="review-question" tabindex="-1" #focus>{{ quiz.question }}</h2>
+            @if (revealed()) {
+              <p class="review__answer" tabindex="-1" #answerText>{{ quiz.answer }}</p>
+              <p class="review__ask">Você lembrou da resposta antes de abrir?</p>
+              <div class="review__actions">
+                <button type="button" class="btn btn--primary" (click)="answer(true)">
+                  Lembrei <span class="review__when">· {{ c.ifRemembered }}</span>
+                </button>
+                <button type="button" class="btn" (click)="answer(false)">
+                  Não lembrei <span class="review__when">· volta amanhã</span>
+                </button>
+              </div>
+            } @else {
+              <button type="button" class="btn btn--primary review__show" (click)="reveal()">Mostrar resposta</button>
+            }
+          } @else {
+            <p id="review-question" aria-busy="true">Carregando a pergunta…</p>
+          }
+        </section>
+      } @else {
+        <section class="card state" aria-labelledby="state-title">
+          @if (answered() > 0) {
+            <h2 id="state-title" tabindex="-1" #focus>Revisões de hoje concluídas</h2>
+            <p>Lembrei: {{ tally().remembered }} · Não lembrei: {{ tally().forgot }}</p>
+          } @else if (queue().total > 0) {
+            <h2 id="state-title" tabindex="-1" #focus>Nada para revisar hoje</h2>
+          } @else {
+            <h2 id="state-title" tabindex="-1" #focus>Você ainda não tem revisões</h2>
+            <p>
+              Em cada passo de uma lição, tente responder o teste rápido de cabeça e depois clique em "Mostrar
+              resposta". A pergunta volta aqui no dia seguinte.
+            </p>
+            <a class="btn btn--primary" routerLink="/" fragment="trilhas">Escolher uma trilha</a>
+          }
+          @if (nextText(); as next) {
+            <p class="state__next">Próxima revisão: {{ next }}.</p>
+          } @else if (queue().total > 0) {
+            <p>Você domina todas as perguntas que abriu. Estude uma lição nova para ter mais revisões.</p>
+          }
+        </section>
+      }
+      <p class="feedback" role="status">{{ feedback() }}</p>
+    </div>
+
+    <aside class="card queue" aria-labelledby="queue-title">
+      <h2 id="queue-title" class="mono-label">Sua fila</h2>
+      <dl class="queue__list">
+        @for (stage of queue().stages; track stage.label) {
+          <div>
+            <dt>próxima {{ stage.label }}</dt>
+            <dd>{{ stage.count }}</dd>
+          </div>
+        }
+        <div class="is-mastered">
+          <dt>dominadas</dt>
+          <dd>{{ queue().mastered }}</dd>
+        </div>
+      </dl>
+      <p class="queue__how">Lembrei: a pergunta sobe uma etapa. Não lembrei: volta para a D+1, amanhã.</p>
+    </aside>
+  </div>
+</div>
