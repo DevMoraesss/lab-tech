@@ -3,60 +3,70 @@
     "id": "fundamentos-01",
     "trackCode": "FUN",
     "order": 1,
-    "title": "O que acontece quando você aperta uma tecla?"
+    "title": "O que acontece quando você aperta uma tecla?",
+    "shortTitle": "O que acontece quando você aperta uma tecla"
   },
   {
     "id": "redes-01",
     "trackCode": "NET",
     "order": 1,
-    "title": "O que acontece quando você digita um endereço?"
+    "title": "O que acontece quando você digita um endereço?",
+    "shortTitle": "O que acontece quando você digita um endereço"
   },
   {
     "id": "logica-01",
     "trackCode": "LOG",
     "order": 1,
-    "title": "O que é um algoritmo?"
+    "title": "O que é um algoritmo?",
+    "shortTitle": "O que é um algoritmo"
   },
   {
     "id": "logica-02",
     "trackCode": "LOG",
     "order": 2,
-    "title": "Variáveis: onde o programa guarda as coisas?"
+    "title": "Variáveis: onde o programa guarda as coisas?",
+    "shortTitle": "Variáveis: caixas com nome"
   },
   {
     "id": "logica-03",
     "trackCode": "LOG",
     "order": 3,
-    "title": "Tipos de dados: por que “10” + “5” dá “105”?"
+    "title": "Tipos de dados: por que “10” + “5” dá “105”?",
+    "shortTitle": "Tipos de dados"
   },
   {
     "id": "logica-04",
     "trackCode": "LOG",
     "order": 4,
-    "title": "Operadores: em que ordem o computador faz a conta?"
+    "title": "Operadores: em que ordem o computador faz a conta?",
+    "shortTitle": "Operadores e expressões"
   },
   {
     "id": "logica-05",
     "trackCode": "LOG",
     "order": 5,
-    "title": "Decisões: como o programa escolhe um caminho?"
+    "title": "Decisões: como o programa escolhe um caminho?",
+    "shortTitle": "Decisões: se e senão"
   },
   {
     "id": "logica-06",
     "trackCode": "LOG",
     "order": 6,
-    "title": "Repetição: como repetir sem copiar código?"
+    "title": "Repetição: como repetir sem copiar código?",
+    "shortTitle": "Repetição: enquanto e para"
   },
   {
     "id": "logica-07",
     "trackCode": "LOG",
     "order": 7,
-    "title": "Funções: como reaproveitar um pedaço de código?"
+    "title": "Funções: como reaproveitar um pedaço de código?",
+    "shortTitle": "Funções: blocos reutilizáveis"
   },
   {
     "id": "logica-08",
     "trackCode": "LOG",
     "order": 8,
-    "title": "Do problema ao código: fluxograma e pseudocódigo"
+    "title": "Do problema ao código: fluxograma e pseudocódigo",
+    "shortTitle": "Fluxogramas e pseudocódigo"
   }
 ]

@@ -9,6 +9,7 @@ export interface LessonIndexEntry {
   trackCode: string;   // ex.: "LOG" (ver content/tracks.json)
   order: number;       // posição dentro da trilha (1..n)
   title: string;
+  shortTitle: string;  // título curto da lista de lições da trilha, ex.: "Decisões: se e senão"
 }
 
 export interface Lesson {
@@ -18,6 +19,7 @@ export interface Lesson {
   order: number;
   title: string;       // a pergunta-gancho da lição
   subtitle: string;
+  level: string;       // selo de nível no cabeçalho, ex.: "Iniciante"
   legend: { request: string; response: string }; // texto da legenda das cores do pacote
   scene: Scene;
   code: Partial<Record<CodeLang, string[]>> | null; // uma string por linha; null = lição sem painel de código

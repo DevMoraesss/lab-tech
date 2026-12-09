@@ -5,6 +5,7 @@
   "order": 4,
   "title": "Operadores: em que ordem o computador faz a conta?",
   "subtitle": "Siga o total de um carrinho de compras sendo calculado, um operador por vez.",
+  "level": "Iniciante",
   "legend": {
     "request": "valor (dado)",
     "response": "resultado"

@@ -5,6 +5,7 @@
   "order": 8,
   "title": "Do problema ao código: fluxograma e pseudocódigo",
   "subtitle": "Planeje um login com 3 tentativas: desenhe, teste no papel e só então traduza para código.",
+  "level": "Iniciante",
   "legend": {
     "request": "valor (dado)",
     "response": "resultado"

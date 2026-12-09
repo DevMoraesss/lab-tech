@@ -5,6 +5,7 @@
   "order": 3,
   "title": "Tipos de dados: por que “10” + “5” dá “105”?",
   "subtitle": "Siga quatro tipos de valor e veja o que muda quando o computador junta ou soma.",
+  "level": "Iniciante",
   "legend": {
     "request": "valor (dado)",
     "response": "resultado"

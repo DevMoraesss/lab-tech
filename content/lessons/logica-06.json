@@ -5,6 +5,7 @@
   "order": 6,
   "title": "Repetição: como repetir sem copiar código?",
   "subtitle": "Siga um laço volta por volta enquanto ele soma de 1 até 3.",
+  "level": "Iniciante",
   "legend": {
     "request": "valor (dado)",
     "response": "resultado"

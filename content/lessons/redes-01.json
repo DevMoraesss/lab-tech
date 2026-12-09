@@ -5,6 +5,7 @@
   "order": 1,
   "title": "O que acontece quando você digita um endereço?",
   "subtitle": "Siga um pacote do seu notebook até o site e de volta.",
+  "level": "Iniciante",
   "legend": {
     "request": "requisição (pedido)",
     "response": "resposta"
