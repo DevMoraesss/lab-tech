@@ -24,7 +24,7 @@ Leia antes de qualquer tarefa: `docs/SPEC.md` (produto, arquitetura, fases), `do
 - `npm install`: instala tudo uma vez, na raiz (workspaces do npm; um `package-lock.json` só)
 - `npm run dev`: site local em `http://localhost:4300`
 - `npm test` / `npm run lint` / `npm run build`: testes (Vitest), lint (ESLint) e build estático (`apps/web/dist/web/browser`)
-- `npm run content:check`: valida o conteúdo (Fase 0: JSON, índice e trilhas; a Fase 2 completa com schema, cena e linhas de código)
+- `npm run content:check`: valida o conteúdo (JSON, índice, trilhas e cada lição: campos e tipos, nós da cena, caminhos do pacote, balões e linhas destacadas)
 - API local (Fase 4+): comando definido quando a API existir
 
 ## Máquina local
