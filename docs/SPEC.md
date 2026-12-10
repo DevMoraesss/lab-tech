@@ -34,16 +34,16 @@ Nesta fase, só **Aprender** e **Provas** funcionam. As outras abas aparecem com
 ```
 /                       monorepo
 ├─ apps/web             Angular (standalone components, signals, SSR/prerender)  → deploy Vercel
-├─ apps/api             Node + TypeScript (framework e banco a decidir)          → Fase 4
+├─ apps/api             NestJS + Prisma + Better Auth (Postgres na Railway)      → Fase 4
 ├─ content/             JSON do conteúdo + schema (fonte da verdade do conteúdo)
 ├─ docs/                esta especificação
 └─ CLAUDE.md            regras para o Claude Code
 ```
 
 - **Fases 1 a 3 não têm backend.** O site é estático/prerenderizado e o progresso fica no `localStorage`. Assim dá para lançar rápido e o conteúdo vem primeiro.
-- **Fase 4** adiciona a API em **Node + TypeScript** (decisão de 08/12/2026), com banco e login. Onde hospedar a API (a Railway, que já é usada nos outros projetos, ou outra) se decide junto com o banco.
+- **Fase 4** adiciona a API em **NestJS + Prisma**, com login pela **Better Auth** (Node + TypeScript decidido em 08/12/2026; o resto em 09/12/2026). A API e o Postgres ficam na **Railway**.
 - **Mesmo domínio para o front e a API:** o front chama `/api/*` e a Vercel faz *rewrite* para a API. Assim os cookies de sessão são da mesma origem (mais seguro e sem CORS). Detalhes em `AUTH-SEGURANCA.md`.
-- **Banco:** a decidir antes da Fase 4, com migrations versionadas no repositório.
+- **Banco:** Postgres na Railway. As migrations do Prisma ficam versionadas em `apps/api/prisma/migrations` (quem roda é o Juan). Na máquina local, o banco é o `prisma dev`, sem Docker.
 
 ### Frontend: componentes principais
 
@@ -112,8 +112,17 @@ Nesta fase, só **Aprender** e **Provas** funcionam. As outras abas aparecem com
 - **Pronto quando:** recarregar a página mantém o progresso; a tela `/provas` mostra as revisões do dia.
 
 ### Fase 4: backend + login (ver `AUTH-SEGURANCA.md`)
-- API em Node + TypeScript (banco, ORM e biblioteca de login a decidir), com login por e-mail e senha, Google e GitHub.
+- API em NestJS + Prisma, com login pela Better Auth: e-mail e senha, Google e GitHub.
+- Decidido em 09/12/2026: API e Postgres na Railway. Ainda não há domínio, então os e-mails de confirmação e de troca de senha só aparecem no terminal da API local até haver domínio e serviço de e-mail (antes de publicar).
 - Sincronização do progresso: ao entrar, o progresso do `localStorage` é **mesclado** com o da conta (fica o mais avançado de cada lição).
+- Plano em PRs pequenas, cada uma terminando com tudo verde:
+  1. Documentação: decisões, este plano e o `AUTH-SEGURANCA.md` reescrito.
+  2. Base da API: Nest + Prisma, `/api/health`, banco local (`prisma dev`), `npm run dev` encaminhando `/api` para a API local, CI com Postgres. Resolver ESM × CommonJS (a Better Auth não roda em CommonJS).
+  3. E-mail e senha: cadastro, confirmação de e-mail, login, logout e esqueci a senha, com testes de integração.
+  4. Google e GitHub (o Juan cria os apps nos painéis deles) e as regras de vínculo de contas.
+  5. Telas `/entrar`, `/criar-conta` e `/conta`.
+  6. Sincronização do progresso (a regra de mescla é decidida neste passo).
+  7. Checklist de segurança, domínio e e-mail, deploy na Railway e rewrite da Vercel.
 - **Pronto quando:** os fluxos de cadastro, confirmação de e-mail, login, logout, esqueci a senha, Google e GitHub têm testes de integração passando, e o checklist de segurança está todo marcado.
 
 ### Fase 5: segurança extra e LGPD
